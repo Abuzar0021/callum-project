@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { GridSlotState } from "@/lib/grid-storage";
 import type { LibraryVideo } from "@/components/grid/LibraryPicker";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { shouldUnoptimizeImage } from "@/lib/media";
 
 export function GridPlayerSlot({
   slot,
@@ -25,9 +26,10 @@ export function GridPlayerSlot({
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
 
+  const source = slot.source;
   const libraryVideo =
-    slot.source.type === "library"
-      ? library.find((v) => v.slug === slot.source.slug)
+    source.type === "library"
+      ? library.find((v) => v.slug === source.slug)
       : null;
 
   useEffect(() => {
@@ -69,8 +71,8 @@ export function GridPlayerSlot({
     }
   }
 
-  const isEmbed = slot.source.type === "youtube" || slot.source.type === "vimeo";
-  const isEmpty = slot.source.type === "empty";
+  const isEmbed = source.type === "youtube" || source.type === "vimeo";
+  const isEmpty = source.type === "empty";
   const title =
     libraryVideo?.title ||
     (slot.source.type === "youtube"
@@ -100,9 +102,12 @@ export function GridPlayerSlot({
             {!ready && (libraryVideo.posterUrl || libraryVideo.thumbnailUrl) ? (
               <Image
                 src={libraryVideo.posterUrl || libraryVideo.thumbnailUrl || ""}
-                alt=""
+                alt={`${libraryVideo.title} poster`}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
+                unoptimized={shouldUnoptimizeImage(
+                  libraryVideo.posterUrl || libraryVideo.thumbnailUrl,
+                )}
                 style={{ objectFit: "cover" }}
                 className="grid-slot-poster"
               />
@@ -129,7 +134,14 @@ export function GridPlayerSlot({
         {slot.source.type === "library" && libraryVideo && !libraryVideo.streamUrl ? (
           <div className="grid-slot-empty">
             {libraryVideo.thumbnailUrl ? (
-              <Image src={libraryVideo.thumbnailUrl} alt="" fill sizes="400px" style={{ objectFit: "cover" }} />
+              <Image
+                src={libraryVideo.thumbnailUrl}
+                alt={`${libraryVideo.title} thumbnail`}
+                fill
+                sizes="400px"
+                unoptimized={shouldUnoptimizeImage(libraryVideo.thumbnailUrl)}
+                style={{ objectFit: "cover" }}
+              />
             ) : null}
             <div className="grid-slot-empty-overlay">
               <p className="type-body" style={{ margin: 0 }}>
@@ -139,10 +151,10 @@ export function GridPlayerSlot({
           </div>
         ) : null}
 
-        {isEmbed ? (
+        {isEmbed && (source.type === "youtube" || source.type === "vimeo") ? (
           <iframe
             className="grid-slot-embed"
-            src={slot.source.embedUrl}
+            src={source.embedUrl}
             title={title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen

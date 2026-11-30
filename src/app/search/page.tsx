@@ -23,6 +23,7 @@ export default async function SearchPage({ searchParams }: Props) {
       q: sp.q || undefined,
       categorySlug: sp.category || undefined,
       take: 32,
+      cardsOnly: true,
     }),
   ]);
 

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
 import { enqueueForPublish } from "@/lib/publishing";
+import { assertSameOrigin } from "@/lib/request-guards";
 
 const schema = z.object({
   videoId: z.string().min(1),
@@ -14,6 +15,9 @@ export async function POST(request: Request) {
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+
+  const originBlock = assertSameOrigin(request);
+  if (originBlock) return originBlock;
 
   try {
     const body = await request.json();

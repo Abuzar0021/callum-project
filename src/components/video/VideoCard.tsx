@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { shouldUnoptimizeImage } from "@/lib/media";
 import { formatDuration } from "@/lib/site";
 
 export type VideoCardData = {
@@ -21,9 +22,10 @@ export function VideoCard({ video }: { video: VideoCardData }) {
         {video.thumbnailUrl ? (
           <Image
             src={video.thumbnailUrl}
-            alt=""
+            alt={`${video.title} poster`}
             fill
             sizes="(max-width: 768px) 100vw, 280px"
+            unoptimized={shouldUnoptimizeImage(video.thumbnailUrl)}
             style={{ objectFit: "cover" }}
           />
         ) : (

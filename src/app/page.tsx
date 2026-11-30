@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 
 async function HomeCatalog() {
   const [videos, categories] = await Promise.all([
-    listPublishedVideos({ take: 8, order: "recent" }),
+    listPublishedVideos({ take: 8, order: "recent", cardsOnly: true }),
     listCategories(),
   ]);
 
@@ -35,19 +35,33 @@ async function HomeCatalog() {
             gap: 10,
           }}
         >
-          {categories.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/category/${c.slug}`}
-              className="btn btn-ghost pressable"
-              style={{ padding: "8px 12px" }}
-            >
-              {c.name}
-              <span className="type-meta" style={{ textTransform: "none", letterSpacing: 0 }}>
-                {c._count.videos}
+          {categories.map((c) =>
+            c._count.videos > 0 ? (
+              <Link
+                key={c.slug}
+                href={`/category/${c.slug}`}
+                className="btn btn-ghost pressable"
+                style={{ padding: "8px 12px" }}
+              >
+                {c.name}
+                <span className="type-meta" style={{ textTransform: "none", letterSpacing: 0 }}>
+                  {c._count.videos}
+                </span>
+              </Link>
+            ) : (
+              <span
+                key={c.slug}
+                className="type-meta"
+                style={{
+                  padding: "8px 12px",
+                  border: "1px solid var(--border)",
+                  color: "var(--text-muted)",
+                }}
+              >
+                {c.name} · empty
               </span>
-            </Link>
-          ))}
+            ),
+          )}
         </div>
       </section>
 

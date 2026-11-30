@@ -3,6 +3,7 @@ import { z } from "zod";
 import { KeywordReviewStatus } from "@prisma/client";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { assertSameOrigin } from "@/lib/request-guards";
 import {
   detectDuplicates,
   keywordsToCsv,
@@ -77,6 +78,9 @@ export async function POST(request: Request) {
   const session = await requireAdmin();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
+  const originBlock = assertSameOrigin(request);
+  if (originBlock) return originBlock;
+
   try {
     const body = await request.json();
     const action = body.action as string;
@@ -146,21 +150,27 @@ export async function POST(request: Request) {
           country,
         );
         message = lookup.message;
+        const ops = [];
         for (const metrics of lookup.metrics) {
           const match = list.find((k) => k.label.toLowerCase() === metrics.phrase.toLowerCase());
           if (!match) continue;
-          await prisma.keyword.update({
-            where: { id: match.id },
-            data: {
-              searchVolume: metrics.searchVolume,
-              cpc: metrics.cpc,
-              competition: metrics.competition,
-              difficulty: metrics.difficulty,
-              metricsMode: metrics.mode,
-              lastEnrichedAt: new Date(),
-            },
-          });
-          updated++;
+          ops.push(
+            prisma.keyword.update({
+              where: { id: match.id },
+              data: {
+                searchVolume: metrics.searchVolume,
+                cpc: metrics.cpc,
+                competition: metrics.competition,
+                difficulty: metrics.difficulty,
+                metricsMode: metrics.mode,
+                lastEnrichedAt: new Date(),
+              },
+            }),
+          );
+        }
+        if (ops.length) {
+          await prisma.$transaction(ops);
+          updated += ops.length;
         }
       }
       return NextResponse.json({ ok: true, updated, mode: getSemrushMode(), message });

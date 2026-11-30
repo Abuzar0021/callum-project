@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { prisma } from "@/lib/db";
 import { PublishStatus, ModerationStatus } from "@prisma/client";
 
@@ -6,11 +7,17 @@ const publishedWhere = {
   moderationStatus: ModerationStatus.APPROVED,
 };
 
+const cardInclude = {
+  categories: { include: { category: true } },
+} as const;
+
 export async function listPublishedVideos(opts?: {
   categorySlug?: string;
   q?: string;
   take?: number;
   order?: "recent" | "trending";
+  /** Lighter include for grids/cards (skips keywords + source). */
+  cardsOnly?: boolean;
 }) {
   const take = opts?.take ?? 24;
   return prisma.video.findMany({
@@ -28,11 +35,13 @@ export async function listPublishedVideos(opts?: {
           }
         : {}),
     },
-    include: {
-      categories: { include: { category: true } },
-      keywords: { include: { keyword: true } },
-      source: true,
-    },
+    include: opts?.cardsOnly
+      ? cardInclude
+      : {
+          categories: { include: { category: true } },
+          keywords: { include: { keyword: true } },
+          source: true,
+        },
     orderBy:
       opts?.order === "trending"
         ? [{ trendingScore: "desc" }, { publishedAt: "desc" }]
@@ -41,7 +50,7 @@ export async function listPublishedVideos(opts?: {
   });
 }
 
-export async function getPublishedVideo(slug: string) {
+export const getPublishedVideo = cache(async (slug: string) => {
   return prisma.video.findFirst({
     where: { slug, ...publishedWhere },
     include: {
@@ -50,7 +59,7 @@ export async function getPublishedVideo(slug: string) {
       source: true,
     },
   });
-}
+});
 
 export async function relatedVideos(videoId: string, categoryIds: string[], take = 4) {
   return prisma.video.findMany({
@@ -67,6 +76,12 @@ export async function relatedVideos(videoId: string, categoryIds: string[], take
   });
 }
 
+export const getCategory = cache(async (slug: string) => {
+  return prisma.category.findFirst({
+    where: { slug, isPublished: true },
+  });
+});
+
 export async function listCategories() {
   return prisma.category.findMany({
     where: { isPublished: true },
@@ -80,11 +95,5 @@ export async function listCategories() {
         },
       },
     },
-  });
-}
-
-export async function getCategory(slug: string) {
-  return prisma.category.findFirst({
-    where: { slug, isPublished: true },
   });
 }

@@ -384,6 +384,40 @@ img {
   background: var(--surface-raised);
 }
 
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 2px;
+  border-color: var(--text);
+  background: var(--surface-raised);
+}
+
+.admin-root-main {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+
+.age-gate-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(16, 16, 17, 0.82);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.age-gate {
+  width: min(440px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 22px 20px;
+}
+
 .textarea {
   min-height: 120px;
   resize: vertical;

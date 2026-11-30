@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { isSafeHttpUrl } from "@/lib/urls";
 
 export type InteractiveAdData = {
   id: string;
@@ -54,7 +55,7 @@ export function InteractiveAd({
       if (!res.ok) throw new Error(data.error || "Click stub failed");
       setClicks(typeof data.clickCount === "number" ? data.clickCount : clicks + 1);
       setStatus("Click recorded (stub).");
-      if (ad.clickUrl) {
+      if (isSafeHttpUrl(ad.clickUrl)) {
         window.open(ad.clickUrl, "_blank", "noopener,noreferrer");
       }
     } catch (err) {

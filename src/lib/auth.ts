@@ -36,10 +36,15 @@ export async function createSession(user: SessionUser) {
   jar.set(COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: cookieSecure(),
     path: "/",
     maxAge: 60 * 60 * 24 * 7,
   });
+}
+
+function cookieSecure() {
+  const siteUrl = process.env.SITE_URL || "";
+  return process.env.NODE_ENV === "production" || siteUrl.startsWith("https://");
 }
 
 export async function destroySession() {
@@ -47,7 +52,7 @@ export async function destroySession() {
   jar.set(COOKIE, "", {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: cookieSecure(),
     path: "/",
     maxAge: 0,
   });

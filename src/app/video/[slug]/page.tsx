@@ -9,6 +9,7 @@ import { VideoGridSkeleton } from "@/components/ui/Skeleton";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { ButtonLink } from "@/components/ui/Button";
 import { pageMetadata, videoJsonLd } from "@/lib/seo";
+import { shouldUnoptimizeImage } from "@/lib/media";
 import { formatDuration } from "@/lib/site";
 import { getPublishedVideo, relatedVideos } from "@/lib/videos";
 
@@ -85,32 +86,43 @@ export default async function VideoPage({ params }: Props) {
             className="video-card-media"
             style={{ marginBottom: 20, aspectRatio: "16 / 9" }}
           >
-            {video.posterUrl || video.thumbnailUrl ? (
+            {video.streamUrl ? (
+              <video
+                src={video.streamUrl}
+                poster={video.posterUrl || video.thumbnailUrl || undefined}
+                controls
+                playsInline
+                preload="metadata"
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  background: "var(--surface)",
+                }}
+              >
+                {video.title} demo stream
+              </video>
+            ) : video.posterUrl || video.thumbnailUrl ? (
               <Image
                 src={video.posterUrl || video.thumbnailUrl || ""}
-                alt=""
+                alt={`${video.title} poster`}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 760px"
+                unoptimized={shouldUnoptimizeImage(video.posterUrl || video.thumbnailUrl)}
                 style={{ objectFit: "cover" }}
               />
             ) : null}
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                display: "grid",
-                placeItems: "center",
-                background: "rgba(16,16,17,0.35)",
-              }}
-            >
-              <span
-                className="btn btn-ghost"
-                style={{ pointerEvents: "none", background: "var(--surface)" }}
-              >
-                Demo player placeholder
+          </div>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
+            <ButtonLink href="/watch">Open in watch grid</ButtonLink>
+            {video.streamUrl ? (
+              <span className="type-meta" style={{ alignSelf: "center" }}>
+                Demo stream available on this page
               </span>
-            </div>
+            ) : null}
           </div>
 
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>

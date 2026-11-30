@@ -1,16 +1,28 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { Button } from "@/components/ui/Button";
+
+const REASONS = [
+  "Rights dispute / copyright",
+  "Non-consent concern",
+  "CSAM or minor involvement concern",
+  "Mislabeled or misleading metadata",
+  "Spam or scam",
+  "Other",
+] as const;
 
 export function ReportForm({ defaultVideoSlug }: { defaultVideoSlug?: string }) {
   const [status, setStatus] = useState<"idle" | "saving" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [reportId, setReportId] = useState("");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("saving");
     setMessage("");
+    setReportId("");
     const form = new FormData(e.currentTarget);
     const payload = {
       videoSlug: String(form.get("videoSlug") || ""),
@@ -24,11 +36,12 @@ export function ReportForm({ defaultVideoSlug }: { defaultVideoSlug?: string }) 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
         throw new Error(data.error || "Could not submit report");
       }
       setStatus("done");
+      setReportId(typeof data.id === "string" ? data.id : "");
       setMessage("Report received. Thank you.");
       e.currentTarget.reset();
     } catch (err) {
@@ -39,6 +52,13 @@ export function ReportForm({ defaultVideoSlug }: { defaultVideoSlug?: string }) 
 
   return (
     <form onSubmit={onSubmit} style={{ display: "grid", gap: 14 }}>
+      <p className="type-meta" style={{ margin: 0 }}>
+        Read the{" "}
+        <Link href="/content-policy" className="nav-link">
+          content policy
+        </Link>{" "}
+        before submitting. This form is a staff review queue, not emergency services.
+      </p>
       <div className="field">
         <label htmlFor="videoSlug">Video slug (optional)</label>
         <input
@@ -51,14 +71,16 @@ export function ReportForm({ defaultVideoSlug }: { defaultVideoSlug?: string }) 
       </div>
       <div className="field">
         <label htmlFor="reason">Reason</label>
-        <input
-          id="reason"
-          name="reason"
-          className="input"
-          required
-          minLength={3}
-          placeholder="Rights dispute, non-consent concern, mislabeled, other"
-        />
+        <select id="reason" name="reason" className="select" required defaultValue="">
+          <option value="" disabled>
+            Select a reason
+          </option>
+          {REASONS.map((r) => (
+            <option key={r} value={r}>
+              {r}
+            </option>
+          ))}
+        </select>
       </div>
       <div className="field">
         <label htmlFor="details">Details</label>
@@ -86,6 +108,7 @@ export function ReportForm({ defaultVideoSlug }: { defaultVideoSlug?: string }) 
           style={{ color: status === "error" ? "var(--danger)" : "var(--text)" }}
         >
           {message}
+          {reportId ? ` Reference: ${reportId}` : ""}
         </p>
       ) : null}
     </form>
