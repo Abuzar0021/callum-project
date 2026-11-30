@@ -76,7 +76,7 @@ img {
 }
 
 :focus-visible {
-  outline: 1px solid var(--focus);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -805,7 +805,7 @@ img {
   position: absolute;
   inset: 0;
   background: #101012;
-  opacity: 0.58;
+  opacity: 0.72;
 }
 
 .home-hero-overlay {

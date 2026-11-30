@@ -7,7 +7,6 @@ import { BrandLockup } from "@/components/layout/BrandMark";
 import { provisionalBrand } from "@/lib/brand";
 
 const links = [
-  { href: "/search", label: "Search" },
   { href: "/watch", label: "Watch" },
   { href: "/trending", label: "Trending" },
   { href: "/category/editorial", label: "Browse" },

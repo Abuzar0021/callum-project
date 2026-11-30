@@ -11,8 +11,9 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata({
   title: "Search",
-  description: "Search and filter the Callum demo adult video catalog.",
+  description: "Search and filter the labeled demo adult video catalog.",
   path: "/search",
+  noIndex: process.env.VERCEL_ENV !== "production",
 });
 
 type Props = { searchParams: Promise<{ q?: string; category?: string }> };

@@ -100,7 +100,8 @@ async function HomeContent() {
   const categories = categoriesResult.data;
   const featured = featuredResult.data;
   const lead = featured[0] ?? videos[0];
-  const poster = lead?.thumbnailUrl || provisionalBrand.demoPosterSrc;
+  // Brand poster only — title-baked thumbs collide with overlay copy.
+  const poster = provisionalBrand.demoPosterSrc;
 
   return (
     <>
@@ -113,7 +114,7 @@ async function HomeContent() {
             priority
             unoptimized
             sizes="100vw"
-            style={{ objectFit: "cover" }}
+            style={{ objectFit: "cover", objectPosition: "center" }}
           />
         </div>
         <div className="home-hero-overlay">
@@ -133,7 +134,6 @@ async function HomeContent() {
               Open four view
             </ButtonLink>
           </div>
-          {lead?.isDemo ? <span className="demo-badge home-hero-demo">Demo fixture</span> : null}
         </div>
       </section>
 

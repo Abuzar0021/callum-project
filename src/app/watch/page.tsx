@@ -12,8 +12,9 @@ export const dynamic = "force-dynamic";
 export const metadata = pageMetadata({
   title: "Watch grid",
   description:
-    "Four-video watch grid for Callum. Independent controls, library replace, and documented external embeds.",
+    "Four-video watch grid with independent controls, library replace, and documented external embeds.",
   path: "/watch",
+  noIndex: process.env.VERCEL_ENV !== "production",
 });
 
 export default async function WatchPage() {

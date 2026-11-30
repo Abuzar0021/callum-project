@@ -1,8 +1,12 @@
+const isPreviewEnv = process.env.VERCEL_ENV !== "production";
+
 export const siteConfig = {
-  name: "Callum",
+  /** Preview branch surfaces provisional VELAFOUR; production stays Callum until brand approval. */
+  name: isPreviewEnv ? "VELAFOUR" : "Callum",
   tagline: "Premium adult video discovery",
-  description:
-    "Callum is a premium adult video discovery product. Milestone 1 demo catalog with labeled synthetic content.",
+  description: isPreviewEnv
+    ? "VELAFOUR is a provisional adult discovery preview with labeled demo fixtures and a four-view watch grid."
+    : "Callum is a premium adult video discovery product. Milestone 1 demo catalog with labeled synthetic content.",
   url: process.env.SITE_URL ?? "http://localhost:3000",
 };
 
