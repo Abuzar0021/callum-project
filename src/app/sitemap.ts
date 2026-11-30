@@ -5,6 +5,7 @@ import { listCategories, listPublishedVideos } from "@/lib/videos";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "",
+    "/watch",
     "/trending",
     "/search",
     "/privacy",

@@ -72,7 +72,7 @@ async function HomeCatalog() {
       </section>
 
       <div style={{ marginTop: 40 }}>
-        <AdSlot />
+        <AdSlot placement="HOME_INLINE" slug="home-inline-partner" />
       </div>
     </>
   );
@@ -93,9 +93,9 @@ export default function HomePage() {
           and a calm editorial interface. Content below is synthetic demo data.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-          <ButtonLink href="/search">Browse catalog</ButtonLink>
-          <ButtonLink href="/content-policy" variant="ghost">
-            Content policy
+          <ButtonLink href="/watch">Open watch grid</ButtonLink>
+          <ButtonLink href="/search" variant="ghost">
+            Browse catalog
           </ButtonLink>
         </div>
       </section>

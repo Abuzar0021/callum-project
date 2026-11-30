@@ -6,10 +6,10 @@ import { useState } from "react";
 
 const links = [
   { href: "/", label: "Home" },
+  { href: "/watch", label: "Watch" },
   { href: "/trending", label: "Trending" },
   { href: "/search", label: "Search" },
   { href: "/category/editorial", label: "Editorial" },
-  { href: "/category/studio", label: "Studio" },
 ];
 
 export function SiteHeader() {

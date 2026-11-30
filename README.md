@@ -47,7 +47,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+Watch grid: [http://localhost:3000/watch](http://localhost:3000/watch)  
 Admin: [http://localhost:3000/admin/login](http://localhost:3000/admin/login) using `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
+
+External embeds on the watch grid support Callum library titles, YouTube, and Vimeo only. Adult tube iframes are intentionally unsupported.
 
 ### Full stack via Compose
 

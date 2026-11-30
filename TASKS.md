@@ -1,6 +1,8 @@
-# Callum Milestone 1 - Tasks
+# Callum Tasks
 
-## Design system
+## Milestone 1
+
+### Design system
 
 - [x] Design tokens (solid neutrals + restrained accent)
 - [x] Typography scale (Geist)
@@ -12,7 +14,7 @@
 - [x] No custom cursor
 - [x] No em dashes in product copy
 
-## Data + infra
+### Data + infra
 
 - [x] Prisma schema (videos, categories, keywords, sources, ads, users, queue, SEO, rights/moderation)
 - [x] Docker Compose Postgres + app Dockerfile
@@ -20,7 +22,7 @@
 - [x] Seed with labeled demo/synthetic content
 - [x] Basic publish path (admin queue -> published)
 
-## Public surface
+### Public surface
 
 - [x] Homepage
 - [x] Category browse
@@ -29,7 +31,7 @@
 - [x] Video detail + related
 - [x] Privacy / terms / content policy / report stubs
 
-## SEO
+### SEO
 
 - [x] SSR-friendly pages with unique titles/descriptions
 - [x] Canonicals
@@ -39,24 +41,47 @@
 - [x] JSON-LD (VideoObject + BreadcrumbList)
 - [x] Breadcrumbs + internal linking
 
-## Admin
+### Admin
 
 - [x] Secure cookie/JWT auth scaffold
 - [x] Admin overview shell (dense counts, not KPI theater)
 - [x] Publish queue UI
 
-## Quality bar
+### Quality bar
 
 - [x] Run app locally and visually review homepage / category / video detail (desktop + mobile)
 - [x] Screenshots under Project store `media/milestone-1/`
 - [x] Open PR with run instructions
 - [x] Vitest smoke test for SEO helpers
-- [x] Design direction update: motion polish, premium skeletons, no em dashes, no full-page loader, no custom cursor
-- [x] Post-review polish: muted text contrast, card hierarchy, ad/caption readability, search skeleton flash
 
-## Out of scope (later)
+## Milestone 2
 
-- [ ] Four-video grid polish depth
+### Four-video grid
+
+- [x] `/watch` signature grid experience
+- [x] Up to four simultaneous slots
+- [x] Independent play, pause, mute, loop
+- [x] Replace any slot from library picker
+- [x] External embeds: YouTube + Vimeo only; adult tube hosts rejected with clear copy
+- [x] Expand / single vs grid modes
+- [x] Persist choices in localStorage
+- [x] Autoplay policy: muted fallback
+- [x] Demo MP4 streams for catalog titles
+
+### Advertising prototype
+
+- [x] Interactive demo ad (labeled) with expandable info + selection + CTA
+- [x] Tracking URL fields + click measurement stub API
+- [x] Responsive placements (home, video sidebar, watch)
+- [x] Admin ads management entry (`/admin/ads`)
+
+### Quality bar
+
+- [x] Visual review screenshots under `media/milestone-2/`
+- [x] Open PR (stacked on Milestone 1 when possible)
+
+## Later
+
 - [ ] Semrush dashboard
 - [ ] Publishing automation connectors
-- [ ] Candy.ai interactive ads beyond placeholder slots
+- [ ] Approved Candy.ai creatives (replace demo ads)

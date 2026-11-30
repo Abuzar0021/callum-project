@@ -82,7 +82,7 @@ export default async function CategoryPage({ params }: Props) {
         <CategoryVideos slug={slug} />
       </Suspense>
       <div style={{ marginTop: 36 }}>
-        <AdSlot label="Category placement" />
+        <AdSlot placement="CATEGORY_INLINE" label="Category placement" />
       </div>
     </div>
   );

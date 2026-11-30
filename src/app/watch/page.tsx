@@ -1,0 +1,63 @@
+import { Suspense } from "react";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { WatchGrid } from "@/components/grid/WatchGrid";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { pageMetadata } from "@/lib/seo";
+import { listPublishedVideos } from "@/lib/videos";
+
+export const dynamic = "force-dynamic";
+
+export const metadata = pageMetadata({
+  title: "Watch grid",
+  description:
+    "Four-video watch grid for Callum. Independent controls, library replace, and documented external embeds.",
+  path: "/watch",
+});
+
+export default async function WatchPage() {
+  const videos = await listPublishedVideos({ take: 24 });
+  const library = videos.map((v) => ({
+    slug: v.slug,
+    title: v.title,
+    thumbnailUrl: v.thumbnailUrl,
+    posterUrl: v.posterUrl,
+    streamUrl: v.streamUrl,
+    isDemo: v.isDemo,
+  }));
+
+  return (
+    <div>
+      <Breadcrumbs
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Watch", path: "/watch" },
+        ]}
+      />
+      <header className="motion-fade-up" style={{ marginBottom: 24, maxWidth: 720 }}>
+        <p className="type-meta" style={{ marginBottom: 8 }}>
+          Signature experience
+        </p>
+        <h1 className="type-title" style={{ margin: "0 0 10px" }}>
+          Four-video grid
+        </h1>
+        <p className="type-body" style={{ margin: 0 }}>
+          Play up to four titles at once. Each slot has independent play, pause, mute, and loop.
+          Replace from the Callum library or a supported external embed. Grid choices persist locally.
+        </p>
+      </header>
+      <div className="watch-layout">
+        <WatchGrid library={library} />
+        <Suspense
+          fallback={
+            <div className="skel" style={{ minHeight: 220 }}>
+              <span className="skel-noise" />
+              <span className="skel-pulse" />
+            </div>
+          }
+        >
+          <AdSlot placement="WATCH_INLINE" slug="watch-grid-promo" />
+        </Suspense>
+      </div>
+    </div>
+  );
+}
