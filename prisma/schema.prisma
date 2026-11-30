@@ -41,6 +41,8 @@ enum AdPlacement {
   CATEGORY_INLINE
   VIDEO_SIDEBAR
   SEARCH_INLINE
+  WATCH_INLINE
+  GRID_PROMO
 }
 
 model User {
@@ -160,18 +162,25 @@ model PublishQueueItem {
 }
 
 model AdSlot {
-  id          String      @id @default(cuid())
-  slug        String      @unique
-  name        String
-  placement   AdPlacement
-  isActive    Boolean     @default(true)
-  partnerName String?
-  clickUrl    String?
-  imageUrl    String?
-  isPlaceholder Boolean   @default(true)
-  notes       String?
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  id            String      @id @default(cuid())
+  slug          String      @unique
+  name          String
+  placement     AdPlacement
+  isActive      Boolean     @default(true)
+  partnerName   String?
+  headline      String?
+  body          String?
+  expandBody    String?
+  ctaLabel      String?
+  clickUrl      String?
+  trackingUrl   String?
+  imageUrl      String?
+  isPlaceholder Boolean     @default(true)
+  isDemo        Boolean     @default(true)
+  clickCount    Int         @default(0)
+  notes         String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
 }
 
 model Report {

@@ -179,7 +179,7 @@ export default async function VideoPage({ params }: Props) {
         </article>
 
         <aside>
-          <AdSlot label="Video sidebar" />
+          <AdSlot placement="VIDEO_SIDEBAR" slug="video-sidebar-partner" compact />
           <p className="type-body" style={{ marginTop: 18, fontSize: "0.875rem", lineHeight: 1.5 }}>
             Age and consent fields are recorded for catalog hygiene. This demo does not
             stream real adult media.
