@@ -189,9 +189,10 @@ export function GridPlayerSlot({
                 type="button"
                 className="grid-ctrl pressable"
                 onClick={() => onChange({ ...slot, muted: !slot.muted })}
-                aria-pressed={slot.muted}
+                aria-pressed={!slot.muted}
+                aria-label={slot.muted ? "Unmute audio" : "Mute audio"}
               >
-                {slot.muted ? "Unmute" : "Mute"}
+                {slot.muted ? "Muted" : "Sound on"}
               </button>
               <button
                 type="button"

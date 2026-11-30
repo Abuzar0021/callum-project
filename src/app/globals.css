@@ -1029,6 +1029,37 @@ a.ruled-row:hover .ruled-row-arrow {
   min-width: 160px;
 }
 
+.search-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.search-form {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+
+.search-form > div:last-child {
+  display: flex;
+  align-items: stretch;
+}
+
+.search-form .btn {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .search-form {
+    grid-template-columns: 1.4fr 1fr auto;
+    align-items: end;
+  }
+
+  .search-form .btn {
+    width: auto;
+  }
+}
+
 .video-detail-grid {
   display: grid;
   gap: 28px;

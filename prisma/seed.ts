@@ -543,7 +543,7 @@ async function main() {
       isActive: true,
       partnerName: "Demo partner",
       headline: "Meet a demo companion",
-      body: "Interactive advertising prototype. Labeled demo until approved Candy.ai assets exist.",
+      body: "Interactive advertising prototype. Labeled demo until approved partner creatives exist.",
       expandBody:
         "Expandable info panel for selection and product details. CTA and tracking fields are configurable in admin. Clicks are counted locally as a measurement stub.",
       ctaLabel: "Open demo CTA",
@@ -560,7 +560,7 @@ async function main() {
       isActive: true,
       partnerName: "Demo partner",
       headline: "Meet a demo companion",
-      body: "Interactive advertising prototype. Labeled demo until approved Candy.ai assets exist.",
+      body: "Interactive advertising prototype. Labeled demo until approved partner creatives exist.",
       expandBody:
         "Expandable info panel for selection and product details. CTA and tracking fields are configurable in admin. Clicks are counted locally as a measurement stub.",
       ctaLabel: "Open demo CTA",
@@ -613,7 +613,7 @@ async function main() {
       isActive: true,
       partnerName: "Demo partner",
       headline: "Watch with company",
-      body: "Demo interactive ad beside the four-video grid. Not approved Candy.ai inventory.",
+      body: "Demo interactive ad beside the four-video grid. Labeled placeholder until partner creatives are approved.",
       expandBody:
         "Choose a demo persona vignette, read more, then follow the CTA. Click measurement increments a stub counter stored in Postgres.",
       ctaLabel: "Continue demo",
@@ -629,7 +629,7 @@ async function main() {
       isActive: true,
       partnerName: "Demo partner",
       headline: "Watch with company",
-      body: "Demo interactive ad beside the four-video grid. Not approved Candy.ai inventory.",
+      body: "Demo interactive ad beside the four-video grid. Labeled placeholder until partner creatives are approved.",
       expandBody:
         "Choose a demo persona vignette, read more, then follow the CTA. Click measurement increments a stub counter stored in Postgres.",
       ctaLabel: "Continue demo",
