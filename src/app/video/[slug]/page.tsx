@@ -131,7 +131,7 @@ export default async function VideoPage({ params }: Props) {
             <span className="type-meta">Rights: {video.rightsStatus.toLowerCase()}</span>
           </div>
 
-          <h1 className="type-title" style={{ margin: "0 0 12px" }}>
+          <h1 className="type-title" style={{ margin: "0 0 12px", maxWidth: "22ch" }}>
             {video.title}
           </h1>
           {video.description ? (
@@ -141,14 +141,16 @@ export default async function VideoPage({ params }: Props) {
           ) : null}
 
           <dl
+            className="video-meta-list"
             style={{
               display: "grid",
-              gap: 10,
+              gap: 0,
               margin: "0 0 24px",
               fontSize: "0.875rem",
+              borderTop: "1px solid var(--border)",
             }}
           >
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", padding: "12px 0", borderBottom: "1px solid var(--border)" }}>
               <dt className="type-meta" style={{ minWidth: 88 }}>
                 Categories
               </dt>
@@ -166,7 +168,7 @@ export default async function VideoPage({ params }: Props) {
               </dd>
             </div>
             {video.keywords.length ? (
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", padding: "12px 0", borderBottom: "1px solid var(--border)" }}>
                 <dt className="type-meta" style={{ minWidth: 88 }}>
                   Keywords
                 </dt>
@@ -176,7 +178,7 @@ export default async function VideoPage({ params }: Props) {
               </div>
             ) : null}
             {video.source ? (
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", padding: "12px 0", borderBottom: "1px solid var(--border)" }}>
                 <dt className="type-meta" style={{ minWidth: 88 }}>
                   Source
                 </dt>

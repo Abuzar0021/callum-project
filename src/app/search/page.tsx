@@ -2,7 +2,9 @@ import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { SearchForm } from "@/components/search/SearchForm";
 import { VideoGrid } from "@/components/video/VideoGrid";
+import { DbUnavailableNotice } from "@/components/layout/DbStatus";
 import { pageMetadata } from "@/lib/seo";
+import { isDatabaseConfigured } from "@/lib/db";
 import { listCategories, listPublishedVideos } from "@/lib/videos";
 
 export const dynamic = "force-dynamic";
@@ -35,14 +37,20 @@ export default async function SearchPage({ searchParams }: Props) {
           { name: "Search", path: "/search" },
         ]}
       />
-      <header className="motion-fade-up" style={{ marginBottom: 28, maxWidth: 640 }}>
-        <h1 className="type-title" style={{ margin: "0 0 10px" }}>
-          Search
-        </h1>
-        <p className="type-body" style={{ margin: 0 }}>
-          Filter the demo catalog by title, description, or category.
-        </p>
+      <header className="motion-fade-up section-heading" style={{ marginBottom: 28, maxWidth: 640, alignItems: "start" }}>
+        <div>
+          <p className="type-meta" style={{ marginBottom: 8 }}>
+            Catalog
+          </p>
+          <h1 className="type-title" style={{ margin: "0 0 10px" }}>
+            Search
+          </h1>
+          <p className="type-body" style={{ margin: 0 }}>
+            Filter the demo catalog by title, description, or category.
+          </p>
+        </div>
       </header>
+      {!isDatabaseConfigured() ? <DbUnavailableNotice /> : null}
       <Suspense
         fallback={
           <div className="skel" style={{ height: 48 }}>

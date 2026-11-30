@@ -2,7 +2,9 @@ import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { WatchGrid } from "@/components/grid/WatchGrid";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { DbUnavailableNotice } from "@/components/layout/DbStatus";
 import { pageMetadata } from "@/lib/seo";
+import { isDatabaseConfigured } from "@/lib/db";
 import { listPublishedVideos } from "@/lib/videos";
 
 export const dynamic = "force-dynamic";
@@ -33,18 +35,21 @@ export default async function WatchPage() {
           { name: "Watch", path: "/watch" },
         ]}
       />
-      <header className="motion-fade-up" style={{ marginBottom: 24, maxWidth: 720 }}>
-        <p className="type-meta" style={{ marginBottom: 8 }}>
-          Signature experience
-        </p>
-        <h1 className="type-title" style={{ margin: "0 0 10px" }}>
-          Four-video grid
-        </h1>
-        <p className="type-body" style={{ margin: 0 }}>
-          Play up to four titles at once. Each slot has independent play, pause, mute, and loop.
-          Replace from the Callum library or a supported external embed. Grid choices persist locally.
-        </p>
+      <header className="motion-fade-up section-heading" style={{ marginBottom: 28, maxWidth: 720, alignItems: "start" }}>
+        <div>
+          <p className="type-meta" style={{ marginBottom: 8 }}>
+            Signature experience
+          </p>
+          <h1 className="type-title" style={{ margin: "0 0 10px" }}>
+            Four-video grid
+          </h1>
+          <p className="type-body" style={{ margin: 0 }}>
+            Play up to four titles at once. Each slot has independent play, pause, mute, and loop.
+            Replace from the library or a supported external embed. Choices persist locally.
+          </p>
+        </div>
       </header>
+      {!isDatabaseConfigured() ? <DbUnavailableNotice /> : null}
       <div className="watch-layout">
         <WatchGrid library={library} />
         <Suspense

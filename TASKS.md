@@ -124,6 +124,18 @@
 - [x] Definition of Done checklist against master brief (honest gaps documented)
 - [x] Final stacked PR above Milestone 4
 
+## VELAFOUR design takeover (preview)
+
+- [x] Review PR #8 handoff docs + `public/brand/` (do not merge #8 into production branding)
+- [x] New implementation branch with provisional brand assets (preview only)
+- [x] Design pass: lockup header, ruled category index, feature shelf, four-view intro, hide-on-scroll nav
+- [x] Graceful DB-down UX (`withDb` + catalog notice) so missing `DATABASE_URL` does not hard-crash public chrome
+- [x] npm audit triage: cleared 2 criticals via Vitest 4.1.12; Prisma 7 / Next 16 deferred (see `docs/NPM-AUDIT.md`)
+- [x] Local Postgres seed + browser verification of main surfaces
+- [ ] Production Neon attach (user Marketplace click) + migrate/seed + live route verify
+- [ ] Client approval of VELAFOUR name / trademark / domain before production brand rename
+- [x] Screenshots under Project store `media/velafour-takeover/`
+
 ## Later
 
 - [ ] Live Reddit connector after commercial authorization

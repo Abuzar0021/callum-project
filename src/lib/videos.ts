@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { prisma } from "@/lib/db";
+import { prisma, withDb } from "@/lib/db";
 import { PublishStatus, ModerationStatus } from "@prisma/client";
 
 const publishedWhere = {
@@ -20,80 +20,100 @@ export async function listPublishedVideos(opts?: {
   cardsOnly?: boolean;
 }) {
   const take = opts?.take ?? 24;
-  return prisma.video.findMany({
-    where: {
-      ...publishedWhere,
-      ...(opts?.categorySlug
-        ? { categories: { some: { category: { slug: opts.categorySlug } } } }
-        : {}),
-      ...(opts?.q
-        ? {
-            OR: [
-              { title: { contains: opts.q, mode: "insensitive" } },
-              { description: { contains: opts.q, mode: "insensitive" } },
-            ],
-          }
-        : {}),
-    },
-    include: opts?.cardsOnly
-      ? cardInclude
-      : {
+  return withDb(
+    () =>
+      prisma.video.findMany({
+        where: {
+          ...publishedWhere,
+          ...(opts?.categorySlug
+            ? { categories: { some: { category: { slug: opts.categorySlug } } } }
+            : {}),
+          ...(opts?.q
+            ? {
+                OR: [
+                  { title: { contains: opts.q, mode: "insensitive" } },
+                  { description: { contains: opts.q, mode: "insensitive" } },
+                ],
+              }
+            : {}),
+        },
+        include: opts?.cardsOnly
+          ? cardInclude
+          : {
+              categories: { include: { category: true } },
+              keywords: { include: { keyword: true } },
+              source: true,
+            },
+        orderBy:
+          opts?.order === "trending"
+            ? [{ trendingScore: "desc" }, { publishedAt: "desc" }]
+            : [{ publishedAt: "desc" }, { title: "asc" }],
+        take,
+      }),
+    [],
+  );
+}
+
+export const getPublishedVideo = cache(async (slug: string) => {
+  return withDb(
+    () =>
+      prisma.video.findFirst({
+        where: { slug, ...publishedWhere },
+        include: {
           categories: { include: { category: true } },
           keywords: { include: { keyword: true } },
           source: true,
         },
-    orderBy:
-      opts?.order === "trending"
-        ? [{ trendingScore: "desc" }, { publishedAt: "desc" }]
-        : [{ publishedAt: "desc" }, { title: "asc" }],
-    take,
-  });
-}
-
-export const getPublishedVideo = cache(async (slug: string) => {
-  return prisma.video.findFirst({
-    where: { slug, ...publishedWhere },
-    include: {
-      categories: { include: { category: true } },
-      keywords: { include: { keyword: true } },
-      source: true,
-    },
-  });
+      }),
+    null,
+  );
 });
 
 export async function relatedVideos(videoId: string, categoryIds: string[], take = 4) {
-  return prisma.video.findMany({
-    where: {
-      ...publishedWhere,
-      id: { not: videoId },
-      categories: { some: { categoryId: { in: categoryIds } } },
-    },
-    include: {
-      categories: { include: { category: true } },
-    },
-    orderBy: [{ trendingScore: "desc" }, { publishedAt: "desc" }],
-    take,
-  });
+  return withDb(
+    () =>
+      prisma.video.findMany({
+        where: {
+          ...publishedWhere,
+          id: { not: videoId },
+          categories: { some: { categoryId: { in: categoryIds } } },
+        },
+        include: {
+          categories: { include: { category: true } },
+        },
+        orderBy: [{ trendingScore: "desc" }, { publishedAt: "desc" }],
+        take,
+      }),
+    [],
+  );
 }
 
 export const getCategory = cache(async (slug: string) => {
-  return prisma.category.findFirst({
-    where: { slug, isPublished: true },
-  });
+  return withDb(
+    () =>
+      prisma.category.findFirst({
+        where: { slug, isPublished: true },
+      }),
+    null,
+  );
 });
 
 export async function listCategories() {
-  return prisma.category.findMany({
-    where: { isPublished: true },
-    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
-    include: {
-      _count: {
-        select: {
-          videos: {
-            where: { video: publishedWhere },
+  return withDb(
+    () =>
+      prisma.category.findMany({
+        where: { isPublished: true },
+        orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+        include: {
+          _count: {
+            select: {
+              videos: {
+                where: { video: publishedWhere },
+              },
+            },
           },
         },
-      },
-    },
-  });
+      }),
+    [],
+  );
 }

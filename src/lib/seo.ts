@@ -6,10 +6,17 @@ export function pageMetadata(opts: {
   description: string;
   path: string;
   noIndex?: boolean;
+  /** Skip the root layout `%s | Callum` template (use when title already includes the brand). */
+  absoluteTitle?: boolean;
 }): Metadata {
   const url = absoluteUrl(opts.path);
+  const titleAlreadyBranded =
+    opts.absoluteTitle ||
+    opts.title === siteConfig.name ||
+    opts.title.includes(`| ${siteConfig.name}`) ||
+    opts.title.startsWith(`${siteConfig.name} |`);
   return {
-    title: opts.title,
+    title: titleAlreadyBranded ? { absolute: opts.title } : opts.title,
     description: opts.description,
     alternates: { canonical: url },
     robots: opts.noIndex

@@ -65,18 +65,20 @@ export default async function CategoryPage({ params }: Props) {
           { name: category.name, path: `/category/${category.slug}` },
         ]}
       />
-      <header className="motion-fade-up" style={{ marginBottom: 28, maxWidth: 640 }}>
-        <p className="type-meta" style={{ marginBottom: 8 }}>
-          Category
-        </p>
-        <h1 className="type-title" style={{ margin: "0 0 10px" }}>
-          {category.name}
-        </h1>
-        {category.description ? (
-          <p className="type-body" style={{ margin: 0 }}>
-            {category.description}
+      <header className="motion-fade-up section-heading" style={{ marginBottom: 28, maxWidth: 640, alignItems: "start" }}>
+        <div>
+          <p className="type-meta" style={{ marginBottom: 8 }}>
+            Category
           </p>
-        ) : null}
+          <h1 className="type-title" style={{ margin: "0 0 10px" }}>
+            {category.name}
+          </h1>
+          {category.description ? (
+            <p className="type-body" style={{ margin: 0 }}>
+              {category.description}
+            </p>
+          ) : null}
+        </div>
       </header>
       <Suspense fallback={<VideoGridSkeleton count={8} />}>
         <CategoryVideos slug={slug} />

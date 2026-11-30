@@ -45,7 +45,7 @@ export function AgeGate() {
           Confirm you are 18 or older
         </h2>
         <p className="type-body" style={{ margin: "0 0 16px" }}>
-          Callum is an adult discovery product. This acknowledgment is a soft UX gate
+          This is an adult discovery product. This acknowledgment is a soft UX gate
           stored in sessionStorage. It is not jurisdiction-grade age verification and
           does not replace legal AV requirements where they apply.
         </p>

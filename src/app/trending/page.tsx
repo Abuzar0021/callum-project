@@ -28,14 +28,19 @@ export default function TrendingPage() {
           { name: "Trending", path: "/trending" },
         ]}
       />
-      <header className="motion-fade-up" style={{ marginBottom: 28, maxWidth: 640 }}>
-        <h1 className="type-title" style={{ margin: "0 0 10px" }}>
-          Trending
-        </h1>
-        <p className="type-body" style={{ margin: 0 }}>
-          Ordered by an internal demo score for layout testing. Not a claim about real
-          traffic or popularity.
-        </p>
+      <header className="motion-fade-up section-heading" style={{ marginBottom: 28, maxWidth: 640, alignItems: "start" }}>
+        <div>
+          <p className="type-meta" style={{ marginBottom: 8 }}>
+            Catalog
+          </p>
+          <h1 className="type-title" style={{ margin: "0 0 10px" }}>
+            Trending
+          </h1>
+          <p className="type-body" style={{ margin: 0 }}>
+            Ordered by an internal demo score for layout testing. Not a claim about real
+            traffic or popularity.
+          </p>
+        </div>
       </header>
       <Suspense fallback={<VideoGridSkeleton count={8} />}>
         <TrendingList />

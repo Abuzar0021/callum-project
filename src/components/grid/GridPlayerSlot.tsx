@@ -42,6 +42,8 @@ export function GridPlayerSlot({
     if (!el) return;
     el.muted = slot.muted;
     el.loop = slot.loop;
+    // Cached media may have already fired canplay before React attached handlers.
+    if (el.readyState >= 2) setReady(true);
   }, [slot.muted, slot.loop, slot.source]);
 
   async function togglePlay() {
@@ -61,6 +63,7 @@ export function GridPlayerSlot({
         } else {
           await el.play();
         }
+        setReady(true);
         setPlaying(true);
       } else {
         el.pause();
@@ -113,21 +116,25 @@ export function GridPlayerSlot({
               />
             ) : null}
             <video
+              key={libraryVideo.streamUrl}
               ref={videoRef}
               className="grid-slot-video"
               playsInline
               preload="metadata"
+              src={libraryVideo.streamUrl}
               poster={libraryVideo.posterUrl || libraryVideo.thumbnailUrl || undefined}
               muted={slot.muted}
               loop={slot.loop}
+              onLoadedMetadata={() => setReady(true)}
               onLoadedData={() => setReady(true)}
               onCanPlay={() => setReady(true)}
-              onPlay={() => setPlaying(true)}
+              onPlay={() => {
+                setReady(true);
+                setPlaying(true);
+              }}
               onPause={() => setPlaying(false)}
               onClick={togglePlay}
-            >
-              <source src={libraryVideo.streamUrl} type="video/mp4" />
-            </video>
+            />
           </>
         ) : null}
 
