@@ -54,6 +54,8 @@ External embeds on the watch grid support Callum library titles, YouTube, and Vi
 
 Keyword intelligence: `/admin/keywords`. Set `SEMRUSH_API_KEY` for live Semrush enrichment. Without it, the dashboard stays in clearly labeled demo mode and does not pretend to call Semrush live.
 
+Publishing automation (Milestone 4): `/admin/sources`, `/admin/imports`, `/admin/moderation`, `/admin/queue`, `/admin/jobs`. CSV and manual connectors are demo-authorized. The Reddit connector is a stub only (`PENDING_COMMERCIAL`) and will not ingest live content until commercial authorization exists. Publish never runs without eligibility checks and moderation approval.
+
 ### Full stack via Compose
 
 ```bash
@@ -76,8 +78,10 @@ docker compose up --build
 - Adults only. No CSAM.
 - Age/consent, reporting, and takedown workflows are stubbed and documented under Content policy.
 - Do not scrape protected sources. Demo data is synthetic.
+- Content connectors require authorization. Reddit remains a stub until commercial approval.
+- Publishing is gated: eligibility + moderation must pass before go-live. Scheduled publish records a sitemap refresh log entry.
 - SEO foundation only. No Indexing API misuse claims.
 
-## Milestone 1 status
+## Milestone status
 
-See `TASKS.md`.
+See `TASKS.md` for Milestones 1 through 4.

@@ -26,6 +26,18 @@ export default async function AdminLayout({
           <Link href="/admin/queue" className="nav-link">
             Publish queue
           </Link>
+          <Link href="/admin/sources" className="nav-link">
+            Sources
+          </Link>
+          <Link href="/admin/imports" className="nav-link">
+            Imports
+          </Link>
+          <Link href="/admin/moderation" className="nav-link">
+            Moderation
+          </Link>
+          <Link href="/admin/jobs" className="nav-link">
+            Job logs
+          </Link>
           <Link href="/admin/ads" className="nav-link">
             Ads
           </Link>

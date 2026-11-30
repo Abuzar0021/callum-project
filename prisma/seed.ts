@@ -224,6 +224,10 @@ async function main() {
       name: "Callum Demo Library",
       notes: "Synthetic demo source. Not a live scrape. Rights placeholders only.",
       isTrusted: true,
+      connectorType: "MANUAL",
+      authStatus: "DEMO",
+      isDemo: true,
+      requiresCommercialAuth: false,
     },
     create: {
       name: "Callum Demo Library",
@@ -231,6 +235,60 @@ async function main() {
       websiteUrl: "https://example.com",
       notes: "Synthetic demo source. Not a live scrape. Rights placeholders only.",
       isTrusted: true,
+      connectorType: "MANUAL",
+      authStatus: "DEMO",
+      isDemo: true,
+      requiresCommercialAuth: false,
+    },
+  });
+
+  await prisma.source.upsert({
+    where: { slug: "csv-authorized-import" },
+    update: {
+      name: "CSV authorized import",
+      notes: "Demo-authorized CSV connector for Milestone 4. Not a scrape.",
+      isTrusted: true,
+      connectorType: "CSV",
+      authStatus: "AUTHORIZED",
+      isDemo: true,
+      requiresCommercialAuth: false,
+    },
+    create: {
+      name: "CSV authorized import",
+      slug: "csv-authorized-import",
+      notes: "Demo-authorized CSV connector for Milestone 4. Not a scrape.",
+      isTrusted: true,
+      connectorType: "CSV",
+      authStatus: "AUTHORIZED",
+      isDemo: true,
+      requiresCommercialAuth: false,
+    },
+  });
+
+  await prisma.source.upsert({
+    where: { slug: "reddit-stub" },
+    update: {
+      name: "Reddit (stub)",
+      notes:
+        "Stub only. Commercial authorization and partner approval required before any live Reddit ingestion. Callum will not scrape protected sources.",
+      isTrusted: false,
+      connectorType: "REDDIT_STUB",
+      authStatus: "PENDING_COMMERCIAL",
+      isDemo: true,
+      requiresCommercialAuth: true,
+      websiteUrl: "https://www.reddit.com",
+    },
+    create: {
+      name: "Reddit (stub)",
+      slug: "reddit-stub",
+      notes:
+        "Stub only. Commercial authorization and partner approval required before any live Reddit ingestion. Callum will not scrape protected sources.",
+      isTrusted: false,
+      connectorType: "REDDIT_STUB",
+      authStatus: "PENDING_COMMERCIAL",
+      isDemo: true,
+      requiresCommercialAuth: true,
+      websiteUrl: "https://www.reddit.com",
     },
   });
 
@@ -401,29 +459,79 @@ async function main() {
 
   const draft = await prisma.video.upsert({
     where: { slug: "pending-velvet-cut" },
-    update: {},
+    update: {
+      publishStatus: PublishStatus.DRAFT,
+      moderationStatus: ModerationStatus.PENDING,
+      rightsStatus: RightsStatus.UNKNOWN,
+      ageVerifiedClaim: false,
+      consentDocumented: false,
+      seoTitle: "Pending Velvet Cut | Callum",
+      seoDescription: "Demo draft awaiting moderation gates.",
+      sourceId: source.id,
+    },
     create: {
       slug: "pending-velvet-cut",
       title: "Pending Velvet Cut",
-      description: "Demo draft in the publishing queue. Not publicly listed.",
+      description: "Demo draft awaiting moderation. Not publicly listed.",
       durationSeconds: 400,
       thumbnailUrl: "/media/demo/velvet.svg",
       isDemo: true,
-      publishStatus: PublishStatus.QUEUED,
+      publishStatus: PublishStatus.DRAFT,
       moderationStatus: ModerationStatus.PENDING,
       rightsStatus: RightsStatus.UNKNOWN,
+      ageVerifiedClaim: false,
+      consentDocumented: false,
+      seoTitle: "Pending Velvet Cut | Callum",
+      seoDescription: "Demo draft awaiting moderation gates.",
       sourceId: source.id,
     },
   });
 
-  await prisma.publishQueueItem.deleteMany({ where: { videoId: draft.id } });
+  const ready = await prisma.video.upsert({
+    where: { slug: "ready-slate-cut" },
+    update: {
+      publishStatus: PublishStatus.QUEUED,
+      moderationStatus: ModerationStatus.APPROVED,
+      rightsStatus: RightsStatus.CLEARED,
+      ageVerifiedClaim: true,
+      consentDocumented: true,
+      rightsNotes: "Demo clearance for scheduled publish path.",
+      seoTitle: "Ready Slate Cut | Callum",
+      seoDescription: "Eligible demo title waiting on the scheduled publish runner.",
+      sourceId: source.id,
+    },
+    create: {
+      slug: "ready-slate-cut",
+      title: "Ready Slate Cut",
+      description: "Eligible demo title for gated scheduled publish. Synthetic catalog entry.",
+      durationSeconds: 455,
+      thumbnailUrl: "/media/demo/steel-cut.svg",
+      isDemo: true,
+      publishStatus: PublishStatus.QUEUED,
+      moderationStatus: ModerationStatus.APPROVED,
+      rightsStatus: RightsStatus.CLEARED,
+      ageVerifiedClaim: true,
+      consentDocumented: true,
+      rightsNotes: "Demo clearance for scheduled publish path.",
+      seoTitle: "Ready Slate Cut | Callum",
+      seoDescription: "Eligible demo title waiting on the scheduled publish runner.",
+      sourceId: source.id,
+    },
+  });
+
+  await prisma.publishQueueItem.deleteMany({
+    where: { videoId: { in: [draft.id, ready.id] } },
+  });
   await prisma.publishQueueItem.create({
     data: {
-      videoId: draft.id,
+      videoId: ready.id,
       status: PublishStatus.QUEUED,
-      scheduledAt: new Date("2026-12-01T10:00:00Z"),
-      notes: "Waiting on rights notes before publish.",
+      scheduledAt: new Date("2026-01-01T10:00:00Z"),
+      notes: "Due scheduled demo item. Eligibility and moderation already passed.",
       createdBy: admin.id,
+      eligibilityPassed: true,
+      eligibilityNotes: "Eligible.",
+      moderationApproved: true,
     },
   });
 

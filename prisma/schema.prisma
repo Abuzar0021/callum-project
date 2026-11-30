@@ -123,42 +123,83 @@ model ProhibitedTerm {
   createdAt DateTime @default(now())
 }
 
-model Source {
-  id          String   @id @default(cuid())
-  name        String
-  slug        String   @unique
-  websiteUrl  String?
-  notes       String?
-  isTrusted   Boolean  @default(false)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+enum ConnectorType {
+  MANUAL
+  CSV
+  REDDIT_STUB
+}
 
-  videos Video[]
+enum ConnectorAuthStatus {
+  DEMO
+  AUTHORIZED
+  PENDING_COMMERCIAL
+  DISABLED
+}
+
+enum ImportJobStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+enum ImportItemStatus {
+  PENDING
+  IMPORTED
+  DUPLICATE
+  REJECTED
+  FAILED
+}
+
+enum JobLogLevel {
+  INFO
+  WARN
+  ERROR
+}
+
+model Source {
+  id               String              @id @default(cuid())
+  name             String
+  slug             String              @unique
+  websiteUrl       String?
+  notes            String?
+  isTrusted        Boolean             @default(false)
+  connectorType    ConnectorType       @default(MANUAL)
+  authStatus       ConnectorAuthStatus @default(DEMO)
+  isDemo           Boolean             @default(true)
+  requiresCommercialAuth Boolean       @default(false)
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  videos     Video[]
+  importJobs ImportJob[]
 }
 
 model Video {
-  id               String           @id @default(cuid())
-  slug             String           @unique
-  title            String
-  description      String?
-  durationSeconds  Int?
-  thumbnailUrl     String?
-  posterUrl        String?
-  streamUrl        String?
-  isDemo           Boolean          @default(true)
-  publishStatus    PublishStatus    @default(DRAFT)
-  moderationStatus ModerationStatus @default(PENDING)
-  rightsStatus     RightsStatus     @default(UNKNOWN)
-  rightsNotes      String?
-  ageVerifiedClaim Boolean          @default(false)
-  consentDocumented Boolean         @default(false)
-  publishedAt      DateTime?
-  trendingScore    Int              @default(0)
-  seoTitle         String?
-  seoDescription   String?
-  canonicalPath    String?
-  createdAt        DateTime         @default(now())
-  updatedAt        DateTime         @updatedAt
+  id                String           @id @default(cuid())
+  slug              String           @unique
+  title             String
+  description       String?
+  durationSeconds   Int?
+  thumbnailUrl      String?
+  posterUrl         String?
+  streamUrl         String?
+  externalId        String?
+  contentHash       String?
+  isDemo            Boolean          @default(true)
+  publishStatus     PublishStatus    @default(DRAFT)
+  moderationStatus  ModerationStatus @default(PENDING)
+  rightsStatus      RightsStatus     @default(UNKNOWN)
+  rightsNotes       String?
+  ageVerifiedClaim  Boolean          @default(false)
+  consentDocumented Boolean          @default(false)
+  publishedAt       DateTime?
+  trendingScore     Int              @default(0)
+  seoTitle          String?
+  seoDescription    String?
+  canonicalPath     String?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
 
   sourceId String?
   source   Source? @relation(fields: [sourceId], references: [id])
@@ -167,6 +208,11 @@ model Video {
   keywords     VideoKeyword[]
   queueItems   PublishQueueItem[]
   reports      Report[]
+  importItems  ImportJobItem[]
+
+  @@index([contentHash])
+  @@index([externalId])
+  @@index([publishStatus, moderationStatus])
 }
 
 model VideoCategory {
@@ -188,18 +234,85 @@ model VideoKeyword {
 }
 
 model PublishQueueItem {
-  id          String        @id @default(cuid())
-  videoId     String
-  status      PublishStatus @default(QUEUED)
-  scheduledAt DateTime?
-  publishedAt DateTime?
-  notes       String?
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
+  id                 String        @id @default(cuid())
+  videoId            String
+  status             PublishStatus @default(QUEUED)
+  scheduledAt        DateTime?
+  publishedAt        DateTime?
+  notes              String?
+  eligibilityPassed  Boolean       @default(false)
+  eligibilityNotes   String?
+  moderationApproved Boolean       @default(false)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
 
   video     Video  @relation(fields: [videoId], references: [id], onDelete: Cascade)
   createdBy String?
   creator   User?  @relation(fields: [createdBy], references: [id])
+
+  @@index([status, scheduledAt])
+}
+
+model ImportJob {
+  id           String          @id @default(cuid())
+  sourceId     String?
+  connector    ConnectorType   @default(CSV)
+  status       ImportJobStatus @default(PENDING)
+  filename     String?
+  itemCount    Int             @default(0)
+  importedCount Int            @default(0)
+  duplicateCount Int           @default(0)
+  rejectedCount Int            @default(0)
+  errorMessage String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  completedAt  DateTime?
+
+  source Source?         @relation(fields: [sourceId], references: [id])
+  items  ImportJobItem[]
+  logs   JobLog[]
+}
+
+model ImportJobItem {
+  id             String           @id @default(cuid())
+  jobId          String
+  status         ImportItemStatus @default(PENDING)
+  rawTitle       String
+  rawDescription String?
+  rawExternalId  String?
+  rawCategory    String?
+  rawKeywords    String?
+  suggestedSeoTitle String?
+  suggestedSeoDescription String?
+  message        String?
+  videoId        String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  job   ImportJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  video Video?    @relation(fields: [videoId], references: [id])
+}
+
+model JobLog {
+  id        String      @id @default(cuid())
+  jobType   String
+  level     JobLogLevel @default(INFO)
+  message   String
+  meta      String?
+  importJobId String?
+  createdAt DateTime    @default(now())
+
+  importJob ImportJob? @relation(fields: [importJobId], references: [id], onDelete: Cascade)
+
+  @@index([jobType, createdAt])
+}
+
+model SitemapRefresh {
+  id          String   @id @default(cuid())
+  triggeredBy String
+  videoCount  Int
+  note        String?
+  createdAt   DateTime @default(now())
 }
 
 model AdSlot {
