@@ -52,6 +52,8 @@ Admin: [http://localhost:3000/admin/login](http://localhost:3000/admin/login) us
 
 External embeds on the watch grid support Callum library titles, YouTube, and Vimeo only. Adult tube iframes are intentionally unsupported.
 
+Keyword intelligence: `/admin/keywords`. Set `SEMRUSH_API_KEY` for live Semrush enrichment. Without it, the dashboard stays in clearly labeled demo mode and does not pretend to call Semrush live.
+
 ### Full stack via Compose
 
 ```bash

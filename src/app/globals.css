@@ -903,3 +903,109 @@ img {
     transition: none !important;
   }
 }
+
+/* Keyword intelligence admin */
+.kw-mode-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: baseline;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  font-size: 0.875rem;
+}
+
+.kw-mode-banner.is-demo {
+  border-color: var(--accent);
+}
+
+.kw-mode-banner.is-live strong {
+  color: var(--text);
+}
+
+.kw-panels {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 1100px) {
+  .kw-panels {
+    grid-template-columns: 1.2fr 0.9fr;
+    align-items: start;
+  }
+}
+
+.kw-panel {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.kw-filter-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+
+.kw-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.kw-table-wrap {
+  overflow: auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.kw-table {
+  min-width: 1080px;
+}
+
+.kw-table tr.is-prohibited {
+  background: rgba(196, 92, 74, 0.08);
+}
+
+.kw-table tr.is-dupe {
+  background: rgba(201, 168, 124, 0.06);
+}
+
+.kw-status {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.kw-status-approved {
+  border-color: #6f8f6a;
+  color: #cfe0cc;
+}
+
+.kw-status-prohibited,
+.kw-status-rejected {
+  border-color: var(--danger);
+  color: #e7b2aa;
+}
+
+.kw-actions {
+  display: grid;
+  gap: 6px;
+  min-width: 160px;
+}
+
+.kw-link-label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}

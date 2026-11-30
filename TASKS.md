@@ -80,8 +80,22 @@
 - [x] Visual review screenshots under `media/milestone-2/`
 - [x] Open PR (stacked on Milestone 1 when possible)
 
+## Milestone 3
+
+### Keyword intelligence
+
+- [x] Semrush adapter (live with key, labeled demo otherwise)
+- [x] Admin keyword dashboard with dense tables
+- [x] CSV import / export
+- [x] Volume / difficulty / competition filters + country + sorting
+- [x] Duplicate detection
+- [x] Approval workflow
+- [x] Keyword-to-content linking
+- [x] Prohibited / unlawful term screening
+- [x] Screenshots under `media/milestone-3/`
+- [x] Stacked PR above Milestone 2
+
 ## Later
 
-- [ ] Semrush dashboard
 - [ ] Publishing automation connectors
 - [ ] Approved Candy.ai creatives (replace demo ads)
