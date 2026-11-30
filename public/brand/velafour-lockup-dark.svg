@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="66" viewBox="0 0 390 66" fill="none" role="img" aria-labelledby="title">
+  <title id="title">VELAFOUR wordmark for dark background</title>
+  <g transform="translate(0 5) scale(.875)">
+    <path d="M5 5h54v54H5z" stroke="#DED9D0" stroke-width="1.5"/>
+    <path d="M10 11h18v17H10zM36 11h18v17H36zM10 36h18v17H10z" fill="#E8E3D8"/>
+    <path d="M36 36h18v17H36z" fill="#C9A87C"/>
+    <path d="M32 10v44M10 32h44" stroke="#101011" stroke-width="4"/>
+  </g>
+  <text x="75" y="42" font-family="Geist,Inter,Arial,sans-serif" font-size="29" font-weight="620" letter-spacing="2.8" fill="#F2F1EE">VELA<tspan fill="#C9A87C">FOUR</tspan></text>
+</svg>
