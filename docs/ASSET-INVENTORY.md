@@ -11,9 +11,11 @@ These assets are **original editable vector source** made for this project. The 
 
 ## Direction and constraints
 
+Current owner visual reference: Candy.ai — read `docs/CANDY-DESIGN-REFERENCE.md`; match black/pink mood and strong browsing hierarchy without copying Candy.ai branding, assets, or proprietary implementation.
+
 - Text brand **VELAFOUR** is **provisional**; do not legally assert ownership or purchase domains without approval.
-- Logo concept: four deliberate video frames, with one warm brass accent tile. Rectilinear, no gradients or glow.
-- Warm brass `#C9A87C` is an interaction/identity accent, not a full-screen overlay.
+- Logo concept: four deliberate video frames, with one pink accent tile. Rectilinear, no gradients or glow.
+- Rose pink `#F25582` is the Candy.ai-inspired (not copied) interaction/identity accent, not a full-screen overlay. All colors remain solid; avoid gradients.
 - Wordmark uses font-family fallback (not embedded fonts). To produce a final proprietary wordmark, professionally outline licensed type after approval.
 - Every eventual public thumbnail, banner, video, ad and category image must have recorded usage rights, source attribution where required, appropriate adults-only consent verification and a clear takedown path.
 - Candy.ai creative assets may only be used under its documented approved partner terms; these assets are **not** Candy.ai materials.
