@@ -1,0 +1,195 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { VideoGrid } from "@/components/video/VideoGrid";
+import { VideoGridSkeleton } from "@/components/ui/Skeleton";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { ButtonLink } from "@/components/ui/Button";
+import { pageMetadata, videoJsonLd } from "@/lib/seo";
+import { formatDuration } from "@/lib/site";
+import { getPublishedVideo, relatedVideos } from "@/lib/videos";
+
+type Props = { params: Promise<{ slug: string }> };
+export const dynamic = "force-dynamic";
+
+
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const video = await getPublishedVideo(slug);
+  if (!video) {
+    return pageMetadata({
+      title: "Video not found",
+      description: "This video is not available.",
+      path: `/video/${slug}`,
+      noIndex: true,
+    });
+  }
+  return pageMetadata({
+    title: video.seoTitle ?? video.title,
+    description: video.seoDescription ?? video.description ?? `${video.title} on Callum.`,
+    path: `/video/${video.slug}`,
+  });
+}
+
+async function Related({
+  videoId,
+  categoryIds,
+}: {
+  videoId: string;
+  categoryIds: string[];
+}) {
+  const related = await relatedVideos(videoId, categoryIds, 4);
+  if (!related.length) return null;
+  return (
+    <section style={{ marginTop: 48 }}>
+      <h2 className="type-section" style={{ marginBottom: 16 }}>
+        Related
+      </h2>
+      <VideoGrid videos={related} />
+    </section>
+  );
+}
+
+export default async function VideoPage({ params }: Props) {
+  const { slug } = await params;
+  const video = await getPublishedVideo(slug);
+  if (!video) notFound();
+
+  const duration = formatDuration(video.durationSeconds);
+  const categoryIds = video.categories.map((c) => c.categoryId);
+
+  return (
+    <div>
+      <JsonLd data={videoJsonLd(video)} />
+      <Breadcrumbs
+        items={[
+          { name: "Home", path: "/" },
+          ...(video.categories[0]
+            ? [
+                {
+                  name: video.categories[0].category.name,
+                  path: `/category/${video.categories[0].category.slug}`,
+                },
+              ]
+            : []),
+          { name: video.title, path: `/video/${video.slug}` },
+        ]}
+      />
+
+      <div className="video-detail-grid">
+        <article className="motion-fade-up">
+          <div
+            className="video-card-media"
+            style={{ marginBottom: 20, aspectRatio: "16 / 9" }}
+          >
+            {video.posterUrl || video.thumbnailUrl ? (
+              <Image
+                src={video.posterUrl || video.thumbnailUrl || ""}
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 760px"
+                style={{ objectFit: "cover" }}
+              />
+            ) : null}
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                display: "grid",
+                placeItems: "center",
+                background: "rgba(16,16,17,0.35)",
+              }}
+            >
+              <span
+                className="btn btn-ghost"
+                style={{ pointerEvents: "none", background: "var(--surface)" }}
+              >
+                Demo player placeholder
+              </span>
+            </div>
+          </div>
+
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
+            {video.isDemo ? <span className="demo-badge">Demo content</span> : null}
+            {duration ? <span className="type-meta">{duration}</span> : null}
+            <span className="type-meta">Rights: {video.rightsStatus.toLowerCase()}</span>
+          </div>
+
+          <h1 className="type-title" style={{ margin: "0 0 12px" }}>
+            {video.title}
+          </h1>
+          {video.description ? (
+            <p className="type-body" style={{ margin: "0 0 20px", maxWidth: 640 }}>
+              {video.description}
+            </p>
+          ) : null}
+
+          <dl
+            style={{
+              display: "grid",
+              gap: 10,
+              margin: "0 0 24px",
+              fontSize: "0.875rem",
+            }}
+          >
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <dt className="type-meta" style={{ minWidth: 88 }}>
+                Categories
+              </dt>
+              <dd style={{ margin: 0 }}>
+                {video.categories.map((c) => (
+                  <Link
+                    key={c.category.slug}
+                    href={`/category/${c.category.slug}`}
+                    className="nav-link"
+                    style={{ marginRight: 12 }}
+                  >
+                    {c.category.name}
+                  </Link>
+                ))}
+              </dd>
+            </div>
+            {video.keywords.length ? (
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                <dt className="type-meta" style={{ minWidth: 88 }}>
+                  Keywords
+                </dt>
+                <dd style={{ margin: 0, color: "var(--text-muted)" }}>
+                  {video.keywords.map((k) => k.keyword.label).join(", ")}
+                </dd>
+              </div>
+            ) : null}
+            {video.source ? (
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                <dt className="type-meta" style={{ minWidth: 88 }}>
+                  Source
+                </dt>
+                <dd style={{ margin: 0, color: "var(--text-muted)" }}>{video.source.name}</dd>
+              </div>
+            ) : null}
+          </dl>
+
+          <ButtonLink href={`/report?video=${video.slug}`} variant="ghost">
+            Report this title
+          </ButtonLink>
+        </article>
+
+        <aside>
+          <AdSlot label="Video sidebar" />
+          <p className="type-body" style={{ marginTop: 18, fontSize: "0.875rem", lineHeight: 1.5 }}>
+            Age and consent fields are recorded for catalog hygiene. This demo does not
+            stream real adult media.
+          </p>
+        </aside>
+      </div>
+
+      <Suspense fallback={<div style={{ marginTop: 48 }}><VideoGridSkeleton count={4} /></div>}>
+        <Related videoId={video.id} categoryIds={categoryIds} />
+      </Suspense>
+    </div>
+  );
+}
