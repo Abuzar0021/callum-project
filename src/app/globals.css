@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #101011;
-  --surface: #19191b;
-  --surface-raised: #242426;
-  --text: #f2f1ee;
-  --text-muted: #b7b6b2;
-  --border: #3a3a3c;
-  --border-subtle: #2e2e30;
-  --accent: #c9a87c;
-  --accent-press: #b89564;
-  --danger: #c45c4a;
-  --focus: #f2f1ee;
+  --bg: #101012;
+  --surface: #19191c;
+  --surface-raised: #242428;
+  --text: #f6f4f5;
+  --text-muted: #b5b2b7;
+  --border: #35343a;
+  --border-subtle: #2c2b30;
+  --accent: #f25582;
+  --accent-press: #e34271;
+  --accent-soft: #342029;
+  --danger: #d15d66;
+  --focus: #fff1f6;
   --radius-sm: 2px;
   --radius-md: 4px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -223,7 +224,7 @@ img {
   }
 }
 
-/* Premium skeleton: solid fill + subtle noise, no gradient shimmer */
+/* Editorial skeleton: solid fill + subtle noise, no gradient shimmer */
 .skel {
   position: relative;
   overflow: hidden;
@@ -448,7 +449,7 @@ img {
 
 .btn-primary {
   background: var(--accent);
-  color: #171614;
+  color: #130b10;
   border-color: var(--accent);
 }
 
