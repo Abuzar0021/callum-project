@@ -1,0 +1,27 @@
+import { describe, expect, it } from "vitest";
+import { breadcrumbJsonLd, videoJsonLd } from "@/lib/seo";
+
+describe("seo helpers", () => {
+  it("builds breadcrumb json-ld", () => {
+    const data = breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Editorial", path: "/category/editorial" },
+    ]);
+    expect(data["@type"]).toBe("BreadcrumbList");
+    expect(data.itemListElement).toHaveLength(2);
+  });
+
+  it("builds video json-ld without inventing stats", () => {
+    const data = videoJsonLd({
+      title: "Amber Room Study",
+      description: "Demo title",
+      slug: "amber-room-study",
+      thumbnailUrl: "/media/demo/amber-room.svg",
+      publishedAt: new Date("2026-01-15T12:00:00Z"),
+      durationSeconds: 842,
+    });
+    expect(data["@type"]).toBe("VideoObject");
+    expect(data.isFamilyFriendly).toBe(false);
+    expect(data).not.toHaveProperty("interactionStatistic");
+  });
+});
