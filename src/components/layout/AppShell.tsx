@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { AgeGate } from "@/components/layout/AgeGate";
 import { ProvisionalBanner } from "@/components/layout/ProvisionalBanner";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
@@ -22,6 +23,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       {!isAdmin ? <SiteFooter /> : null}
+      {!isAdmin ? <MobileBottomNav /> : null}
     </>
   );
 }

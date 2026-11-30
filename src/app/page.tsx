@@ -5,11 +5,11 @@ import { VideoGrid } from "@/components/video/VideoGrid";
 import { VideoGridSkeleton } from "@/components/ui/Skeleton";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { ButtonLink } from "@/components/ui/Button";
-import { DbUnavailableNotice } from "@/components/layout/DbStatus";
+import { CatalogNotice, DbUnavailableNotice } from "@/components/layout/DbStatus";
 import { pageMetadata } from "@/lib/seo";
 import { provisionalBrand } from "@/lib/brand";
 import { isDatabaseConfigured } from "@/lib/db";
-import { listCategories, listPublishedVideos } from "@/lib/videos";
+import { listCategoriesResult, listPublishedVideosResult } from "@/lib/videos";
 export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata({
@@ -24,11 +24,34 @@ async function HomeCatalog() {
     return <DbUnavailableNotice />;
   }
 
-  const [videos, categories, featured] = await Promise.all([
-    listPublishedVideos({ take: 8, order: "recent", cardsOnly: true }),
-    listCategories(),
-    listPublishedVideos({ take: 1, order: "trending", cardsOnly: true }),
+  const [videosResult, categoriesResult, featuredResult] = await Promise.all([
+    listPublishedVideosResult({ take: 8, order: "recent", cardsOnly: true }),
+    listCategoriesResult(),
+    listPublishedVideosResult({ take: 1, order: "trending", cardsOnly: true }),
   ]);
+
+  if (
+    videosResult.status !== "ok" ||
+    categoriesResult.status !== "ok" ||
+    featuredResult.status !== "ok"
+  ) {
+    const failed =
+      videosResult.status === "error" ||
+      categoriesResult.status === "error" ||
+      featuredResult.status === "error";
+    return failed ? (
+      <CatalogNotice
+        title="Catalog unavailable"
+        body="The database is configured but queries failed. Check Postgres connectivity and application logs, then retry."
+      />
+    ) : (
+      <DbUnavailableNotice />
+    );
+  }
+
+  const videos = videosResult.data;
+  const categories = categoriesResult.data;
+  const featured = featuredResult.data;
   const lead = featured[0] ?? videos[0];
 
   return (
@@ -77,7 +100,10 @@ async function HomeCatalog() {
           </Link>
         </section>
       ) : (
-        <DbUnavailableNotice detail="Database is configured but the demo catalog is empty. Run prisma db seed." />
+        <CatalogNotice
+          title="Catalog empty"
+          body="Database is configured but the demo catalog has no published titles yet. Run prisma db seed."
+        />
       )}
 
       <section className="section-block" aria-labelledby="categories-heading">
@@ -162,7 +188,7 @@ export default function HomePage() {
         </p>
         <h1 className="type-display home-hero-title">
           <span className="home-hero-muted">Find.</span> Watch.{" "}
-          <span className="home-hero-accent">Compare.</span>
+          <span className="home-hero-accent">Four-view.</span>
         </h1>
         <p className="type-body home-hero-lede">
           Calm editorial discovery for adult video: honest metadata, technical SEO, and a

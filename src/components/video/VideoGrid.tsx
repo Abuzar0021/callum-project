@@ -26,8 +26,8 @@ export function VideoGrid({
       className="motion-stagger"
       style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
-        gap: 20,
+        gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+        gap: 16,
       }}
     >
       {videos.map((video) => (

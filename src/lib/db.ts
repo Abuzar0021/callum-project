@@ -16,13 +16,25 @@ if (process.env.NODE_ENV !== "production") {
   globalForPrisma.prisma = prisma;
 }
 
-/** Run a DB read; return fallback when DATABASE_URL is missing or the query fails. */
-export async function withDb<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
-  if (!isDatabaseConfigured()) return fallback;
+export type DbReadResult<T> =
+  | { status: "ok"; data: T }
+  | { status: "unconfigured" }
+  | { status: "error"; message: string };
+
+/** Distinguish missing config, query failure, and successful reads (including empty). */
+export async function readDb<T>(fn: () => Promise<T>): Promise<DbReadResult<T>> {
+  if (!isDatabaseConfigured()) return { status: "unconfigured" };
   try {
-    return await fn();
+    return { status: "ok", data: await fn() };
   } catch (error) {
-    console.error("[db]", error instanceof Error ? error.message : error);
-    return fallback;
+    const message = error instanceof Error ? error.message : "Database query failed";
+    console.error("[db]", message);
+    return { status: "error", message };
   }
+}
+
+/** Convenience for callers that only need a fallback value. Prefer `readDb` when UX must differ. */
+export async function withDb<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
+  const result = await readDb(fn);
+  return result.status === "ok" ? result.data : fallback;
 }

@@ -14,3 +14,22 @@ export function DbUnavailableNotice({ detail }: { detail?: string }) {
     </div>
   );
 }
+
+export function CatalogNotice({
+  title,
+  body,
+}: {
+  title: string;
+  body: string;
+}) {
+  return (
+    <div className="db-unavailable" role="status">
+      <p className="type-meta" style={{ marginBottom: 8 }}>
+        {title}
+      </p>
+      <p className="type-body" style={{ margin: 0 }}>
+        {body}
+      </p>
+    </div>
+  );
+}

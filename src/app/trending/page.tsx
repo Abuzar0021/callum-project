@@ -2,10 +2,11 @@ import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { VideoGrid } from "@/components/video/VideoGrid";
 import { VideoGridSkeleton } from "@/components/ui/Skeleton";
+import { CatalogNotice, DbUnavailableNotice } from "@/components/layout/DbStatus";
 import { pageMetadata } from "@/lib/seo";
-import { listPublishedVideos } from "@/lib/videos";
+import { isDatabaseConfigured } from "@/lib/db";
+import { listPublishedVideosResult } from "@/lib/videos";
 export const dynamic = "force-dynamic";
-
 
 export const metadata = pageMetadata({
   title: "Trending",
@@ -15,8 +16,30 @@ export const metadata = pageMetadata({
 });
 
 async function TrendingList() {
-  const videos = await listPublishedVideos({ take: 16, order: "trending", cardsOnly: true });
-  return <VideoGrid videos={videos} emptyTitle="No trending titles" />;
+  if (!isDatabaseConfigured()) {
+    return <DbUnavailableNotice />;
+  }
+
+  const result = await listPublishedVideosResult({
+    take: 16,
+    order: "trending",
+    cardsOnly: true,
+  });
+
+  if (result.status === "error") {
+    return (
+      <CatalogNotice
+        title="Trending unavailable"
+        body="The database is configured but trending queries failed. Check Postgres connectivity and retry."
+      />
+    );
+  }
+
+  if (result.status !== "ok") {
+    return <DbUnavailableNotice />;
+  }
+
+  return <VideoGrid videos={result.data} emptyTitle="No trending titles" />;
 }
 
 export default function TrendingPage() {

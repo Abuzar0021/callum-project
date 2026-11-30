@@ -2,10 +2,10 @@ import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { WatchGrid } from "@/components/grid/WatchGrid";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { DbUnavailableNotice } from "@/components/layout/DbStatus";
+import { CatalogNotice, DbUnavailableNotice } from "@/components/layout/DbStatus";
 import { pageMetadata } from "@/lib/seo";
 import { isDatabaseConfigured } from "@/lib/db";
-import { listPublishedVideos } from "@/lib/videos";
+import { listPublishedVideosResult } from "@/lib/videos";
 
 export const dynamic = "force-dynamic";
 
@@ -17,15 +17,18 @@ export const metadata = pageMetadata({
 });
 
 export default async function WatchPage() {
-  const videos = await listPublishedVideos({ take: 24, cardsOnly: true });
-  const library = videos.map((v) => ({
-    slug: v.slug,
-    title: v.title,
-    thumbnailUrl: v.thumbnailUrl,
-    posterUrl: v.posterUrl,
-    streamUrl: v.streamUrl,
-    isDemo: v.isDemo,
-  }));
+  const videosResult = await listPublishedVideosResult({ take: 24, cardsOnly: true });
+  const library =
+    videosResult.status === "ok"
+      ? videosResult.data.map((v) => ({
+          slug: v.slug,
+          title: v.title,
+          thumbnailUrl: v.thumbnailUrl,
+          posterUrl: v.posterUrl,
+          streamUrl: v.streamUrl,
+          isDemo: v.isDemo,
+        }))
+      : [];
 
   return (
     <div>
@@ -50,6 +53,12 @@ export default async function WatchPage() {
         </div>
       </header>
       {!isDatabaseConfigured() ? <DbUnavailableNotice /> : null}
+      {videosResult.status === "error" ? (
+        <CatalogNotice
+          title="Library unavailable"
+          body="The database is configured but the watch library failed to load. Check Postgres connectivity and retry."
+        />
+      ) : null}
       <div className="watch-layout">
         <WatchGrid library={library} />
         <Suspense

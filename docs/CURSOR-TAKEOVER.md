@@ -13,6 +13,10 @@ Vercel's latest production deployment has state `READY` but the homepage fails a
 
 There are 9 npm-audit warnings from the latest build log (2 moderate / 5 high / 2 critical). Run a fresh audit to identify dependency chains, upgrade compatible packages, and retest; do not blindly `npm audit fix --force`.
 
+## IMPORTANT: Latest owner design instruction — Candy.ai reference
+
+The owner explicitly asks for **Candy.ai's design feel and color direction**, alongside the custom-coded quality benchmark of RIVR, Heritage Grove and MNV Associates. Read `docs/CANDY-DESIGN-REFERENCE.md`. Prioritize near-black/charcoal surfaces, rose pink interactive accents, a purposeful navigation rail, image-led discovery cards, compact filters, and premium mobile ergonomics. Adapt the layout for a video-discovery platform, not companion chat. Keep independent VELAFOUR prototype identity and custom artwork. **No gradients, glass, neon or generic template UX.** Apply these changes only in a review/preview PR until design and name are approved.
+
 ## Design brief and provided assets
 
 Read `docs/CREATIVE-DIRECTION.md` and `docs/ASSET-INVENTORY.md`. Review source brand SVGs under `public/brand/`. **No AI-slop aesthetic.** Use user's Vercel projects RIVR / Heritage Grove / MNV Associates as quality benchmarks, not clone sources.
