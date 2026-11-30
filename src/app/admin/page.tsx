@@ -17,13 +17,16 @@ export default async function AdminOverviewPage() {
   const session = await requireAdmin();
   if (!session) redirect("/admin/login");
 
-  const [published, queued, flagged, reports, categories] = await Promise.all([
-    prisma.video.count({ where: { publishStatus: "PUBLISHED" } }),
-    prisma.publishQueueItem.count({ where: { status: "QUEUED" } }),
-    prisma.video.count({ where: { moderationStatus: "FLAGGED" } }),
-    prisma.report.count({ where: { status: "open" } }),
-    prisma.category.count(),
-  ]);
+  const [published, queued, flagged, reports, categories, imports, pendingMod] =
+    await Promise.all([
+      prisma.video.count({ where: { publishStatus: "PUBLISHED" } }),
+      prisma.publishQueueItem.count({ where: { status: "QUEUED" } }),
+      prisma.video.count({ where: { moderationStatus: "FLAGGED" } }),
+      prisma.report.count({ where: { status: "open" } }),
+      prisma.category.count(),
+      prisma.importJob.count(),
+      prisma.video.count({ where: { moderationStatus: "PENDING" } }),
+    ]);
 
   const recentQueue = await prisma.publishQueueItem.findMany({
     take: 8,
@@ -51,7 +54,9 @@ export default async function AdminOverviewPage() {
         {[
           ["Published", published],
           ["Queued", queued],
+          ["Pending mod", pendingMod],
           ["Flagged", flagged],
+          ["Import jobs", imports],
           ["Open reports", reports],
           ["Categories", categories],
         ].map(([label, value]) => (
@@ -69,6 +74,21 @@ export default async function AdminOverviewPage() {
             </div>
           </div>
         ))}
+      </div>
+
+      <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 20 }}>
+        <Link href="/admin/sources" className="nav-link">
+          Sources
+        </Link>
+        <Link href="/admin/imports" className="nav-link">
+          Imports
+        </Link>
+        <Link href="/admin/moderation" className="nav-link">
+          Moderation
+        </Link>
+        <Link href="/admin/jobs" className="nav-link">
+          Job logs
+        </Link>
       </div>
 
       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12 }}>

@@ -95,7 +95,22 @@
 - [x] Screenshots under `media/milestone-3/`
 - [x] Stacked PR above Milestone 2
 
+## Milestone 4
+
+### Publishing automation
+
+- [x] Authorized connectors (manual + CSV; Reddit stub pending commercial auth)
+- [x] Metadata extraction, duplicate detection, source/rights tracking
+- [x] Category assignment, keyword association, SEO suggestions
+- [x] Publish queue with eligibility + moderation gates (no ungated auto-publish)
+- [x] Scheduled publishing + sitemap refresh logging on publish
+- [x] Admin UX: sources, imports, moderation, job logs
+- [x] Screenshots under Project store `media/milestone-4/`
+- [x] Stacked PR above Milestone 3 when possible
+- [x] Compliance blockers documented honestly (Reddit stub, demo connectors, no scraping)
+
 ## Later
 
-- [ ] Publishing automation connectors
+- [ ] Live Reddit connector after commercial authorization
 - [ ] Approved Candy.ai creatives (replace demo ads)
+
