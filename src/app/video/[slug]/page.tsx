@@ -9,6 +9,7 @@ import { VideoGridSkeleton } from "@/components/ui/Skeleton";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { ButtonLink } from "@/components/ui/Button";
 import { pageMetadata, videoJsonLd } from "@/lib/seo";
+import { shouldUnoptimizeImage } from "@/lib/media";
 import { formatDuration } from "@/lib/site";
 import { getPublishedVideo, relatedVideos } from "@/lib/videos";
 
@@ -110,7 +111,7 @@ export default async function VideoPage({ params }: Props) {
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 760px"
-                unoptimized={(video.posterUrl || video.thumbnailUrl || "").endsWith(".svg")}
+                unoptimized={shouldUnoptimizeImage(video.posterUrl || video.thumbnailUrl)}
                 style={{ objectFit: "cover" }}
               />
             ) : null}

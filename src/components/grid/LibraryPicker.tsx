@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { parseExternalSource } from "@/lib/embeds";
 import type { GridSlotSource } from "@/lib/grid-storage";
+import { shouldUnoptimizeImage } from "@/lib/media";
 
 export type LibraryVideo = {
   slug: string;
@@ -146,7 +147,7 @@ export function LibraryPicker({
                     alt={`${video.title} thumbnail`}
                     fill
                     sizes="96px"
-                    unoptimized={video.thumbnailUrl.endsWith(".svg")}
+                    unoptimized={shouldUnoptimizeImage(video.thumbnailUrl)}
                     style={{ objectFit: "cover" }}
                   />
                 ) : null}

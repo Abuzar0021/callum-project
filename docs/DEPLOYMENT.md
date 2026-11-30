@@ -16,6 +16,7 @@ Copy `.env.example` to `.env` and set:
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | yes for seed | Bootstrap admin created by `npm run db:seed` |
 | `SEMRUSH_API_KEY` | no | Live Semrush enrichment; without it, keyword metrics stay labeled demo |
 | `IMAGE_OPTIMIZATION` | no | Set to `0` to force Next image unoptimized mode |
+| `TRUST_PROXY` | no | Set to `1` only when ingress overwrites `X-Forwarded-For` / `X-Real-IP`. Leave unset for direct port exposure. |
 
 Never commit real secrets. Compose defaults are for local demo only.
 
@@ -55,5 +56,6 @@ npm start
 - [ ] HTTPS `SITE_URL` (enables secure admin cookies)
 - [ ] Postgres backups
 - [ ] Review rate limits (in-memory; use a shared store if you run multiple app replicas)
+- [ ] Set `TRUST_PROXY=1` only behind a proxy that overwrites client IP headers
 - [ ] Replace demo ads/connectors when credentials and partner assets exist
 - [ ] Jurisdiction age-verification plan (soft gate is not enough where law requires AV)

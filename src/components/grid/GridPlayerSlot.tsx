@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { GridSlotState } from "@/lib/grid-storage";
 import type { LibraryVideo } from "@/components/grid/LibraryPicker";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { shouldUnoptimizeImage } from "@/lib/media";
 
 export function GridPlayerSlot({
   slot,
@@ -104,7 +105,9 @@ export function GridPlayerSlot({
                 alt={`${libraryVideo.title} poster`}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                unoptimized={(libraryVideo.posterUrl || libraryVideo.thumbnailUrl || "").endsWith(".svg")}
+                unoptimized={shouldUnoptimizeImage(
+                  libraryVideo.posterUrl || libraryVideo.thumbnailUrl,
+                )}
                 style={{ objectFit: "cover" }}
                 className="grid-slot-poster"
               />
@@ -136,7 +139,7 @@ export function GridPlayerSlot({
                 alt={`${libraryVideo.title} thumbnail`}
                 fill
                 sizes="400px"
-                unoptimized={libraryVideo.thumbnailUrl.endsWith(".svg")}
+                unoptimized={shouldUnoptimizeImage(libraryVideo.thumbnailUrl)}
                 style={{ objectFit: "cover" }}
               />
             ) : null}
