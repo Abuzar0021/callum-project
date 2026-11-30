@@ -62,12 +62,139 @@ async function main() {
     });
   }
 
+  const prohibited = [
+    {
+      pattern: "underage",
+      label: "Minor-related term",
+      severity: "block",
+      notes: "Hard block for catalog intake.",
+    },
+    {
+      pattern: "nonconsensual",
+      label: "Non-consent term",
+      severity: "block",
+      notes: "Hard block for catalog intake.",
+    },
+  ];
+
+  for (const term of prohibited) {
+    await prisma.prohibitedTerm.upsert({
+      where: { pattern: term.pattern },
+      update: term,
+      create: term,
+    });
+  }
+
   const keywords = [
-    { slug: "slow-burn", label: "Slow burn" },
-    { slug: "dialogue", label: "Dialogue" },
-    { slug: "natural-light", label: "Natural light" },
-    { slug: "short-form", label: "Short form" },
-    { slug: "long-form", label: "Long form" },
+    {
+      slug: "slow-burn",
+      label: "Slow burn",
+      countryCode: "us",
+      searchVolume: 880,
+      difficulty: 26,
+      competition: 0.31,
+      cpc: 0.72,
+      reviewStatus: "APPROVED" as const,
+      source: "demo",
+      metricsMode: "demo",
+    },
+    {
+      slug: "dialogue",
+      label: "Dialogue",
+      countryCode: "us",
+      searchVolume: 640,
+      difficulty: 22,
+      competition: 0.27,
+      cpc: 0.55,
+      reviewStatus: "APPROVED" as const,
+      source: "demo",
+      metricsMode: "demo",
+    },
+    {
+      slug: "natural-light",
+      label: "Natural light",
+      countryCode: "us",
+      searchVolume: 710,
+      difficulty: 24,
+      competition: 0.25,
+      cpc: 0.61,
+      reviewStatus: "APPROVED" as const,
+      source: "demo",
+      metricsMode: "demo",
+    },
+    {
+      slug: "short-form",
+      label: "Short form",
+      countryCode: "us",
+      searchVolume: 1200,
+      difficulty: 33,
+      competition: 0.4,
+      cpc: 0.8,
+      reviewStatus: "APPROVED" as const,
+      source: "demo",
+      metricsMode: "demo",
+    },
+    {
+      slug: "long-form",
+      label: "Long form",
+      countryCode: "us",
+      searchVolume: 1500,
+      difficulty: 36,
+      competition: 0.44,
+      cpc: 0.91,
+      reviewStatus: "APPROVED" as const,
+      source: "demo",
+      metricsMode: "demo",
+    },
+    {
+      slug: "editorial-adult-video-us",
+      label: "editorial adult video",
+      countryCode: "us",
+      searchVolume: 2400,
+      difficulty: 38,
+      competition: 0.42,
+      cpc: 1.2,
+      reviewStatus: "PENDING" as const,
+      source: "demo",
+      metricsMode: "demo",
+    },
+    {
+      slug: "studio-adult-film-us",
+      label: "studio adult film",
+      countryCode: "us",
+      searchVolume: 1800,
+      difficulty: 44,
+      competition: 0.51,
+      cpc: 1.05,
+      reviewStatus: "PENDING" as const,
+      source: "demo",
+      metricsMode: "demo",
+    },
+    {
+      slug: "independent-adult-creators-us",
+      label: "independent adult creators",
+      countryCode: "us",
+      searchVolume: 990,
+      difficulty: 29,
+      competition: 0.33,
+      cpc: 0.88,
+      reviewStatus: "APPROVED" as const,
+      source: "demo",
+      metricsMode: "demo",
+    },
+    {
+      slug: "editorial-adult-video-us-dupe",
+      label: "editorial adult video",
+      countryCode: "us",
+      searchVolume: 2400,
+      difficulty: 38,
+      competition: 0.42,
+      cpc: 1.2,
+      reviewStatus: "PENDING" as const,
+      source: "csv",
+      metricsMode: "demo",
+      isDuplicate: true,
+    },
   ];
 
   for (const k of keywords) {
@@ -75,6 +202,19 @@ async function main() {
       where: { slug: k.slug },
       update: k,
       create: k,
+    });
+  }
+
+  const canonicalEditorial = await prisma.keyword.findUnique({
+    where: { slug: "editorial-adult-video-us" },
+  });
+  const dupeEditorial = await prisma.keyword.findUnique({
+    where: { slug: "editorial-adult-video-us-dupe" },
+  });
+  if (canonicalEditorial && dupeEditorial) {
+    await prisma.keyword.update({
+      where: { id: dupeEditorial.id },
+      data: { isDuplicate: true, duplicateOfId: canonicalEditorial.id },
     });
   }
 

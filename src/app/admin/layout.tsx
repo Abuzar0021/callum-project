@@ -29,6 +29,9 @@ export default async function AdminLayout({
           <Link href="/admin/ads" className="nav-link">
             Ads
           </Link>
+          <Link href="/admin/keywords" className="nav-link">
+            Keywords
+          </Link>
           <Link href="/" className="nav-link">
             Public site
           </Link>

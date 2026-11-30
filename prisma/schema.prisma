@@ -73,13 +73,54 @@ model Category {
   videos VideoCategory[]
 }
 
-model Keyword {
-  id        String   @id @default(cuid())
-  slug      String   @unique
-  label     String
-  createdAt DateTime @default(now())
+enum KeywordReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  PROHIBITED
+}
 
-  videos VideoKeyword[]
+model Keyword {
+  id               String              @id @default(cuid())
+  slug             String              @unique
+  label            String
+  countryCode      String              @default("us")
+  searchVolume     Int?
+  difficulty       Float?
+  competition      Float?
+  cpc              Float?
+  intent           String?
+  reviewStatus     KeywordReviewStatus @default(PENDING)
+  isDuplicate      Boolean             @default(false)
+  duplicateOfId    String?
+  source           String              @default("manual")
+  lastEnrichedAt   DateTime?
+  metricsMode      String              @default("unknown")
+  prohibitedHit    Boolean             @default(false)
+  prohibitedReason String?
+  notes            String?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  duplicateOf Keyword?  @relation("KeywordDuplicates", fields: [duplicateOfId], references: [id])
+  duplicates  Keyword[] @relation("KeywordDuplicates")
+  videos      VideoKeyword[]
+
+  @@index([countryCode])
+  @@index([reviewStatus])
+  @@index([searchVolume])
+  @@index([difficulty])
+  @@index([competition])
+  @@index([label])
+}
+
+model ProhibitedTerm {
+  id        String   @id @default(cuid())
+  pattern   String   @unique
+  label     String
+  severity  String   @default("block")
+  notes     String?
+  createdAt DateTime @default(now())
 }
 
 model Source {
