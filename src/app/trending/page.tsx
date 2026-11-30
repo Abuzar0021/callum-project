@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 });
 
 async function TrendingList() {
-  const videos = await listPublishedVideos({ take: 16, order: "trending" });
+  const videos = await listPublishedVideos({ take: 16, order: "trending", cardsOnly: true });
   return <VideoGrid videos={videos} emptyTitle="No trending titles" />;
 }
 

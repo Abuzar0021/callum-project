@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { evaluatePublishEligibility, writeJobLog } from "@/lib/publishing";
+import { assertSameOrigin } from "@/lib/request-guards";
 
 const schema = z
   .object({
@@ -34,6 +35,9 @@ export async function POST(request: Request) {
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+
+  const originBlock = assertSameOrigin(request);
+  if (originBlock) return originBlock;
 
   try {
     const body = await request.json();

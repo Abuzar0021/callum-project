@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 async function CategoryVideos({ slug }: { slug: string }) {
-  const videos = await listPublishedVideos({ categorySlug: slug, take: 24 });
+  const videos = await listPublishedVideos({ categorySlug: slug, take: 24, cardsOnly: true });
   return (
     <VideoGrid
       videos={videos}

@@ -82,6 +82,20 @@ docker compose up --build
 - Publishing is gated: eligibility + moderation must pass before go-live. Scheduled publish records a sitemap refresh log entry.
 - SEO foundation only. No Indexing API misuse claims.
 
+## Docs
+
+- Deployment: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
+- Compliance / missing credentials: [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md)
+
+## Tests
+
+```bash
+npm test
+npx playwright install chromium
+npm run build && PLAYWRIGHT_SKIP_WEBSERVER=1 PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 npm run test:e2e
+# or let Playwright start `npm start` after a build
+```
+
 ## Milestone status
 
-See `TASKS.md` for Milestones 1 through 4.
+See `TASKS.md` for Milestones 1 through 5 and the Definition of Done notes in the Milestone 5 PR.

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const links = [
   { href: "/", label: "Home" },
@@ -15,6 +15,25 @@ const links = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    firstLinkRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <header
@@ -71,6 +90,7 @@ export function SiteHeader() {
         </nav>
 
         <button
+          ref={menuBtnRef}
           type="button"
           className="btn btn-ghost site-header-menu"
           aria-expanded={open}
@@ -93,9 +113,10 @@ export function SiteHeader() {
             background: "var(--surface)",
           }}
         >
-          {links.map((link) => (
+          {links.map((link, i) => (
             <Link
               key={link.href}
+              ref={i === 0 ? firstLinkRef : undefined}
               href={link.href}
               className="nav-link"
               onClick={() => setOpen(false)}

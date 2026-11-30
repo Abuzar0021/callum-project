@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { parseExternalSource } from "@/lib/embeds";
 import type { GridSlotSource } from "@/lib/grid-storage";
@@ -29,14 +29,43 @@ export function LibraryPicker({
   const titleId = useId();
   const [external, setExternal] = useState("");
   const [error, setError] = useState("");
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const previouslyFocused = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
+    previouslyFocused.current = document.activeElement as HTMLElement | null;
+    const focusTimer = window.setTimeout(() => closeBtnRef.current?.focus(), 0);
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
+
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener("keydown", onKey);
+      previouslyFocused.current?.focus?.();
+    };
   }, [open, onClose]);
 
   if (!open) return null;
@@ -79,6 +108,7 @@ export function LibraryPicker({
   return (
     <div className="grid-picker-backdrop" role="presentation" onClick={onClose}>
       <div
+        ref={dialogRef}
         className="grid-picker motion-fade-up"
         role="dialog"
         aria-modal="true"
@@ -89,7 +119,7 @@ export function LibraryPicker({
           <h2 id={titleId} className="type-section" style={{ margin: 0 }}>
             Replace slot
           </h2>
-          <Button type="button" variant="ghost" onClick={onClose}>
+          <Button ref={closeBtnRef} type="button" variant="ghost" onClick={onClose}>
             Close
           </Button>
         </div>
@@ -111,7 +141,14 @@ export function LibraryPicker({
             >
               <span className="grid-picker-thumb">
                 {video.thumbnailUrl ? (
-                  <Image src={video.thumbnailUrl} alt="" fill sizes="96px" style={{ objectFit: "cover" }} />
+                  <Image
+                    src={video.thumbnailUrl}
+                    alt={`${video.title} thumbnail`}
+                    fill
+                    sizes="96px"
+                    unoptimized={video.thumbnailUrl.endsWith(".svg")}
+                    style={{ objectFit: "cover" }}
+                  />
                 ) : null}
               </span>
               <span>

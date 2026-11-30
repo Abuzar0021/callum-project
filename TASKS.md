@@ -109,8 +109,26 @@
 - [x] Stacked PR above Milestone 3 when possible
 - [x] Compliance blockers documented honestly (Reddit stub, demo connectors, no scraping)
 
+## Milestone 5
+
+### QA polish and deployment
+
+- [x] Visual pass across public + admin (age gate, legal pages, video detail player, admin chrome split)
+- [x] Functional tests: Vitest unit + Playwright smoke (`e2e/smoke.spec.ts`)
+- [x] Accessibility: focus-visible on inputs, skip link, dialog focus trap, mobile Escape, image alts
+- [x] Security notes + hardening: URL allowlist, rate limits, Origin checks, middleware admin gate, secure cookies
+- [x] Performance: cardsOnly queries, React cache on getters, keyword enrich transaction, image optimization gate
+- [x] Production build + deployment docs (`docs/DEPLOYMENT.md`)
+- [x] Compliance / missing credentials docs (`docs/COMPLIANCE.md`)
+- [x] Screenshots under Project store `media/milestone-5/`
+- [x] Definition of Done checklist against master brief (honest gaps documented)
+- [x] Final stacked PR above Milestone 4
+
 ## Later
 
 - [ ] Live Reddit connector after commercial authorization
 - [ ] Approved Candy.ai creatives (replace demo ads)
+- [ ] Jurisdiction-grade age verification vendor
+- [ ] Counsel-approved privacy/terms/DMCA packets
+
 

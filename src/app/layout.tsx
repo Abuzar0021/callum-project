@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
+import { AppShell } from "@/components/layout/AppShell";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -33,15 +32,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
         <div className="site-shell">
-          <SiteHeader />
-          <main id="main" className="site-main">
-            {children}
-          </main>
-          <SiteFooter />
+          <AppShell>{children}</AppShell>
         </div>
       </body>
     </html>

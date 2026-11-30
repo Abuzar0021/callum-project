@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function WatchPage() {
-  const videos = await listPublishedVideos({ take: 24 });
+  const videos = await listPublishedVideos({ take: 24, cardsOnly: true });
   const library = videos.map((v) => ({
     slug: v.slug,
     title: v.title,
