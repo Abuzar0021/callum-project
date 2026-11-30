@@ -39,13 +39,17 @@ Files supplied:
 
 Do **not** rename the GitHub repo, Vercel project, production domain, Google Search Console property, metadata, or existing brand strings until the owner and Callum approve. Use these assets on a **design preview branch** only.
 
+## Candy.ai-inspired visual direction (latest owner instruction; takes precedence)
+
+**Study the current https://candy.ai UI as inspiration for visual hierarchy and interaction patterns, not an asset/code source.** Read `docs/CANDY-DESIGN-REFERENCE.md` before coding. Use its dark charcoal + striking pink language, focused desktop rail, fast navigation/search, densely arranged image-led cards, solid pink active states and precise mobile flow. Adapt independently to video discovery and the signature four-video grid; never copy Candy.ai artwork, wordmark, copy, characters, layouts pixel-for-pixel, or internal behavior claims. **No gradients** even where the reference uses one. This supersedes the earlier brass visual accent; retain the owner's RIVR / Heritage Grove / MNV quality benchmarks.
+
 ## Visual system
 
 ### Palette
-- `--background: #101011`; `--surface: #19191B`; `--raised: #242426`
-- `--text: #F2F1EE`; `--muted: #B7B6B2`; `--divider: #343436`
-- `--accent: #C9A87C` (controlled neutral brass used sparingly, not everywhere)
-- `--danger: #C45C4A`; focus outline must pass accessibility contrast
+- `--background: #101012`; `--surface: #19191C`; `--raised: #242428`
+- `--text: #F6F4F5`; `--muted: #B5B2B7`; `--divider: #35343A`
+- `--accent: #F25582` (bright rose/pink used intentionally for actions, tabs and selection; approximate independent adaptation, not copied CSS)
+- `--danger: #D15D66`; focus outline must pass accessibility contrast
 - **Flat fills only. No gradients**, color bloom, glow, neon, or glassmorphism.
 
 ### Type and rhythm
