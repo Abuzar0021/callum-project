@@ -551,7 +551,7 @@ async function main() {
       trackingUrl: "https://example.com/track/demo-home",
       isPlaceholder: false,
       isDemo: true,
-      notes: "Milestone 2 interactive ad prototype. Not live Candy.ai creative.",
+      notes: "Milestone 2 interactive ad prototype. Demo creative only.",
     },
     create: {
       slug: "home-inline-partner",
@@ -568,7 +568,7 @@ async function main() {
       trackingUrl: "https://example.com/track/demo-home",
       isPlaceholder: false,
       isDemo: true,
-      notes: "Milestone 2 interactive ad prototype. Not live Candy.ai creative.",
+      notes: "Milestone 2 interactive ad prototype. Demo creative only.",
     },
   });
 

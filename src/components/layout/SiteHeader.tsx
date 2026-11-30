@@ -7,11 +7,10 @@ import { BrandLockup } from "@/components/layout/BrandMark";
 import { provisionalBrand } from "@/lib/brand";
 
 const links = [
-  { href: "/", label: "Home" },
+  { href: "/search", label: "Search" },
   { href: "/watch", label: "Watch" },
   { href: "/trending", label: "Trending" },
-  { href: "/search", label: "Search" },
-  { href: "/category/editorial", label: "Editorial" },
+  { href: "/category/editorial", label: "Browse" },
 ];
 
 export function SiteHeader() {
@@ -89,8 +88,8 @@ export function SiteHeader() {
               </Link>
             );
           })}
-          <Link href="/watch" className="btn btn-primary site-header-cta">
-            Four view
+          <Link href="/search" className="btn btn-primary site-header-cta">
+            Search
           </Link>
         </nav>
 

@@ -11,5 +11,8 @@ export const provisionalBrand = {
   lockupLightSrc: "/brand/velafour-lockup-light.svg",
   demoPosterSrc: "/brand/velafour-demo-poster.svg",
   notice:
-    "VELAFOUR is a provisional working name for design preview (charcoal + rose). Not approved for production branding, domain, or SEO rename.",
+    "VELAFOUR is a provisional preview name — not approved for production branding or domain use.",
+  heroLine: "Watch more, compare freely.",
+  heroSupport:
+    "A calm adult discovery preview with labeled demo titles and a four-view watch grid.",
 };

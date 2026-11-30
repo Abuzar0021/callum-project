@@ -20,7 +20,7 @@ export default async function AdminLoginPage() {
         Admin sign-in
       </h1>
       <p className="type-body" style={{ marginBottom: 24 }}>
-        Staff access only. Use the seeded credentials from your local `.env`.
+        Staff access only. Sign in with your admin account.
       </p>
       <LoginForm />
     </div>
