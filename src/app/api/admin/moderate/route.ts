@@ -4,16 +4,30 @@ import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { evaluatePublishEligibility, writeJobLog } from "@/lib/publishing";
 
-const schema = z.object({
-  videoId: z.string().min(1),
-  moderationStatus: z.enum(["PENDING", "APPROVED", "FLAGGED", "REMOVED"]),
-  rightsStatus: z.enum(["UNKNOWN", "CLEARED", "LICENSED", "DISPUTED", "TAKEDOWN"]).optional(),
-  ageVerifiedClaim: z.boolean().optional(),
-  consentDocumented: z.boolean().optional(),
-  rightsNotes: z.string().max(2000).optional(),
-  seoTitle: z.string().max(70).optional(),
-  seoDescription: z.string().max(170).optional(),
-});
+const schema = z
+  .object({
+    videoId: z.string().min(1),
+    moderationStatus: z.enum(["PENDING", "APPROVED", "FLAGGED", "REMOVED"]).optional(),
+    rightsStatus: z
+      .enum(["UNKNOWN", "CLEARED", "LICENSED", "DISPUTED", "TAKEDOWN"])
+      .optional(),
+    ageVerifiedClaim: z.boolean().optional(),
+    consentDocumented: z.boolean().optional(),
+    rightsNotes: z.string().max(2000).optional(),
+    seoTitle: z.string().max(70).optional(),
+    seoDescription: z.string().max(170).optional(),
+  })
+  .refine(
+    (data) =>
+      data.moderationStatus !== undefined ||
+      data.rightsStatus !== undefined ||
+      data.ageVerifiedClaim !== undefined ||
+      data.consentDocumented !== undefined ||
+      data.seoTitle !== undefined ||
+      data.seoDescription !== undefined ||
+      data.rightsNotes !== undefined,
+    { message: "No updates provided" },
+  );
 
 export async function POST(request: Request) {
   const session = await requireAdmin();
@@ -36,6 +50,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Video not found" }, { status: 404 });
     }
 
+    // Rights, age, and consent are independent of moderation status. Callers must
+    // set them explicitly; Approve alone never invents clearance or consent claims.
     const video = await prisma.video.update({
       where: { id: parsed.data.videoId },
       data: {
@@ -63,7 +79,7 @@ export async function POST(request: Request) {
 
     await writeJobLog({
       jobType: "moderation.update",
-      message: `Moderation ${video.moderationStatus} for ${video.slug}. eligibility=${eligibility.ok}`,
+      message: `Review update for ${video.slug}: moderation=${video.moderationStatus} rights=${video.rightsStatus} age=${video.ageVerifiedClaim} consent=${video.consentDocumented} eligibility=${eligibility.ok}`,
       meta: { videoId: video.id, reasons: eligibility.reasons },
     });
 

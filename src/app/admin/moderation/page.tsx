@@ -37,8 +37,9 @@ export default async function AdminModerationPage() {
         Moderation
       </h1>
       <p className="type-body" style={{ marginBottom: 24 }}>
-        Review rights, age/consent claims, and SEO before a title can enter the publish queue.
-        Publish never runs without eligibility and moderation approval.
+        Rights, age, and consent are reviewed separately from moderation status. Approve never
+        auto-clears rights or invents consent claims. Publish still requires both eligibility and
+        moderation approval.
       </p>
       <table className="table">
         <thead>
@@ -84,6 +85,9 @@ export default async function AdminModerationPage() {
                     videoId={video.id}
                     seoTitle={video.seoTitle}
                     seoDescription={video.seoDescription}
+                    initialRightsStatus={video.rightsStatus}
+                    initialAgeVerifiedClaim={video.ageVerifiedClaim}
+                    initialConsentDocumented={video.consentDocumented}
                   />
                 </td>
                 <td>
