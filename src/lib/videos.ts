@@ -85,6 +85,14 @@ export async function listIndexableVideos(opts?: { take?: number }) {
       where: {
         ...publishedWhere,
         isDemo: false,
+        // Belt-and-suspenders: demo fixture media stays out of sitemaps even if isDemo were cleared incorrectly.
+        NOT: {
+          OR: [
+            { streamUrl: { startsWith: "/media/demo/" } },
+            { thumbnailUrl: { startsWith: "/media/demo/" } },
+            { posterUrl: { startsWith: "/media/demo/" } },
+          ],
+        },
       },
       select: {
         slug: true,

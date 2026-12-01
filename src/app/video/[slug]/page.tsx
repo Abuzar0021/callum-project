@@ -10,6 +10,7 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { ButtonLink } from "@/components/ui/Button";
 import { pageMetadata, videoJsonLd } from "@/lib/seo";
 import { shouldUnoptimizeImage } from "@/lib/media";
+import { isDemoFixtureMedia } from "@/lib/publishing";
 import { formatDuration } from "@/lib/site";
 import { getPublishedVideo, relatedVideos } from "@/lib/videos";
 
@@ -29,12 +30,16 @@ export async function generateMetadata({ params }: Props) {
     });
   }
   const isPreviewEnv = process.env.VERCEL_ENV !== "production";
+  const demoMedia =
+    isDemoFixtureMedia(video.streamUrl) ||
+    isDemoFixtureMedia(video.thumbnailUrl) ||
+    isDemoFixtureMedia(video.posterUrl);
   return pageMetadata({
     title: video.seoTitle ?? video.title,
     description: video.seoDescription ?? video.description ?? `${video.title} on Callum.`,
     path: `/video/${video.slug}`,
-    // Demo fixtures and preview deploys stay out of the index.
-    noIndex: isPreviewEnv || video.isDemo,
+    // Demo fixtures, demo media paths, and preview deploys stay out of the index.
+    noIndex: isPreviewEnv || video.isDemo || demoMedia,
   });
 }
 
