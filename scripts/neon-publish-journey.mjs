@@ -102,7 +102,9 @@ function step(name, data) {
 
 function fail(name, status, json) {
   console.error(`FAIL ${name}`, status, typeof json === "object" ? JSON.stringify(json)?.slice(0, 300) : json);
-  const outDir = "/cursor/stores/self/media/mvp-finish/acceptance";
+  const outDir =
+    process.env.JOURNEY_EVIDENCE_DIR ||
+    "/cursor/stores/self/media/mvp-finish/acceptance";
   mkdirSync(outDir, { recursive: true });
   writeFileSync(
     `${outDir}/neon-publish-journey.json`,
@@ -303,7 +305,9 @@ async function main() {
     snippet: robotsTxt.replace(/\s+/g, " ").trim().slice(0, 80),
   });
 
-  const outDir = "/cursor/stores/self/media/mvp-finish/acceptance";
+  const outDir =
+    process.env.JOURNEY_EVIDENCE_DIR ||
+    "/cursor/stores/self/media/mvp-finish/acceptance";
   mkdirSync(outDir, { recursive: true });
   const outPath = `${outDir}/neon-publish-journey.json`;
   writeFileSync(outPath, JSON.stringify(evidence, null, 2) + "\n");
