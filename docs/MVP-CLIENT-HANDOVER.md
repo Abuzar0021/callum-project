@@ -4,7 +4,7 @@
 **Issue:** [#13](https://github.com/Abuzar0021/callum-project/issues/13) release gate  
 **PR:** [#9](https://github.com/Abuzar0021/callum-project/pull/9) only — **do not merge** to main without owner approval  
 **Branch:** `cursor/velafour-design-implementation-8094`  
-**SHA:** `d7b9cbbfc63aaa6c69c36d62b5451157fa4545cc`
+**SHA:** `dad46cbe9e84d22130718797932d20a3551077a7`
 
 This document scopes the **$5k working vertical slice**: premium adult video discovery with search, categories, playable sample streams, Watch 4, admin publish gates, honest demo labeling, and an indexation-ready SEO/legal pipeline. It is **not** a $50k platform promise.
 
@@ -87,7 +87,7 @@ npm run db:seed
 
 ## Evidence (this run)
 
-- SHA: `d7b9cbbfc63aaa6c69c36d62b5451157fa4545cc`
+- SHA: `dad46cbe9e84d22130718797932d20a3551077a7`
 - Tests: tsc 0, eslint 0, vitest 25/25, Playwright 13/13
 - HTTP: `/categories` 200; sitemap includes `/categories` and excludes demo video URLs; video-sitemap excludes demo; robots Disallow `/` on preview; amber detail `0:04` + noindex
 - Screenshots: `/cursor/stores/self/media/mvp-finish/acceptance/`
