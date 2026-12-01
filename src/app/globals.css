@@ -814,12 +814,24 @@ img {
   position: relative;
   width: 100%;
   margin: 0 0 48px;
-  min-height: min(72vh, 720px);
+  min-height: min(58vh, 560px);
   display: grid;
   align-items: end;
   overflow: hidden;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .home-hero-bleed {
+    min-height: min(68vh, 680px);
+  }
+}
+
+@media (min-width: 1440px) {
+  .home-hero-bleed {
+    min-height: min(72vh, 720px);
+  }
 }
 
 .home-hero-media {
