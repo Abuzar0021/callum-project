@@ -1,5 +1,5 @@
 import { absoluteUrl } from "@/lib/site";
-import { listPublishedVideos } from "@/lib/videos";
+import { listIndexableVideos } from "@/lib/videos";
 
 export const dynamic = "force-dynamic";
 
@@ -13,9 +13,10 @@ function escapeXml(value: string) {
 }
 
 export async function GET() {
-  let videos: Awaited<ReturnType<typeof listPublishedVideos>> = [];
+  // Demo / draft / unapproved titles stay out of the video sitemap.
+  let videos: Awaited<ReturnType<typeof listIndexableVideos>> = [];
   try {
-    videos = await listPublishedVideos({ take: 500 });
+    videos = await listIndexableVideos({ take: 500 });
   } catch {
     videos = [];
   }

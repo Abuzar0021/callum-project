@@ -89,12 +89,25 @@ test.describe("public smoke", () => {
     expect(jsonLd.join("\n")).not.toMatch(/PT14M/);
   });
 
-  test("category page loads", async ({ page }) => {
-    await page.goto("/category/editorial");
+  test("categories index and category detail load", async ({ page }) => {
+    await page.goto("/categories");
     await dismissAgeGate(page);
+    await expect(page.getByRole("heading", { name: /^Categories$/i }).first()).toBeVisible({
+      timeout: 15_000,
+    });
+    await expect(page.getByRole("link", { name: /Editorial/i }).first()).toBeVisible();
+    await page.getByRole("link", { name: /Editorial/i }).first().click();
+    await expect(page).toHaveURL(/\/category\/editorial/);
     await expect(page.getByRole("heading", { name: /Editorial/i }).first()).toBeVisible({
       timeout: 15_000,
     });
+  });
+
+  test("categories nav points at /categories", async ({ page }) => {
+    await page.goto("/");
+    await dismissAgeGate(page);
+    const categories = page.getByRole("link", { name: /^Categories$/i }).first();
+    await expect(categories).toHaveAttribute("href", "/categories");
   });
 
   test("robots.txt is served", async ({ request }) => {

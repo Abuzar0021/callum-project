@@ -28,10 +28,13 @@ export async function generateMetadata({ params }: Props) {
       noIndex: true,
     });
   }
+  const isPreviewEnv = process.env.VERCEL_ENV !== "production";
   return pageMetadata({
     title: video.seoTitle ?? video.title,
     description: video.seoDescription ?? video.description ?? `${video.title} on Callum.`,
     path: `/video/${video.slug}`,
+    // Demo fixtures and preview deploys stay out of the index.
+    noIndex: isPreviewEnv || video.isDemo,
   });
 }
 

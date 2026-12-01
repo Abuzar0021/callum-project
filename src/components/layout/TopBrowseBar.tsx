@@ -40,8 +40,10 @@ export function TopBrowseBar() {
       </form>
       <nav className="top-browse-tabs top-browse-tabs--mobile" aria-label="Quick links">
         <Link
-          href="/category/editorial"
-          className={`top-browse-tab${pathname.startsWith("/category") ? " is-current" : ""}`}
+          href="/categories"
+          className={`top-browse-tab${
+            pathname === "/categories" || pathname.startsWith("/category/") ? " is-current" : ""
+          }`}
         >
           Categories
         </Link>

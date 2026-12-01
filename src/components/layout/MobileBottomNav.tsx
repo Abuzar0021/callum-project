@@ -8,7 +8,7 @@ const items = [
   { href: "/search", label: "Search" },
   { href: "/watch", label: "4-view" },
   { href: "/trending", label: "Trending" },
-  { href: "/category/editorial", label: "Browse" },
+  { href: "/categories", label: "Categories" },
 ];
 
 export function MobileBottomNav() {

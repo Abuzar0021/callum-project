@@ -78,6 +78,31 @@ export async function listPublishedVideos(opts?: {
   return result.status === "ok" ? result.data : [];
 }
 
+/** Published + approved + non-demo titles eligible for production sitemaps / indexation. */
+export async function listIndexableVideos(opts?: { take?: number }) {
+  const result = await readDb(() =>
+    prisma.video.findMany({
+      where: {
+        ...publishedWhere,
+        isDemo: false,
+      },
+      select: {
+        slug: true,
+        title: true,
+        description: true,
+        thumbnailUrl: true,
+        durationSeconds: true,
+        publishedAt: true,
+        updatedAt: true,
+        streamUrl: true,
+      },
+      orderBy: [{ publishedAt: "desc" }, { title: "asc" }],
+      take: opts?.take ?? 500,
+    }),
+  );
+  return result.status === "ok" ? result.data : [];
+}
+
 export const getPublishedVideo = cache(async (slug: string) => {
   const result = await readDb(() =>
     prisma.video.findFirst({

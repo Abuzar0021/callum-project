@@ -9,7 +9,7 @@ import { provisionalBrand } from "@/lib/brand";
 const links = [
   { href: "/watch", label: "Watch" },
   { href: "/trending", label: "Trending" },
-  { href: "/category/editorial", label: "Browse" },
+  { href: "/categories", label: "Categories" },
 ];
 
 export function SiteHeader() {

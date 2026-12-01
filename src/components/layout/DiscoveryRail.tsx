@@ -19,9 +19,9 @@ const discoverLinks: RailItem[] = [
 
 const browseLinks: RailItem[] = [
   {
-    href: "/category/editorial",
+    href: "/categories",
     label: "Categories",
-    match: (p) => p.startsWith("/category"),
+    match: (p) => p === "/categories" || p.startsWith("/category/"),
     icon: "grid",
   },
   { href: "/trending", label: "Trending", match: (p) => p.startsWith("/trending"), icon: "trend" },

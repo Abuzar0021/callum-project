@@ -84,8 +84,9 @@ export function AgeGate() {
           Are you 18 or older?
         </h2>
         <p id={descId} className="type-body" style={{ margin: "0 0 16px" }}>
-          This preview is for adults. Continuing confirms you meet the age requirement
-          where you are. Where the law requires stronger checks, those rules still apply.
+          This preview is for adults. This soft acknowledgment is UX only — not legal age
+          verification, ID checks, or jurisdiction-grade AV. Where the law requires stronger
+          controls, those rules still apply.
         </p>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <Button ref={acceptRef} type="button" onClick={accept}>

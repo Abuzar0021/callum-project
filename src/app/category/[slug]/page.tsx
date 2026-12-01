@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: Props) {
       noIndex: true,
     });
   }
+  const isPreviewEnv = process.env.VERCEL_ENV !== "production";
   return pageMetadata({
     title: category.seoTitle ?? category.name,
     description:
@@ -38,6 +39,7 @@ export async function generateMetadata({ params }: Props) {
       category.description ??
       `${category.name} adult video on Callum.`,
     path: `/category/${category.slug}`,
+    noIndex: isPreviewEnv,
   });
 }
 
@@ -62,6 +64,7 @@ export default async function CategoryPage({ params }: Props) {
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },
+          { name: "Categories", path: "/categories" },
           { name: category.name, path: `/category/${category.slug}` },
         ]}
       />

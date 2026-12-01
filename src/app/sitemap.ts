@@ -1,10 +1,15 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
-import { listCategories, listPublishedVideos } from "@/lib/videos";
+import { listCategories, listIndexableVideos } from "@/lib/videos";
 
+/**
+ * Production sitemap: published + approved + non-demo only.
+ * Preview deployments still serve this file but robots.txt disallows crawling.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "",
+    "/categories",
     "/watch",
     "/trending",
     "/search",
@@ -15,13 +20,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ].map((path) => ({
     url: absoluteUrl(path || "/"),
     changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.6,
+    priority: path === "" ? 1 : path === "/categories" ? 0.75 : 0.6,
   }));
 
   try {
     const [categories, videos] = await Promise.all([
       listCategories(),
-      listPublishedVideos({ take: 500 }),
+      listIndexableVideos({ take: 500 }),
     ]);
 
     const categoryRoutes = categories.map((c) => ({
