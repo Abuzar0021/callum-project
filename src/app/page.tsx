@@ -24,79 +24,71 @@ export const metadata = pageMetadata({
   noIndex: isPreviewEnv,
 });
 
-function HomeHero() {
+function HomeHeroPicture() {
+  return (
+    <div className="home-hero-media" aria-hidden>
+      <picture>
+        <source
+          media="(max-width: 767px)"
+          srcSet={provisionalBrand.heroMobileSrc}
+          type="image/webp"
+        />
+        <img
+          className="home-hero-img"
+          src={provisionalBrand.heroDesktopSrc}
+          alt=""
+          width={1600}
+          height={900}
+          decoding="async"
+          fetchPriority="high"
+        />
+      </picture>
+    </div>
+  );
+}
+
+function HomeHeroCopy({ featuredHref }: { featuredHref?: string }) {
+  return (
+    <div className="home-hero-overlay">
+      <p className="type-meta home-hero-kicker">Adults only · design preview</p>
+      <p id="hero-brand" className="home-hero-brand">
+        {provisionalBrand.workingName}
+      </p>
+      <h1 className="type-display home-hero-title">{provisionalBrand.heroLine}</h1>
+      <p className="type-body home-hero-lede">{provisionalBrand.heroSupport}</p>
+      <div className="home-hero-actions">
+        {featuredHref ? (
+          <ButtonLink href={featuredHref}>Open featured</ButtonLink>
+        ) : (
+          <ButtonLink href="/search">Search catalog</ButtonLink>
+        )}
+        <ButtonLink href="/watch" variant="ghost">
+          Open four view
+        </ButtonLink>
+      </div>
+    </div>
+  );
+}
+
+/** Shared hero shell: HTML copy only; cinematic <picture> art; mobile stacks copy then image. */
+function HomeHeroShell({ featuredHref }: { featuredHref?: string }) {
   return (
     <section className="home-hero-bleed motion-fade-up" aria-labelledby="hero-brand">
-      <div className="home-hero-media" aria-hidden>
-        <Image
-          src={provisionalBrand.heroBgSrc}
-          alt=""
-          fill
-          priority
-          unoptimized
-          sizes="100vw"
-          style={{ objectFit: "cover", objectPosition: "center" }}
-        />
-      </div>
-      <div className="home-hero-overlay">
-        <p className="type-meta home-hero-kicker">Adults only · design preview</p>
-        <p id="hero-brand" className="home-hero-brand">
-          {provisionalBrand.workingName}
-        </p>
-        <h1 className="type-display home-hero-title">{provisionalBrand.heroLine}</h1>
-        <p className="type-body home-hero-lede">{provisionalBrand.heroSupport}</p>
-        <div className="home-hero-actions">
-          <ButtonLink href="/search">Search catalog</ButtonLink>
-          <ButtonLink href="/watch" variant="ghost">
-            Open four view
-          </ButtonLink>
-        </div>
-      </div>
+      <HomeHeroCopy featuredHref={featuredHref} />
+      <HomeHeroPicture />
     </section>
   );
 }
 
-function HomeHeroWithFeatured({ featuredHref }: { featuredHref?: string }) {
-  return (
-    <section className="home-hero-bleed motion-fade-up" aria-labelledby="hero-brand">
-      <div className="home-hero-media" aria-hidden>
-        <Image
-          src={provisionalBrand.heroBgSrc}
-          alt=""
-          fill
-          priority
-          unoptimized
-          sizes="100vw"
-          style={{ objectFit: "cover", objectPosition: "center" }}
-        />
-      </div>
-      <div className="home-hero-overlay">
-        <p className="type-meta home-hero-kicker">Adults only · design preview</p>
-        <p id="hero-brand" className="home-hero-brand">
-          {provisionalBrand.workingName}
-        </p>
-        <h1 className="type-display home-hero-title">{provisionalBrand.heroLine}</h1>
-        <p className="type-body home-hero-lede">{provisionalBrand.heroSupport}</p>
-        <div className="home-hero-actions">
-          {featuredHref ? (
-            <ButtonLink href={featuredHref}>Open featured</ButtonLink>
-          ) : (
-            <ButtonLink href="/search">Search catalog</ButtonLink>
-          )}
-          <ButtonLink href="/watch" variant="ghost">
-            Open four view
-          </ButtonLink>
-        </div>
-      </div>
-    </section>
-  );
+function HomeHeroFallback() {
+  return <HomeHeroShell />;
 }
 
 async function HomeContent() {
   if (!isDatabaseConfigured()) {
     return (
       <>
-        <HomeHero />
+        <HomeHeroFallback />
         <div className="home-page-body">
           <DbUnavailableNotice />
         </div>
@@ -121,7 +113,7 @@ async function HomeContent() {
       featuredResult.status === "error";
     return (
       <>
-        <HomeHero />
+        <HomeHeroFallback />
         <div className="home-page-body">
           {failed ? (
             <CatalogNotice
@@ -143,7 +135,7 @@ async function HomeContent() {
 
   return (
     <>
-      <HomeHeroWithFeatured featuredHref={lead ? `/video/${lead.slug}` : undefined} />
+      <HomeHeroShell featuredHref={lead ? `/video/${lead.slug}` : undefined} />
 
       <div className="home-page-body">
         <HomeSearchStrip
@@ -223,7 +215,7 @@ export default function HomePage() {
       <Suspense
         fallback={
           <>
-            <HomeHero />
+            <HomeHeroFallback />
             <div className="home-page-body">
               <VideoGridSkeleton count={8} />
             </div>

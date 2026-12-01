@@ -810,42 +810,17 @@ img {
   margin-top: 0;
 }
 
+/* Mobile-first: copy stacked above cinematic art (no text over 2×2 screens). */
 .home-hero-bleed {
   position: relative;
   width: 100%;
   margin: 0 0 48px;
-  min-height: min(58vh, 560px);
   display: grid;
-  align-items: end;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
   overflow: hidden;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-}
-
-@media (min-width: 768px) {
-  .home-hero-bleed {
-    min-height: min(68vh, 680px);
-  }
-}
-
-@media (min-width: 1440px) {
-  .home-hero-bleed {
-    min-height: min(72vh, 720px);
-  }
-}
-
-.home-hero-media {
-  position: absolute;
-  inset: 0;
-}
-
-.home-hero-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  /* Keep HTML copy readable without fully erasing the text-free field. */
-  background: #101012;
-  opacity: 0.48;
 }
 
 .home-hero-overlay {
@@ -854,17 +829,69 @@ img {
   width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: 48px 20px 40px;
+  padding: 28px 20px 20px;
+  order: 1;
 }
 
+.home-hero-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 768 / 960;
+  overflow: hidden;
+  order: 2;
+  background: #101012;
+}
+
+.home-hero-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.home-hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Desktop: full-bleed cinematic field; HTML copy on dark left (~45%). */
 @media (min-width: 768px) {
+  .home-hero-bleed {
+    min-height: min(68vh, 680px);
+    grid-template-rows: 1fr;
+    align-items: end;
+  }
+
+  .home-hero-media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    order: 0;
+  }
+
+  .home-hero-img {
+    object-position: center right;
+  }
+
   .home-hero-overlay {
+    order: 0;
+    max-width: min(32rem, 48%);
+    margin-left: 28px;
+    margin-right: auto;
     padding: 64px 28px 52px;
   }
 }
 
 @media (min-width: 1440px) {
+  .home-hero-bleed {
+    min-height: min(72vh, 720px);
+  }
+
   .home-hero-overlay {
+    margin-left: max(32px, calc((100% - var(--content-max)) / 2));
+    max-width: min(34rem, 46%);
     padding: 72px 32px 56px;
   }
 }
