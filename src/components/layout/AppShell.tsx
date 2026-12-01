@@ -10,6 +10,11 @@ import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
   const isAdmin = pathname.startsWith("/admin");
+  const isHome = pathname === "/";
+
+  let mainClass = "site-main";
+  if (isAdmin) mainClass = "admin-root-main";
+  else if (isHome) mainClass = "site-main site-main--home";
 
   return (
     <>
@@ -19,7 +24,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {!isAdmin ? <ProvisionalBanner /> : null}
       {!isAdmin ? <SiteHeader /> : null}
       {!isAdmin ? <AgeGate /> : null}
-      <main id="main" className={isAdmin ? "admin-root-main" : "site-main"}>
+      <main id="main" className={mainClass}>
         {children}
       </main>
       {!isAdmin ? <SiteFooter /> : null}

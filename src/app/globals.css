@@ -110,15 +110,44 @@ img {
   padding: 28px 20px 72px;
 }
 
+/* Home: full-width main so hero bleeds without 100vw / calc tricks. */
+.site-main--home {
+  max-width: none;
+  padding: 0 0 72px;
+}
+
+.site-main--home .home-page-body {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 28px 20px 0;
+}
+
 @media (min-width: 768px) {
   .site-main {
     padding: 36px 28px 96px;
+  }
+
+  .site-main--home {
+    padding: 0 0 96px;
+  }
+
+  .site-main--home .home-page-body {
+    padding: 36px 28px 0;
   }
 }
 
 @media (min-width: 1440px) {
   .site-main {
     padding: 44px 32px 120px;
+  }
+
+  .site-main--home {
+    padding: 0 0 120px;
+  }
+
+  .site-main--home .home-page-body {
+    padding: 44px 32px 0;
   }
 }
 
@@ -778,15 +807,13 @@ img {
 }
 
 .home-page {
-  margin-top: -8px;
+  margin-top: 0;
 }
 
 .home-hero-bleed {
   position: relative;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  margin-bottom: 48px;
+  width: 100%;
+  margin: 0 0 48px;
   min-height: min(72vh, 720px);
   display: grid;
   align-items: end;

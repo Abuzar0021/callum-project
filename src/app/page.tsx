@@ -24,18 +24,18 @@ export const metadata = pageMetadata({
   noIndex: isPreviewEnv,
 });
 
-function HomeHeroFallback() {
+function HomeHero() {
   return (
     <section className="home-hero-bleed motion-fade-up" aria-labelledby="hero-brand">
       <div className="home-hero-media" aria-hidden>
         <Image
-          src={provisionalBrand.demoPosterSrc}
+          src={provisionalBrand.heroBgSrc}
           alt=""
           fill
           priority
           unoptimized
           sizes="100vw"
-          style={{ objectFit: "cover" }}
+          style={{ objectFit: "cover", objectPosition: "center" }}
         />
       </div>
       <div className="home-hero-overlay">
@@ -56,12 +56,50 @@ function HomeHeroFallback() {
   );
 }
 
+function HomeHeroWithFeatured({ featuredHref }: { featuredHref?: string }) {
+  return (
+    <section className="home-hero-bleed motion-fade-up" aria-labelledby="hero-brand">
+      <div className="home-hero-media" aria-hidden>
+        <Image
+          src={provisionalBrand.heroBgSrc}
+          alt=""
+          fill
+          priority
+          unoptimized
+          sizes="100vw"
+          style={{ objectFit: "cover", objectPosition: "center" }}
+        />
+      </div>
+      <div className="home-hero-overlay">
+        <p className="type-meta home-hero-kicker">Adults only · design preview</p>
+        <p id="hero-brand" className="home-hero-brand">
+          {provisionalBrand.workingName}
+        </p>
+        <h1 className="type-display home-hero-title">{provisionalBrand.heroLine}</h1>
+        <p className="type-body home-hero-lede">{provisionalBrand.heroSupport}</p>
+        <div className="home-hero-actions">
+          {featuredHref ? (
+            <ButtonLink href={featuredHref}>Open featured</ButtonLink>
+          ) : (
+            <ButtonLink href="/search">Search catalog</ButtonLink>
+          )}
+          <ButtonLink href="/watch" variant="ghost">
+            Open four view
+          </ButtonLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 async function HomeContent() {
   if (!isDatabaseConfigured()) {
     return (
       <>
-        <HomeHeroFallback />
-        <DbUnavailableNotice />
+        <HomeHero />
+        <div className="home-page-body">
+          <DbUnavailableNotice />
+        </div>
       </>
     );
   }
@@ -83,15 +121,17 @@ async function HomeContent() {
       featuredResult.status === "error";
     return (
       <>
-        <HomeHeroFallback />
-        {failed ? (
-          <CatalogNotice
-            title="Catalog unavailable"
-            body="The database is configured but queries failed. Check Postgres connectivity and application logs, then retry."
-          />
-        ) : (
-          <DbUnavailableNotice />
-        )}
+        <HomeHero />
+        <div className="home-page-body">
+          {failed ? (
+            <CatalogNotice
+              title="Catalog unavailable"
+              body="The database is configured but queries failed. Check Postgres connectivity and application logs, then retry."
+            />
+          ) : (
+            <DbUnavailableNotice />
+          )}
+        </div>
       </>
     );
   }
@@ -100,108 +140,78 @@ async function HomeContent() {
   const categories = categoriesResult.data;
   const featured = featuredResult.data;
   const lead = featured[0] ?? videos[0];
-  // Brand poster only — title-baked thumbs collide with overlay copy.
-  const poster = provisionalBrand.demoPosterSrc;
 
   return (
     <>
-      <section className="home-hero-bleed motion-fade-up" aria-labelledby="hero-brand">
-        <div className="home-hero-media" aria-hidden>
-          <Image
-            src={poster}
-            alt=""
-            fill
-            priority
-            unoptimized
-            sizes="100vw"
-            style={{ objectFit: "cover", objectPosition: "center" }}
-          />
-        </div>
-        <div className="home-hero-overlay">
-          <p className="type-meta home-hero-kicker">Adults only · design preview</p>
-          <p id="hero-brand" className="home-hero-brand">
-            {provisionalBrand.workingName}
-          </p>
-          <h1 className="type-display home-hero-title">{provisionalBrand.heroLine}</h1>
-          <p className="type-body home-hero-lede">{provisionalBrand.heroSupport}</p>
-          <div className="home-hero-actions">
-            {lead ? (
-              <ButtonLink href={`/video/${lead.slug}`}>Open featured</ButtonLink>
-            ) : (
-              <ButtonLink href="/search">Search catalog</ButtonLink>
-            )}
-            <ButtonLink href="/watch" variant="ghost">
-              Open four view
-            </ButtonLink>
+      <HomeHeroWithFeatured featuredHref={lead ? `/video/${lead.slug}` : undefined} />
+
+      <div className="home-page-body">
+        <HomeSearchStrip
+          categories={categories.map((c) => ({
+            slug: c.slug,
+            name: c.name,
+            count: c._count.videos,
+          }))}
+        />
+
+        <section className="section-block">
+          <div className="section-heading">
+            <div>
+              <p className="type-meta">Latest</p>
+              <h2 className="type-section" style={{ margin: "8px 0 0" }}>
+                Fresh from the shelf
+              </h2>
+            </div>
+            <Link href="/trending" className="nav-link">
+              Trending →
+            </Link>
           </div>
-        </div>
-      </section>
+          {videos.length > 0 ? (
+            <VideoGrid videos={videos} />
+          ) : (
+            <CatalogNotice
+              title="No titles yet"
+              body="The catalog is connected but empty. Seed the demo fixtures to populate this shelf."
+            />
+          )}
+        </section>
 
-      <HomeSearchStrip
-        categories={categories.map((c) => ({
-          slug: c.slug,
-          name: c.name,
-          count: c._count.videos,
-        }))}
-      />
-
-      <section className="section-block">
-        <div className="section-heading">
-          <div>
-            <p className="type-meta">Latest</p>
-            <h2 className="type-section" style={{ margin: "8px 0 0" }}>
-              Fresh from the shelf
+        <section className="section-block home-watch-intro" aria-labelledby="watch-intro-heading">
+          <div className="home-watch-intro-copy">
+            <p className="type-meta">Four view</p>
+            <h2 id="watch-intro-heading" className="type-section" style={{ margin: "8px 0 12px" }}>
+              Compare four streams at once
             </h2>
+            <p className="type-body" style={{ margin: "0 0 18px", maxWidth: 480 }}>
+              Independent play, mute, and replace on a balanced 2×2 grid. Built for discovery,
+              not clutter.
+            </p>
+            <ButtonLink href="/watch">Open watch grid</ButtonLink>
           </div>
-          <Link href="/trending" className="nav-link">
-            Trending →
-          </Link>
-        </div>
-        {videos.length > 0 ? (
-          <VideoGrid videos={videos} />
-        ) : (
-          <CatalogNotice
-            title="No titles yet"
-            body="The catalog is connected but empty. Seed the demo fixtures to populate this shelf."
-          />
-        )}
-      </section>
+          <div className="home-watch-preview" aria-hidden>
+            {Array.from({ length: 4 }, (_, i) => {
+              const video = videos[i];
+              return (
+                <span key={video?.slug ?? `slot-${i}`} className={i === 3 ? "is-accent" : undefined}>
+                  {video?.thumbnailUrl ? (
+                    <Image
+                      src={video.thumbnailUrl}
+                      alt=""
+                      fill
+                      unoptimized
+                      sizes="120px"
+                      style={{ objectFit: "cover" }}
+                    />
+                  ) : null}
+                </span>
+              );
+            })}
+          </div>
+        </section>
 
-      <section className="section-block home-watch-intro" aria-labelledby="watch-intro-heading">
-        <div className="home-watch-intro-copy">
-          <p className="type-meta">Four view</p>
-          <h2 id="watch-intro-heading" className="type-section" style={{ margin: "8px 0 12px" }}>
-            Compare four streams at once
-          </h2>
-          <p className="type-body" style={{ margin: "0 0 18px", maxWidth: 480 }}>
-            Independent play, mute, and replace on a balanced 2×2 grid. Built for discovery,
-            not clutter.
-          </p>
-          <ButtonLink href="/watch">Open watch grid</ButtonLink>
+        <div className="section-block">
+          <AdSlot placement="HOME_INLINE" slug="home-inline-partner" />
         </div>
-        <div className="home-watch-preview" aria-hidden>
-          {Array.from({ length: 4 }, (_, i) => {
-            const video = videos[i];
-            return (
-              <span key={video?.slug ?? `slot-${i}`} className={i === 3 ? "is-accent" : undefined}>
-                {video?.thumbnailUrl ? (
-                  <Image
-                    src={video.thumbnailUrl}
-                    alt=""
-                    fill
-                    unoptimized
-                    sizes="120px"
-                    style={{ objectFit: "cover" }}
-                  />
-                ) : null}
-              </span>
-            );
-          })}
-        </div>
-      </section>
-
-      <div className="section-block">
-        <AdSlot placement="HOME_INLINE" slug="home-inline-partner" />
       </div>
     </>
   );
@@ -213,8 +223,10 @@ export default function HomePage() {
       <Suspense
         fallback={
           <>
-            <HomeHeroFallback />
-            <VideoGridSkeleton count={8} />
+            <HomeHero />
+            <div className="home-page-body">
+              <VideoGridSkeleton count={8} />
+            </div>
           </>
         }
       >

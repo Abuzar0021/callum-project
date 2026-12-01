@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-hidden="true">
+  <!-- Text-free atmospheric field for hero backgrounds. No lettering. -->
+  <rect width="1920" height="1080" fill="#101012"/>
+  <rect x="0" y="0" width="1920" height="1080" fill="#19191C" opacity="0.55"/>
+  <!-- Soft geometric planes (flat fills only; no gradients) -->
+  <rect x="1180" y="0" width="740" height="1080" fill="#19191C"/>
+  <rect x="1420" y="180" width="320" height="420" fill="#242428"/>
+  <rect x="1580" y="520" width="180" height="180" fill="#F25582"/>
+  <rect x="0" y="820" width="1920" height="2" fill="#35343A"/>
+  <rect x="120" y="160" width="64" height="64" fill="#242428"/>
+  <rect x="120" y="160" width="28" height="28" fill="#F25582"/>
+  <rect x="196" y="236" width="28" height="28" fill="#35343A"/>
+</svg>
