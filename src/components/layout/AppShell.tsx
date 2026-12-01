@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { AgeGate } from "@/components/layout/AgeGate";
-import { ProvisionalBanner } from "@/components/layout/ProvisionalBanner";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { DiscoveryRail } from "@/components/layout/DiscoveryRail";
 import { TopBrowseBar } from "@/components/layout/TopBrowseBar";
@@ -31,7 +30,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <ProvisionalBanner />
       <AgeGate />
       <div className="discovery-shell">
         <DiscoveryRail />

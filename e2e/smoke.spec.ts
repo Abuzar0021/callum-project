@@ -17,7 +17,8 @@ test.describe("public smoke", () => {
     await expect(
       page.getByRole("heading", { name: /Discover videos\. Watch your way\./i }),
     ).toBeVisible();
-    await expect(page.getByText(/Featured looks|DEMO|Sample/i).first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Featured picks/i })).toBeVisible();
+    await expect(page.getByText(/^DEMO$/i).first()).toBeVisible();
     await expect(page.getByRole("link", { name: /Amber Room Study/i }).first()).toBeVisible({
       timeout: 15_000,
     });

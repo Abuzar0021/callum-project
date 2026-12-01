@@ -5,14 +5,7 @@ import { FormEvent, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 
-const tabs = [
-  { href: "/search", label: "Search" },
-  { href: "/category/editorial", label: "Categories" },
-  { href: "/trending", label: "Trending" },
-  { href: "/trending", label: "New", id: "new" },
-  { href: "/watch", label: "Watch 4" },
-];
-
+/** Sticky search-first bar. Desktop nav lives in the rail — avoid duplicating it here. */
 export function TopBrowseBar() {
   const pathname = usePathname() || "/";
   const router = useRouter();
@@ -45,28 +38,25 @@ export function TopBrowseBar() {
           Search
         </Button>
       </form>
-      <nav className="top-browse-tabs" aria-label="Browse tabs">
-        {tabs.map((tab) => {
-          const key = tab.id ?? tab.href;
-          const current =
-            tab.label === "New"
-              ? pathname.startsWith("/trending")
-              : tab.href === "/search"
-                ? pathname.startsWith("/search")
-                : tab.href === "/watch"
-                  ? pathname.startsWith("/watch")
-                  : pathname.startsWith("/category");
-          return (
-            <Link
-              key={key}
-              href={tab.href}
-              className={`top-browse-tab${current ? " is-current" : ""}`}
-              aria-current={current ? "page" : undefined}
-            >
-              {tab.label}
-            </Link>
-          );
-        })}
+      <nav className="top-browse-tabs top-browse-tabs--mobile" aria-label="Quick links">
+        <Link
+          href="/category/editorial"
+          className={`top-browse-tab${pathname.startsWith("/category") ? " is-current" : ""}`}
+        >
+          Categories
+        </Link>
+        <Link
+          href="/trending"
+          className={`top-browse-tab${pathname.startsWith("/trending") ? " is-current" : ""}`}
+        >
+          Trending
+        </Link>
+        <Link
+          href="/watch"
+          className={`top-browse-tab${pathname.startsWith("/watch") ? " is-current" : ""}`}
+        >
+          Watch 4
+        </Link>
       </nav>
     </div>
   );

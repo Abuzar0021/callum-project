@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { provisionalBrand } from "@/lib/brand";
-import { siteConfig } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -13,13 +12,13 @@ export function SiteFooter() {
             <div>
               <div className="site-footer-name">{provisionalBrand.workingName}</div>
               <p className="type-meta" style={{ margin: 0, textTransform: "none", letterSpacing: "0.02em" }}>
-                Provisional · product lab: {siteConfig.name}
+                Adult video discovery
               </p>
             </div>
           </div>
           <p className="type-body" style={{ margin: 0, maxWidth: 420 }}>
-            Editorial adult video discovery. Demo catalog content is synthetic and labeled.
-            No invented engagement metrics. Brand assets are staging-only until approved.
+            Sample catalog for preview. Working titles open real detail pages with verified
+            sources. DEMO cards are imagery only.
           </p>
         </div>
         <nav aria-label="Legal" className="site-footer-nav">
@@ -39,8 +38,10 @@ export function SiteFooter() {
             Admin
           </Link>
         </nav>
-        <p className="type-meta" style={{ margin: 0 }}>
-          Adults only. 18+ / 21+ where required by law.
+        <p className="type-meta site-footer-preview-note" style={{ margin: 0 }}>
+          Adults only · 18+ / 21+ where required.{" "}
+          <span className="preview-chip">Preview</span> Working name is provisional — not
+          approved for production branding or domain use.
         </p>
       </div>
     </footer>

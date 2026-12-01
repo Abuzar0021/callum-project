@@ -17,5 +17,5 @@ export const provisionalBrand = {
     "VELAFOUR is a provisional preview name — not approved for production branding or domain use.",
   heroLine: "Discover videos. Watch your way.",
   heroSupport:
-    "Adult video discovery with sample catalog shelves, category filters, and a four-view watch grid.",
+    "Explore curated videos, discover new categories, and enjoy up to four views in one place.",
 };

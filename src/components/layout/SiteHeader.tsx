@@ -60,14 +60,14 @@ export function SiteHeader() {
   return (
     <header className={`site-header${hidden ? " is-hidden" : ""}`}>
       <div className="site-header-inner">
-        <Link href="/" className="site-brand pressable" aria-label={`${provisionalBrand.workingName} home (provisional)`}>
+        <Link href="/" className="site-brand pressable" aria-label={`${provisionalBrand.workingName} home`}>
           <span className="site-brand-lockup-desktop">
             <BrandLockup height={26} />
           </span>
           <span className="site-brand-lockup-mobile">
             <BrandLockup height={22} />
           </span>
-          <span className="site-brand-tag">Preview</span>
+          <span className="preview-chip">Preview</span>
         </Link>
 
         <nav aria-label="Primary" className="site-header-desktop">

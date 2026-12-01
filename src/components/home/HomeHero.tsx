@@ -10,7 +10,7 @@ export function HomeHero() {
           Discover videos. Watch your way.
         </h1>
         <p className="type-body home-hero-lede">
-          Browse sample titles, filter by category, and open four streams side by side.
+          Explore curated videos, discover new categories, and enjoy up to four views in one place.
         </p>
         <div className="home-hero-actions">
           <ButtonLink href="/search">Browse videos</ButtonLink>
@@ -18,6 +18,7 @@ export function HomeHero() {
             Try four-view
           </ButtonLink>
         </div>
+        <p className="type-meta home-hero-footnote">Sample preview</p>
       </div>
       <div className="home-hero-media" aria-hidden>
         <picture>

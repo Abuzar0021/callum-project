@@ -95,14 +95,10 @@ async function HomeContent() {
         <section className="section-block" aria-labelledby="shelf-latest-heading">
           <div className="section-heading">
             <div>
-              <p className="type-meta">Sample catalog</p>
+              <p className="type-meta">Catalog</p>
               <h2 id="shelf-latest-heading" className="type-section" style={{ margin: "8px 0 0" }}>
                 Fresh from the shelf
               </h2>
-              <p className="type-body" style={{ margin: "10px 0 0", maxWidth: 480 }}>
-                Sample catalog entries. Open a title for details; four-view uses supported sources
-                only.
-              </p>
             </div>
             <Link href="/trending" className="nav-link">
               Trending →

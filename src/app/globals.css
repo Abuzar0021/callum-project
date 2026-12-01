@@ -120,7 +120,7 @@ img {
   width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: 28px 20px 0;
+  padding: 18px 20px 0;
 }
 
 @media (min-width: 768px) {
@@ -172,10 +172,23 @@ img {
   display: block;
 }
 
+.preview-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  line-height: 1.2;
+  flex: 0 0 auto;
+}
+
 .top-browse-bar {
   display: grid;
-  gap: 12px;
-  padding: 12px 20px 14px;
+  gap: 10px;
+  padding: 10px 20px 12px;
   border-bottom: 1px solid var(--border);
   background: var(--bg);
   position: sticky;
@@ -219,31 +232,59 @@ img {
   .discovery-rail {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 20px;
     position: sticky;
     top: 0;
     height: 100vh;
-    padding: 22px 18px 28px;
+    padding: 18px 14px 24px;
     border-right: 1px solid var(--border);
     background: var(--bg);
+    overflow-y: auto;
   }
 
   .discovery-rail-brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+  }
+
+  .discovery-rail-search {
+    margin: 0;
+  }
+
+  .discovery-rail-search .input {
+    width: 100%;
+    padding: 9px 11px;
+  }
+
+  .discovery-rail-group {
+    display: grid;
+    gap: 6px;
+  }
+
+  .discovery-rail-group-title {
+    margin: 0;
+    padding: 0 10px;
+    color: var(--text-muted);
   }
 
   .discovery-rail-nav {
     display: grid;
-    gap: 4px;
+    gap: 2px;
   }
 
   .discovery-rail-link {
-    display: block;
-    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
     border-radius: var(--radius-sm);
     color: var(--text-muted);
+  }
+
+  .discovery-rail-link svg {
+    flex: 0 0 auto;
+    opacity: 0.85;
   }
 
   .discovery-rail-link:hover {
@@ -255,12 +296,7 @@ img {
     color: var(--text);
     background: var(--accent-soft);
     border-left: 2px solid var(--accent);
-    padding-left: 10px;
-  }
-
-  .discovery-rail-note {
-    margin-top: auto;
-    color: var(--text-muted);
+    padding-left: 8px;
   }
 
   .discovery-mobile-header {
@@ -269,14 +305,13 @@ img {
 
   .top-browse-bar {
     top: 0;
-    grid-template-columns: minmax(220px, 420px) 1fr;
+    grid-template-columns: minmax(280px, 520px) 1fr;
     align-items: center;
-    padding: 14px 28px;
+    padding: 10px 24px;
   }
 
-  .top-browse-tabs {
-    justify-content: flex-end;
-    overflow: visible;
+  .top-browse-tabs--mobile {
+    display: none;
   }
 }
 
@@ -939,25 +974,26 @@ img {
   margin-top: 0;
 }
 
-/* People-led discovery hero — compact; brand stays in nav, not a giant H1. */
+/* People-led discovery hero — compact so 1920 first viewport shows picks too. */
 .discovery-hero {
   display: grid;
   gap: 0;
-  margin: 0 0 28px;
+  margin: 0 0 16px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   overflow: hidden;
 }
 
 .discovery-hero .home-hero-copy {
-  padding: 24px 20px 20px;
-  max-width: 40rem;
+  padding: 18px 20px 16px;
+  max-width: 38rem;
 }
 
 .discovery-hero .home-hero-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 720 / 780;
+  aspect-ratio: 16 / 11;
+  max-height: 220px;
   background: #101012;
   overflow: hidden;
 }
@@ -972,19 +1008,19 @@ img {
 }
 
 .home-hero-kicker {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 
 .home-hero-title {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   max-width: 16ch;
-  font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+  font-size: clamp(1.65rem, 3.4vw, 2.35rem);
   color: var(--text);
 }
 
 .home-hero-lede {
-  margin: 0 0 18px;
-  font-size: 1rem;
+  margin: 0 0 14px;
+  font-size: 0.9875rem;
   max-width: 34rem;
   color: var(--text-muted);
 }
@@ -995,24 +1031,30 @@ img {
   gap: 10px;
 }
 
+.home-hero-footnote {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+}
+
 @media (min-width: 900px) {
   .discovery-hero {
-    grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.2fr);
     align-items: stretch;
-    min-height: 280px;
-    max-height: 360px;
+    min-height: 200px;
+    max-height: 240px;
   }
 
   .discovery-hero .home-hero-copy {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 36px 32px 36px 28px;
+    padding: 22px 24px 20px 22px;
   }
 
   .discovery-hero .home-hero-media {
     aspect-ratio: auto;
-    min-height: 280px;
+    min-height: 200px;
+    max-height: none;
   }
 
   .discovery-hero .home-hero-img {
@@ -1022,39 +1064,56 @@ img {
 
 @media (min-width: 1440px) {
   .discovery-hero {
-    max-height: 340px;
+    min-height: 210px;
+    max-height: 230px;
   }
 
   .discovery-hero .home-hero-copy {
-    padding-left: 32px;
+    padding: 20px 28px 18px 24px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .discovery-hero {
+    max-height: 220px;
   }
 }
 
 .concept-shelf {
   max-width: var(--content-max);
-  margin: 0 auto 40px;
+  margin: 0 auto 28px;
   padding: 0 20px;
+}
+
+.concept-shelf-heading {
+  align-items: flex-end;
+}
+
+.concept-shelf-note {
+  margin: 0;
+  color: var(--text-muted);
 }
 
 @media (min-width: 768px) {
   .concept-shelf {
-    padding: 0 28px;
+    padding: 0 24px;
+    margin-bottom: 32px;
   }
 }
 
 @media (min-width: 1100px) {
   .concept-shelf {
-    padding: 0 32px;
+    padding: 0 24px;
   }
 }
 
 .concept-grid {
   list-style: none;
-  margin: 18px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 @media (min-width: 900px) {
