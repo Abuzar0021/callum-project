@@ -831,8 +831,9 @@ img {
   content: "";
   position: absolute;
   inset: 0;
+  /* Keep HTML copy readable without fully erasing the text-free field. */
   background: #101012;
-  opacity: 0.72;
+  opacity: 0.48;
 }
 
 .home-hero-overlay {
