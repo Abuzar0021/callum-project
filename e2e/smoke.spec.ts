@@ -28,7 +28,7 @@ test.describe("public smoke", () => {
     await dismissAgeGate(page);
     await expect(page.getByLabel(/search/i).first()).toBeVisible();
     await page.getByLabel(/search/i).first().fill("window");
-    await page.getByRole("button", { name: /search/i }).click();
+    await page.locator("main#main").getByRole("button", { name: /^search$/i }).click();
     await expect(page.getByRole("link", { name: /North Window/i }).first()).toBeVisible({
       timeout: 15_000,
     });
