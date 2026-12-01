@@ -82,7 +82,16 @@ export default async function AdminQueuePage() {
                 <td>
                   <PublishActions
                     queueItemId={item.id}
-                    disabled={item.status === "PUBLISHED" || !due || !live.ok}
+                    videoId={item.videoId}
+                    canPublish={
+                      item.status !== "PUBLISHED" &&
+                      item.video.publishStatus !== "PUBLISHED" &&
+                      due &&
+                      live.ok
+                    }
+                    canUnpublish={
+                      item.video.publishStatus === "PUBLISHED" || item.status === "PUBLISHED"
+                    }
                   />
                 </td>
               </tr>

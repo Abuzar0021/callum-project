@@ -10,6 +10,9 @@ export function pageMetadata(opts: {
   absoluteTitle?: boolean;
 }): Metadata {
   const url = absoluteUrl(opts.path);
+  const previewEnv = process.env.VERCEL_ENV !== "production";
+  // Preview defaults to noindex unless a caller explicitly passes noIndex: false.
+  const noIndex = opts.noIndex ?? previewEnv;
   const titleAlreadyBranded =
     opts.absoluteTitle ||
     opts.title === siteConfig.name ||
@@ -19,7 +22,7 @@ export function pageMetadata(opts: {
     title: titleAlreadyBranded ? { absolute: opts.title } : opts.title,
     description: opts.description,
     alternates: { canonical: url },
-    robots: opts.noIndex
+    robots: noIndex
       ? { index: false, follow: false }
       : { index: true, follow: true },
     openGraph: {

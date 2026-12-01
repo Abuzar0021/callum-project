@@ -17,7 +17,10 @@ export const metadata = pageMetadata({
   noIndex: process.env.VERCEL_ENV !== "production",
 });
 
-export default async function WatchPage() {
+type Props = { searchParams: Promise<{ slug?: string }> };
+
+export default async function WatchPage({ searchParams }: Props) {
+  const { slug: preferSlug } = await searchParams;
   const videosResult = await listPublishedVideosResult({ take: 24, cardsOnly: true });
   const library =
     videosResult.status === "ok"
@@ -61,7 +64,7 @@ export default async function WatchPage() {
         />
       ) : null}
       <div className="watch-layout">
-        <WatchGrid library={library} />
+        <WatchGrid library={library} preferSlug={preferSlug ?? null} />
         <Suspense
           fallback={
             <div className="skel" style={{ minHeight: 220 }}>

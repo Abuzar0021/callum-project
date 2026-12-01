@@ -538,6 +538,46 @@ export async function publishQueueItem(queueItemId: string, actor = "admin") {
   return { already: false, item };
 }
 
+export async function unpublishVideo(videoId: string, actor = "admin") {
+  const video = await prisma.video.findUnique({ where: { id: videoId } });
+  if (!video) throw new Error("Video not found");
+  if (video.publishStatus !== "PUBLISHED") {
+    return { already: true as const, video };
+  }
+
+  await prisma.$transaction([
+    prisma.video.update({
+      where: { id: videoId },
+      data: {
+        publishStatus: "UNPUBLISHED",
+      },
+    }),
+    prisma.publishQueueItem.updateMany({
+      where: { videoId, status: "PUBLISHED" },
+      data: {
+        status: "UNPUBLISHED",
+        eligibilityNotes: `Unpublished by ${actor}`,
+      },
+    }),
+  ]);
+
+  const publishedCount = await prisma.video.count({ where: { publishStatus: "PUBLISHED" } });
+  await prisma.sitemapRefresh.create({
+    data: {
+      triggeredBy: actor,
+      videoCount: publishedCount,
+      note: `Sitemap refresh after unpublishing ${video.slug}`,
+    },
+  });
+
+  await writeJobLog({
+    jobType: "publish.unpublish",
+    message: `Unpublished ${video.slug}. Public catalog and sitemap eligibility removed.`,
+  });
+
+  return { already: false as const, video };
+}
+
 export async function runDueScheduledPublishes(actor = "scheduler") {
   const due = await prisma.publishQueueItem.findMany({
     where: {

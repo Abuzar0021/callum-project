@@ -120,7 +120,9 @@ export default async function VideoPage({ params }: Props) {
             ) : null}
           </div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
-            <ButtonLink href="/watch">Open in watch grid</ButtonLink>
+            <ButtonLink href={`/watch?slug=${encodeURIComponent(video.slug)}`}>
+              Open in watch grid
+            </ButtonLink>
             {video.streamUrl ? (
               <span className="type-meta" style={{ alignSelf: "center" }}>
                 Demo stream available on this page

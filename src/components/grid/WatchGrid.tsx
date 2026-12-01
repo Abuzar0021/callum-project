@@ -13,25 +13,42 @@ import {
 import { EMBED_POLICY_SUMMARY } from "@/lib/embeds";
 import { Button } from "@/components/ui/Button";
 
-export function WatchGrid({ library }: { library: LibraryVideo[] }) {
+export function WatchGrid({
+  library,
+  preferSlug,
+}: {
+  library: LibraryVideo[];
+  preferSlug?: string | null;
+}) {
   const defaultSlugs = library
     .slice(0, 4)
     .map((v) => v.slug)
     .join("|");
-  const defaults = useMemo(
-    () => defaultGridState(defaultSlugs ? defaultSlugs.split("|") : []),
-    [defaultSlugs],
-  );
+  const defaults = useMemo(() => {
+    const base = defaultGridState(defaultSlugs ? defaultSlugs.split("|") : []);
+    if (!preferSlug) return base;
+    const inLibrary = library.some((v) => v.slug === preferSlug);
+    if (!inLibrary) return base;
+    const slots = base.slots.map((slot, i) =>
+      i === 0 ? { ...slot, source: { type: "library" as const, slug: preferSlug } } : slot,
+    );
+    return { ...base, slots, focusedSlotId: slots[0]?.id ?? null };
+  }, [defaultSlugs, preferSlug, library]);
   const [state, setState] = useState<GridPersistedState>(defaults);
   const [readyToPersist, setReadyToPersist] = useState(false);
   const [pickerSlotId, setPickerSlotId] = useState<string | null>(null);
 
   useEffect(() => {
-    const saved = loadGridState();
-    if (saved) setState(saved);
-    else setState(defaults);
+    if (preferSlug) {
+      // Deep link from detail wins over stale localStorage for first slot.
+      setState(defaults);
+    } else {
+      const saved = loadGridState();
+      if (saved) setState(saved);
+      else setState(defaults);
+    }
     setReadyToPersist(true);
-  }, [defaults]);
+  }, [defaults, preferSlug]);
 
   useEffect(() => {
     if (!readyToPersist) return;
@@ -39,10 +56,18 @@ export function WatchGrid({ library }: { library: LibraryVideo[] }) {
   }, [state, readyToPersist]);
 
   function updateSlot(id: string, next: GridSlotState) {
-    setState((prev) => ({
-      ...prev,
-      slots: prev.slots.map((s) => (s.id === id ? next : s)),
-    }));
+    setState((prev) => {
+      const unmutedThis = next.muted === false;
+      return {
+        ...prev,
+        slots: prev.slots.map((s) => {
+          if (s.id === id) return next;
+          // One active audio source by default: unmuting a slot mutes the others.
+          if (unmutedThis && !s.muted) return { ...s, muted: true };
+          return s;
+        }),
+      };
+    });
   }
 
   function setMode(mode: "grid" | "single") {
@@ -85,7 +110,7 @@ export function WatchGrid({ library }: { library: LibraryVideo[] }) {
           </button>
         </div>
         <p className="type-meta" style={{ margin: 0, textTransform: "none", letterSpacing: 0 }}>
-          Choices persist in localStorage. Autoplay starts muted when the browser requires it.
+          Choices persist in localStorage. Autoplay starts muted; unmuting one slot mutes the others.
         </p>
         <Button
           type="button"
