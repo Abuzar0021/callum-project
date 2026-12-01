@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -63,6 +64,8 @@ export default async function AdminModerationPage() {
                     {video.slug} · {video.source?.name || "No source"}
                     {video.isDemo ? " · demo" : ""}
                   </div>
+                  <Link href={"/admin/video/" + encodeURIComponent(video.id) + "/edit"}
+                    className="type-meta">Edit content &amp; SEO</Link>
                 </td>
                 <td>{video.moderationStatus}</td>
                 <td>

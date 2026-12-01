@@ -53,6 +53,7 @@ describe("publishing helpers", () => {
       consentDocumented: true,
       seoTitle: "Harbor Study | Callum",
       seoDescription: "Demo description.",
+      streamUrl: "/media/demo/clips/amber-room.mp4",
       source: {
         isTrusted: true,
         authStatus: "AUTHORIZED",
@@ -60,6 +61,21 @@ describe("publishing helpers", () => {
       },
     });
     expect(ok.ok).toBe(true);
+  });
+
+  it("blocks publishing without real video media even after rights and editorial approval", () => {
+    const candidate = evaluatePublishEligibility({
+      title: "Harbor Study",
+      moderationStatus: "APPROVED",
+      rightsStatus: "LICENSED",
+      ageVerifiedClaim: true,
+      consentDocumented: true,
+      seoTitle: "Harbor Study",
+      seoDescription: "Editorial notes",
+      streamUrl: null,
+    });
+    expect(candidate.ok).toBe(false);
+    expect(candidate.reasons.some((reason) => reason.includes("media URL"))).toBe(true);
   });
 
   it("blocks commercial connectors without authorization", () => {
@@ -71,6 +87,7 @@ describe("publishing helpers", () => {
       consentDocumented: true,
       seoTitle: "Harbor Study | Callum",
       seoDescription: "Demo description.",
+      streamUrl: "/media/demo/clips/amber-room.mp4",
       source: {
         isTrusted: false,
         authStatus: "PENDING_COMMERCIAL",

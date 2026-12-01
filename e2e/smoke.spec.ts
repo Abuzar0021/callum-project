@@ -152,3 +152,55 @@ for (const vp of viewports) {
     });
   });
 }
+
+
+test.describe("editorial workflow safeguards", () => {
+  test("keyword-to-draft mutation requires admin authentication", async ({ request }) => {
+    const response = await request.post("/api/admin/keywords", {
+      data: { action: "create-draft", id: "not-a-real-keyword" },
+    });
+    expect(response.status()).toBe(401);
+  });
+
+  test("media and SEO editing requires admin authentication", async ({ request }) => {
+    const response = await request.patch("/api/admin/video/nonexistent-id", {
+      data: {
+        title: "Authorized editorial sample",
+        description: "Approved test content",
+        seoTitle: "Authorized sample",
+        seoDescription: "Approved editorial clip",
+        thumbnailUrl: "", posterUrl: "", streamUrl: "", categoryId: "",
+      },
+    });
+    expect(response.status()).toBe(401);
+  });
+
+  test("edit screens redirect guests to login", async ({ page }) => {
+    await page.goto("/admin/video/nonexistent-id/edit");
+    await expect(page).toHaveURL(/\/admin\/login/);
+  });
+});
+
+test("four-view lets visitors toggle loop, replace media, and switch layout", async ({ page }) => {
+  await page.goto("/watch");
+  await dismissAgeGate(page);
+  await expect(page.locator(".grid-slot")).toHaveCount(4, { timeout: 15_000 });
+  const first = page.locator(".grid-slot").first();
+  const loop = first.getByRole("button", { name: /Loop (on|off)/i });
+  await expect(loop).toBeVisible();
+  const previous = await loop.getAttribute("aria-pressed");
+  await loop.click();
+  await expect(loop).toHaveAttribute("aria-pressed", previous === "true" ? "false" : "true");
+  await first.getByRole("button", { name: "Replace", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Replace slot" });
+  await expect(dialog).toBeVisible();
+  const choice = dialog.locator(".grid-picker-item").filter({ hasText: "North Window" }).first();
+  await expect(choice).toBeVisible();
+  await choice.click();
+  await expect(page.locator(".grid-slot").first().getByText(/North Window/i)).toBeVisible();
+
+  await page.getByRole("button", { name: "Single", exact: true }).click();
+  await expect(page.locator(".grid-slot")).toHaveCount(1);
+  await page.getByRole("button", { name: "Grid", exact: true }).click();
+  await expect(page.locator(".grid-slot")).toHaveCount(4);
+});

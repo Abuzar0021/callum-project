@@ -53,12 +53,20 @@ export function videoJsonLd(video: {
   description?: string | null;
   slug: string;
   thumbnailUrl?: string | null;
+  streamUrl?: string | null;
   publishedAt?: Date | null;
   durationSeconds?: number | null;
 }) {
   const duration =
     video.durationSeconds && video.durationSeconds > 0
       ? `PT${Math.floor(video.durationSeconds / 60)}M${video.durationSeconds % 60}S`
+      : undefined;
+
+  const stream = video.streamUrl?.trim();
+  const directMedia =
+    stream && (stream.startsWith("/") || stream.startsWith("https://"))
+      && /\.(mp4|webm|ogv)(?:[?#]|$)/i.test(stream)
+      ? (stream.startsWith("/") ? absoluteUrl(stream) : stream)
       : undefined;
 
   return {
@@ -71,8 +79,8 @@ export function videoJsonLd(video: {
       : undefined,
     uploadDate: video.publishedAt?.toISOString(),
     duration,
-    contentUrl: absoluteUrl(`/video/${video.slug}`),
-    embedUrl: absoluteUrl(`/video/${video.slug}`),
+    contentUrl: directMedia,
+    // No embedUrl: a normal video-detail page is not an iframe player.
     isFamilyFriendly: false,
   };
 }

@@ -9,6 +9,7 @@ import {
 } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { screenKeywordPhrase, slugifyKeyword } from "@/lib/prohibited-terms";
+import { isAllowedMediaReference } from "@/lib/admin-video-edit";
 
 export type ImportRow = {
   title: string;
@@ -164,6 +165,7 @@ export function evaluatePublishEligibility(video: {
   consentDocumented: boolean;
   seoTitle?: string | null;
   seoDescription?: string | null;
+  streamUrl?: string | null;
   source?: { isTrusted: boolean; authStatus: string; requiresCommercialAuth: boolean } | null;
 }) {
   const reasons: string[] = [];
@@ -182,6 +184,9 @@ export function evaluatePublishEligibility(video: {
   }
   if (!video.seoTitle || !video.seoDescription) {
     reasons.push("SEO title and description are required.");
+  }
+  if (!video.streamUrl || !isAllowedMediaReference(video.streamUrl)) {
+    reasons.push("A safe, playable media URL is required for video publication.");
   }
   if (video.source?.requiresCommercialAuth && video.source.authStatus !== "AUTHORIZED") {
     reasons.push("Source connector requires commercial authorization before live publish.");
