@@ -5,7 +5,7 @@
 **PR:** [#9](https://github.com/Abuzar0021/callum-project/pull/9) only — **do not merge** to main without owner approval  
 **Branch:** `cursor/velafour-design-implementation-8094`  
 **Owner tip (PR #14 merged into #9):** `44aa3b6219ae07885daa8e95ffbcfadd0418e283`  
-**Follow-up tip (gated demo promotion + Neon journey):**   
+**Follow-up tip (gated demo promotion + Neon journey):** `453982b9308ac33db6cd9de1c05c355eb66d2b9d`
 
 This document scopes the **$5k working vertical slice**: premium adult video discovery with search, categories, playable sample streams, Watch 4, admin publish gates, honest demo labeling, and an indexation-ready SEO/legal pipeline. It is **not** a $50k platform promise.
 
