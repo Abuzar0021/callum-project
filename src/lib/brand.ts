@@ -10,15 +10,12 @@ export const provisionalBrand = {
   lockupDarkSrc: "/brand/velafour-lockup-dark.svg",
   lockupLightSrc: "/brand/velafour-lockup-light.svg",
   demoPosterSrc: "/brand/velafour-demo-poster.svg",
-  /** Original cinematic hero — desktop (no baked typography). */
-  heroDesktopSrc: "/brand/velafour-hero-desktop.webp",
-  /** Original cinematic hero — mobile art-only crop (no baked typography). */
-  heroMobileSrc: "/brand/velafour-hero-mobile.webp",
-  /** Deprecated geometric field; prefer heroDesktopSrc / heroMobileSrc. */
-  heroBgSrc: "/brand/velafour-hero-bg.svg",
+  /** People-led discovery hero (PR #12) — text-free. */
+  peopleHeroDesktopSrc: "/demo-media/editorial-people-hero.webp",
+  peopleHeroMobileSrc: "/demo-media/editorial-people-hero-mobile.webp",
   notice:
     "VELAFOUR is a provisional preview name — not approved for production branding or domain use.",
-  heroLine: "Watch more, compare freely.",
+  heroLine: "Discover videos. Watch your way.",
   heroSupport:
-    "A calm adult discovery preview with labeled demo titles and a four-view watch grid.",
+    "Image-led adult video discovery with labeled DEMO concept portraits, catalog shelves, and a working four-view player.",
 };

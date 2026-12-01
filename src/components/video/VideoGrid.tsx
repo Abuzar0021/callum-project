@@ -22,14 +22,7 @@ export function VideoGrid({
   }
 
   return (
-    <div
-      className="motion-stagger"
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
-        gap: 16,
-      }}
-    >
+    <div className="video-grid motion-stagger">
       {videos.map((video) => (
         <VideoCard key={video.slug} video={video} />
       ))}
