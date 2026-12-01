@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 
 const SAMPLE = `title,description,external_id,category,keywords,duration_seconds,thumbnail_url,stream_url,rights_status,age_verified,consent_documented
-Harbor Study Draft,Demo import row for publishing automation.,csv-harbor-1,editorial,"slow burn;natural light",520,/media/demo/amber-room.svg,/media/demo/clips/amber-room.mp4,CLEARED,true,true
+Harbor Study Draft,Demo import row for publishing automation.,csv-harbor-1,editorial,"slow burn;natural light",4,/media/demo/amber-room.svg,/media/demo/clips/amber-room.mp4,CLEARED,true,true
 Harbor Study Draft,Duplicate title should be detected.,csv-harbor-dupe,editorial,dialogue,400,,,UNKNOWN,false,false
 underage example,Should be rejected by prohibited screening.,csv-bad-1,archive,short form,100,,,UNKNOWN,false,false
 `;

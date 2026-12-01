@@ -120,19 +120,6 @@ export function DiscoveryRail() {
         <span className="preview-chip">Preview</span>
       </Link>
 
-      <form className="discovery-rail-search" action="/search" method="get" role="search">
-        <label className="sr-only" htmlFor="rail-q">
-          Search videos
-        </label>
-        <input
-          id="rail-q"
-          className="input"
-          name="q"
-          placeholder="Search"
-          autoComplete="off"
-        />
-      </form>
-
       <RailGroup title="Discover" links={discoverLinks} pathname={pathname} />
       <RailGroup title="Browse" links={browseLinks} pathname={pathname} />
       <RailGroup title="Watch" links={watchLinks} pathname={pathname} />

@@ -19,7 +19,7 @@ Stack: Next.js App Router, TypeScript, Tailwind CSS, PostgreSQL, Prisma, Zod, Do
 cp .env.example .env
 ```
 
-Set `DATABASE_URL`, `AUTH_SECRET`, `SITE_URL`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
+Set `DATABASE_URL`, `AUTH_SECRET`, `SITE_URL`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` (required for first admin create; no hardcoded seed fallbacks; re-seed never overwrites existing passwordHash/role).
 
 ### 2. Database
 

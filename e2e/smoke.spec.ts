@@ -56,6 +56,39 @@ test.describe("public smoke", () => {
     });
   });
 
+  test("demo clip displayed duration matches HTML5 media", async ({ page }) => {
+    await page.goto("/video/amber-room-study");
+    await dismissAgeGate(page);
+    const video = page.locator("article video").first();
+    await expect(video).toBeVisible({ timeout: 15_000 });
+    await video.evaluate((el) => {
+      const media = el as HTMLVideoElement;
+      return new Promise<void>((resolve, reject) => {
+        if (media.readyState >= 1) {
+          resolve();
+          return;
+        }
+        media.addEventListener("loadedmetadata", () => resolve(), { once: true });
+        media.addEventListener("error", () => reject(new Error("media error")), { once: true });
+      });
+    });
+    const mediaDuration = await video.evaluate((el) => (el as HTMLVideoElement).duration);
+    expect(Number.isFinite(mediaDuration)).toBeTruthy();
+    expect(mediaDuration).toBeGreaterThan(0);
+    expect(mediaDuration).toBeLessThan(15);
+
+    const displayed = page.locator("article").getByText(/^\d+:\d{2}$/).first();
+    await expect(displayed).toBeVisible();
+    const label = (await displayed.textContent())?.trim() ?? "";
+    expect(label).not.toMatch(/^14:/);
+    const [mins, secs] = label.split(":").map((n) => Number(n));
+    const displayedSeconds = mins * 60 + secs;
+    expect(Math.abs(displayedSeconds - Math.round(mediaDuration))).toBeLessThanOrEqual(1);
+
+    const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(jsonLd.join("\n")).not.toMatch(/PT14M/);
+  });
+
   test("category page loads", async ({ page }) => {
     await page.goto("/category/editorial");
     await dismissAgeGate(page);

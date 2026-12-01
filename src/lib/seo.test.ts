@@ -18,10 +18,11 @@ describe("seo helpers", () => {
       slug: "amber-room-study",
       thumbnailUrl: "/media/demo/amber-room.svg",
       publishedAt: new Date("2026-01-15T12:00:00Z"),
-      durationSeconds: 842,
+      durationSeconds: 4,
     });
     expect(data["@type"]).toBe("VideoObject");
     expect(data.isFamilyFriendly).toBe(false);
+    expect(data.duration).toBe("PT0M4S");
     expect(data).not.toHaveProperty("interactionStatistic");
   });
 });

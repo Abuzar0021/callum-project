@@ -1,24 +1,29 @@
 import { PrismaClient, PublishStatus, ModerationStatus, RightsStatus } from "@prisma/client";
-import bcrypt from "bcryptjs";
+import { ensureAdminUser } from "./admin-bootstrap";
 
 const prisma = new PrismaClient();
 
 async function main() {
-  const adminEmail = process.env.ADMIN_EMAIL ?? "admin@callum.local";
-  const adminPassword = process.env.ADMIN_PASSWORD ?? "ChangeMeNow1!";
-  const passwordHash = await bcrypt.hash(adminPassword, 12);
-
-  const admin = await prisma.user.upsert({
-    where: { email: adminEmail },
-    update: { passwordHash, role: "ADMIN" },
-    create: {
-      email: adminEmail,
-      passwordHash,
-      name: "Site Admin",
-      role: "ADMIN",
+  // Secure explicit admin init only — no hardcoded email/password fallbacks.
+  // Existing users: passwordHash and role are never overwritten by demo seeding.
+  const admin = await ensureAdminUser(
+    {
+      ADMIN_EMAIL: process.env.ADMIN_EMAIL,
+      ADMIN_PASSWORD: process.env.ADMIN_PASSWORD,
     },
-  });
-
+    {
+      findByEmail: (email) =>
+        prisma.user.findUnique({
+          where: { email },
+          select: { id: true, email: true, passwordHash: true, role: true },
+        }),
+      createAdmin: (input) =>
+        prisma.user.create({
+          data: input,
+          select: { id: true, email: true, passwordHash: true, role: true },
+        }),
+    },
+  );
   const categories = [
     {
       slug: "editorial",
@@ -299,26 +304,32 @@ async function main() {
     (await prisma.keyword.findMany()).map((k) => [k.slug, k.id]),
   );
 
+  /**
+   * Short-loop demo MP4s in public/media/demo/clips are all ~4.0s.
+   * Keep durationSeconds aligned with real media — never invent runtimes.
+   */
+  const DEMO_CLIP_DURATION_SECONDS = 4;
+
   const videos = [
     {
       slug: "amber-room-study",
       title: "Amber Room Study",
       description:
         "Demo title. Soft interior light, measured pacing. Synthetic catalog entry for layout and SEO testing.",
-      durationSeconds: 842,
+      durationSeconds: DEMO_CLIP_DURATION_SECONDS,
       thumbnailUrl: "/demo-media/midnight-brunette-video.webp",
       posterUrl: "/demo-media/midnight-brunette-video.webp",
       streamUrl: "/media/demo/clips/amber-room.mp4",
       trendingScore: 40,
       categories: ["editorial", "independent"],
-      keywords: ["slow-burn", "natural-light", "long-form"],
+      keywords: ["slow-burn", "natural-light"],
     },
     {
       slug: "north-window",
       title: "North Window",
       description:
         "Demo title. Cool daylight study with restrained framing. Synthetic catalog entry.",
-      durationSeconds: 615,
+      durationSeconds: DEMO_CLIP_DURATION_SECONDS,
       thumbnailUrl: "/demo-media/tailored-evening-video.webp",
       posterUrl: "/demo-media/tailored-evening-video.webp",
       streamUrl: "/media/demo/clips/north-window.mp4",
@@ -331,20 +342,20 @@ async function main() {
       title: "Steel Cut Rehearsal",
       description:
         "Demo title. Studio rehearsal atmosphere. Synthetic catalog entry for rights and moderation fields.",
-      durationSeconds: 1204,
+      durationSeconds: DEMO_CLIP_DURATION_SECONDS,
       thumbnailUrl: "/demo-media/rose-satin-video.webp",
       posterUrl: "/demo-media/rose-satin-video.webp",
       streamUrl: "/media/demo/clips/steel-cut.mp4",
       trendingScore: 28,
       categories: ["studio"],
-      keywords: ["dialogue", "long-form"],
+      keywords: ["dialogue"],
     },
     {
       slug: "quiet-corridor",
       title: "Quiet Corridor",
       description:
         "Demo title. Short independent piece. Synthetic catalog entry.",
-      durationSeconds: 318,
+      durationSeconds: DEMO_CLIP_DURATION_SECONDS,
       thumbnailUrl: "/demo-media/velvet-evening-video.webp",
       posterUrl: "/demo-media/velvet-evening-video.webp",
       streamUrl: "/media/demo/clips/quiet-corridor.mp4",
@@ -357,7 +368,7 @@ async function main() {
       title: "Folio Seven",
       description:
         "Demo title. Archive folio used for browse and filter testing. Synthetic catalog entry.",
-      durationSeconds: 540,
+      durationSeconds: DEMO_CLIP_DURATION_SECONDS,
       thumbnailUrl: "/demo-media/city-night-video.webp",
       posterUrl: "/demo-media/city-night-video.webp",
       streamUrl: "/media/demo/clips/folio-seven.mp4",
@@ -370,20 +381,20 @@ async function main() {
       title: "Ledger Take Three",
       description:
         "Demo title. Studio take with placeholder stream URL. Synthetic catalog entry.",
-      durationSeconds: 976,
+      durationSeconds: DEMO_CLIP_DURATION_SECONDS,
       thumbnailUrl: "/demo-media/rose-blazer-video.webp",
       posterUrl: "/demo-media/rose-blazer-video.webp",
       streamUrl: "/media/demo/clips/ledger.mp4",
       trendingScore: 31,
       categories: ["studio"],
-      keywords: ["dialogue", "long-form"],
+      keywords: ["dialogue"],
     },
     {
       slug: "linen-hour",
       title: "Linen Hour",
       description:
         "Demo title. Soft textile palette for thumbnail contrast testing. Synthetic catalog entry.",
-      durationSeconds: 702,
+      durationSeconds: DEMO_CLIP_DURATION_SECONDS,
       thumbnailUrl: "/demo-media/rose-satin-video.webp",
       posterUrl: "/demo-media/rose-satin-video.webp",
       streamUrl: "/media/demo/clips/linen-hour.mp4",
@@ -396,7 +407,7 @@ async function main() {
       title: "Dockside Draft",
       description:
         "Demo title. Archive draft used for related-video linking. Synthetic catalog entry.",
-      durationSeconds: 468,
+      durationSeconds: DEMO_CLIP_DURATION_SECONDS,
       thumbnailUrl: "/demo-media/city-night-video.webp",
       posterUrl: "/demo-media/city-night-video.webp",
       streamUrl: "/media/demo/clips/dockside.mp4",
@@ -408,39 +419,43 @@ async function main() {
 
   for (const v of videos) {
     const { categories: catSlugs, keywords: kwSlugs, ...rest } = v;
-    const video = await prisma.video.upsert({
-      where: { slug: rest.slug },
-      update: {
-        ...rest,
-        isDemo: true,
-        publishStatus: PublishStatus.PUBLISHED,
-        moderationStatus: ModerationStatus.APPROVED,
-        rightsStatus: RightsStatus.CLEARED,
-        rightsNotes: "Demo clearance placeholder. Not a real rights grant.",
-        ageVerifiedClaim: true,
-        consentDocumented: true,
-        publishedAt: new Date("2026-01-15T12:00:00Z"),
-        seoTitle: `${rest.title} | Callum demo`,
-        seoDescription: rest.description,
-        canonicalPath: `/video/${rest.slug}`,
-        sourceId: source.id,
-      },
-      create: {
-        ...rest,
-        isDemo: true,
-        publishStatus: PublishStatus.PUBLISHED,
-        moderationStatus: ModerationStatus.APPROVED,
-        rightsStatus: RightsStatus.CLEARED,
-        rightsNotes: "Demo clearance placeholder. Not a real rights grant.",
-        ageVerifiedClaim: true,
-        consentDocumented: true,
-        publishedAt: new Date("2026-01-15T12:00:00Z"),
-        seoTitle: `${rest.title} | Callum demo`,
-        seoDescription: rest.description,
-        canonicalPath: `/video/${rest.slug}`,
-        sourceId: source.id,
-      },
-    });
+    const existing = await prisma.video.findUnique({ where: { slug: rest.slug } });
+
+    // Never overwrite real / user-edited catalog rows.
+    if (existing && !existing.isDemo) {
+      continue;
+    }
+
+    const video = existing
+      ? await prisma.video.update({
+          where: { id: existing.id },
+          // Idempotent demo sync: align media fields only; leave titles/SEO edits alone.
+          data: {
+            durationSeconds: rest.durationSeconds,
+            streamUrl: rest.streamUrl,
+            thumbnailUrl: rest.thumbnailUrl,
+            posterUrl: rest.posterUrl,
+            isDemo: true,
+            sourceId: source.id,
+          },
+        })
+      : await prisma.video.create({
+          data: {
+            ...rest,
+            isDemo: true,
+            publishStatus: PublishStatus.PUBLISHED,
+            moderationStatus: ModerationStatus.APPROVED,
+            rightsStatus: RightsStatus.CLEARED,
+            rightsNotes: "Demo clearance placeholder. Not a real rights grant.",
+            ageVerifiedClaim: true,
+            consentDocumented: true,
+            publishedAt: new Date("2026-01-15T12:00:00Z"),
+            seoTitle: `${rest.title} | Callum demo`,
+            seoDescription: rest.description,
+            canonicalPath: `/video/${rest.slug}`,
+            sourceId: source.id,
+          },
+        });
 
     await prisma.videoCategory.deleteMany({ where: { videoId: video.id } });
     await prisma.videoKeyword.deleteMany({ where: { videoId: video.id } });
@@ -457,67 +472,82 @@ async function main() {
     }
   }
 
-  const draft = await prisma.video.upsert({
-    where: { slug: "pending-velvet-cut" },
-    update: {
-      publishStatus: PublishStatus.DRAFT,
-      moderationStatus: ModerationStatus.PENDING,
-      rightsStatus: RightsStatus.UNKNOWN,
-      ageVerifiedClaim: false,
-      consentDocumented: false,
-      seoTitle: "Pending Velvet Cut | Callum",
-      seoDescription: "Demo draft awaiting moderation gates.",
-      sourceId: source.id,
-    },
-    create: {
-      slug: "pending-velvet-cut",
-      title: "Pending Velvet Cut",
-      description: "Demo draft awaiting moderation. Not publicly listed.",
-      durationSeconds: 400,
-      thumbnailUrl: "/media/demo/velvet.svg",
-      isDemo: true,
-      publishStatus: PublishStatus.DRAFT,
-      moderationStatus: ModerationStatus.PENDING,
-      rightsStatus: RightsStatus.UNKNOWN,
-      ageVerifiedClaim: false,
-      consentDocumented: false,
-      seoTitle: "Pending Velvet Cut | Callum",
-      seoDescription: "Demo draft awaiting moderation gates.",
-      sourceId: source.id,
-    },
-  });
+  const draftExisting = await prisma.video.findUnique({ where: { slug: "pending-velvet-cut" } });
+  const draft =
+    draftExisting && !draftExisting.isDemo
+      ? draftExisting
+      : draftExisting
+        ? await prisma.video.update({
+            where: { id: draftExisting.id },
+            data: {
+              // No real clip — omit invented duration.
+              durationSeconds: null,
+              publishStatus: PublishStatus.DRAFT,
+              moderationStatus: ModerationStatus.PENDING,
+              rightsStatus: RightsStatus.UNKNOWN,
+              ageVerifiedClaim: false,
+              consentDocumented: false,
+              sourceId: source.id,
+              isDemo: true,
+            },
+          })
+        : await prisma.video.create({
+            data: {
+              slug: "pending-velvet-cut",
+              title: "Pending Velvet Cut",
+              description: "Demo draft awaiting moderation. Not publicly listed.",
+              durationSeconds: null,
+              thumbnailUrl: "/media/demo/velvet.svg",
+              isDemo: true,
+              publishStatus: PublishStatus.DRAFT,
+              moderationStatus: ModerationStatus.PENDING,
+              rightsStatus: RightsStatus.UNKNOWN,
+              ageVerifiedClaim: false,
+              consentDocumented: false,
+              seoTitle: "Pending Velvet Cut | Callum",
+              seoDescription: "Demo draft awaiting moderation gates.",
+              sourceId: source.id,
+            },
+          });
 
-  const ready = await prisma.video.upsert({
-    where: { slug: "ready-slate-cut" },
-    update: {
-      publishStatus: PublishStatus.QUEUED,
-      moderationStatus: ModerationStatus.APPROVED,
-      rightsStatus: RightsStatus.CLEARED,
-      ageVerifiedClaim: true,
-      consentDocumented: true,
-      rightsNotes: "Demo clearance for scheduled publish path.",
-      seoTitle: "Ready Slate Cut | Callum",
-      seoDescription: "Eligible demo title waiting on the scheduled publish runner.",
-      sourceId: source.id,
-    },
-    create: {
-      slug: "ready-slate-cut",
-      title: "Ready Slate Cut",
-      description: "Eligible demo title for gated scheduled publish. Synthetic catalog entry.",
-      durationSeconds: 455,
-      thumbnailUrl: "/media/demo/steel-cut.svg",
-      isDemo: true,
-      publishStatus: PublishStatus.QUEUED,
-      moderationStatus: ModerationStatus.APPROVED,
-      rightsStatus: RightsStatus.CLEARED,
-      ageVerifiedClaim: true,
-      consentDocumented: true,
-      rightsNotes: "Demo clearance for scheduled publish path.",
-      seoTitle: "Ready Slate Cut | Callum",
-      seoDescription: "Eligible demo title waiting on the scheduled publish runner.",
-      sourceId: source.id,
-    },
-  });
+  const readyExisting = await prisma.video.findUnique({ where: { slug: "ready-slate-cut" } });
+  const ready =
+    readyExisting && !readyExisting.isDemo
+      ? readyExisting
+      : readyExisting
+        ? await prisma.video.update({
+            where: { id: readyExisting.id },
+            data: {
+              durationSeconds: null,
+              publishStatus: PublishStatus.QUEUED,
+              moderationStatus: ModerationStatus.APPROVED,
+              rightsStatus: RightsStatus.CLEARED,
+              ageVerifiedClaim: true,
+              consentDocumented: true,
+              rightsNotes: "Demo clearance for scheduled publish path.",
+              sourceId: source.id,
+              isDemo: true,
+            },
+          })
+        : await prisma.video.create({
+            data: {
+              slug: "ready-slate-cut",
+              title: "Ready Slate Cut",
+              description: "Eligible demo title for gated scheduled publish. Synthetic catalog entry.",
+              durationSeconds: null,
+              thumbnailUrl: "/media/demo/steel-cut.svg",
+              isDemo: true,
+              publishStatus: PublishStatus.QUEUED,
+              moderationStatus: ModerationStatus.APPROVED,
+              rightsStatus: RightsStatus.CLEARED,
+              ageVerifiedClaim: true,
+              consentDocumented: true,
+              rightsNotes: "Demo clearance for scheduled publish path.",
+              seoTitle: "Ready Slate Cut | Callum",
+              seoDescription: "Eligible demo title waiting on the scheduled publish runner.",
+              sourceId: source.id,
+            },
+          });
 
   await prisma.publishQueueItem.deleteMany({
     where: { videoId: { in: [draft.id, ready.id] } },
@@ -640,8 +670,7 @@ async function main() {
     },
   });
 
-  console.log("Seed complete. Demo catalog + admin user ready.");
-  console.log(`Admin login: ${adminEmail}`);
+  console.log("Seed complete. Demo catalog ready.");
 }
 
 main()
