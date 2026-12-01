@@ -58,6 +58,9 @@ async function CategoryIndex() {
             <span className="type-meta category-index-count">
               {c._count.videos} {c._count.videos === 1 ? "title" : "titles"}
             </span>
+            <span className="category-index-chevron" aria-hidden="true">
+              →
+            </span>
           </Link>
         </li>
       ))}
@@ -67,7 +70,7 @@ async function CategoryIndex() {
 
 export default function CategoriesPage() {
   return (
-    <div>
+    <div className="discovery-page-body">
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },

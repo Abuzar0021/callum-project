@@ -60,7 +60,7 @@ export default async function CategoryPage({ params }: Props) {
   if (!category) notFound();
 
   return (
-    <div>
+    <div className="discovery-page-body">
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },
