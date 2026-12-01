@@ -85,14 +85,13 @@ npm run db:seed
 5. **No merge** — owner approval + compliance clearance required.  
 6. **Search Console** — owner must verify production property; agent cannot promise indexing.
 
-## Evidence
-
-See `/cursor/stores/self/media/mvp-finish/acceptance/` for screenshots and `docs/COMPLIANCE.md` for policy honesty. Fill SHA + preview URL in the Evidence block after the acceptance run on this branch.
-
 ## Evidence (this run)
 
-- SHA: 
+- SHA: `8399e6681618a1d2b42aea4238da47e9a4f78a2a`
 - Tests: tsc 0, eslint 0, vitest 25/25, Playwright 13/13
-- HTTP:  200; sitemap includes , excludes demo video URLs; video-sitemap excludes demo; robots Disallow  on preview; amber detail  + noindex
-- Screenshots: 
-- JSON: 
+- HTTP: `/categories` 200; sitemap includes `/categories` and excludes demo video URLs; video-sitemap excludes demo; robots Disallow `/` on preview; amber detail `0:04` + noindex
+- Screenshots: `/cursor/stores/self/media/mvp-finish/acceptance/`
+- JSON: `/cursor/stores/self/media/mvp-finish/acceptance/acceptance-evidence.json`
+- Compliance: `docs/COMPLIANCE.md`
+
+**Note:** All current published catalog rows are `isDemo=true`, so production sitemaps correctly list **zero** video URLs until admin publishes a non-demo title.
