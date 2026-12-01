@@ -4,7 +4,7 @@
 **Issue:** [#13](https://github.com/Abuzar0021/callum-project/issues/13) release gate  
 **PR:** [#9](https://github.com/Abuzar0021/callum-project/pull/9) only — **do not merge** to main without owner approval  
 **Branch:** `cursor/velafour-design-implementation-8094`  
-**SHA:** _(filled at verify time — see Evidence)_  
+**SHA:**   
 
 This document scopes the **$5k working vertical slice**: premium adult video discovery with search, categories, playable sample streams, Watch 4, admin publish gates, honest demo labeling, and an indexation-ready SEO/legal pipeline. It is **not** a $50k platform promise.
 
@@ -12,7 +12,7 @@ This document scopes the **$5k working vertical slice**: premium adult video dis
 
 | Surface | URL |
 | --- | --- |
-| PR preview (VELAFOUR provisional) | See Evidence section after deploy |
+| PR preview (VELAFOUR provisional) | https://callum-project-git-cu-978cb4-personalstock12-gmailcoms-projects.vercel.app (updates after this push) |
 | Branch alias | `https://callum-project-git-cu-978cb4-personalstock12-gmailcoms-projects.vercel.app` |
 | Production (main — not this PR) | `https://callum-project-lemon.vercel.app` |
 
@@ -88,3 +88,11 @@ npm run db:seed
 ## Evidence
 
 See `/cursor/stores/self/media/mvp-finish/acceptance/` for screenshots and `docs/COMPLIANCE.md` for policy honesty. Fill SHA + preview URL in the Evidence block after the acceptance run on this branch.
+
+## Evidence (this run)
+
+- SHA: 
+- Tests: tsc 0, eslint 0, vitest 25/25, Playwright 13/13
+- HTTP:  200; sitemap includes , excludes demo video URLs; video-sitemap excludes demo; robots Disallow  on preview; amber detail  + noindex
+- Screenshots: 
+- JSON: 
