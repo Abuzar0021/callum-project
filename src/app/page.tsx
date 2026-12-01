@@ -100,8 +100,8 @@ async function HomeContent() {
                 Fresh from the shelf
               </h2>
               <p className="type-body" style={{ margin: "10px 0 0", maxWidth: 480 }}>
-                Demo titles with local sample streams when clips are present. Otherwise the card
-                still opens an honest detail page — not fabricated partner footage.
+                Sample catalog entries. Open a title for details; four-view uses supported sources
+                only.
               </p>
             </div>
             <Link href="/trending" className="nav-link">

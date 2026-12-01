@@ -5,13 +5,12 @@ export function HomeHero() {
   return (
     <section className="home-hero discovery-hero motion-fade-up" aria-labelledby="home-hero-title">
       <div className="home-hero-copy">
-        <p className="type-meta home-hero-kicker">Adults only · labeled demo preview</p>
+        <p className="type-meta home-hero-kicker">Adults only · 18+</p>
         <h1 id="home-hero-title" className="type-display home-hero-title">
           Discover videos. Watch your way.
         </h1>
         <p className="type-body home-hero-lede">
-          Image-led adult discovery with real catalog shelves, filters, and a working four-view
-          player. Concept portraits below are DEMO imagery — not live streams.
+          Browse sample titles, filter by category, and open four streams side by side.
         </p>
         <div className="home-hero-actions">
           <ButtonLink href="/search">Browse videos</ButtonLink>

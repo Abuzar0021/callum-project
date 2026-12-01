@@ -41,9 +41,7 @@ export function DiscoveryRail() {
           );
         })}
       </nav>
-      <p className="discovery-rail-note type-meta">
-        18+ demo · provisional name
-      </p>
+      <p className="discovery-rail-note type-meta">18+ · sample catalog</p>
     </aside>
   );
 }

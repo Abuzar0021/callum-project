@@ -11,11 +11,10 @@ export function FeaturedConceptGrid() {
         <div>
           <p className="type-meta">Browse featured</p>
           <h2 id="concept-shelf-heading" className="type-section" style={{ margin: "8px 0 0" }}>
-            Concept preview
+            Featured looks
           </h2>
           <p className="type-body" style={{ margin: "10px 0 0", maxWidth: 42 * 16 }}>
-            Synthetic editorial portraits for visual direction only. Labeled DEMO — no followers,
-            ratings, or stream URLs.
+            Sample editorial cards for browsing layout. Marked DEMO — not creators or streams.
           </p>
         </div>
       </div>
@@ -34,7 +33,7 @@ export function FeaturedConceptGrid() {
               <span className="demo-badge concept-badge">DEMO</span>
             </div>
             <p className="concept-card-label">{item.label}</p>
-            <p className="type-meta concept-card-meta">Concept preview</p>
+            <p className="type-meta concept-card-meta">Sample</p>
           </li>
         ))}
       </ul>
