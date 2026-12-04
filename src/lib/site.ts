@@ -33,9 +33,37 @@ function resolveSiteOrigin() {
     return previewUrl.origin;
   }
 
-  // Production keeps the explicitly approved SITE_URL. Local development
-  // retains the existing configurable localhost behavior.
-  // Empty string is treated as unset so local fallback still works.
+  if (process.env.VERCEL_ENV === "production") {
+    const configuredOrigin = process.env.SITE_URL?.trim();
+    if (!configuredOrigin) {
+      throw new Error("Production SITE_URL is required");
+    }
+
+    let productionUrl: URL;
+    try {
+      productionUrl = new URL(configuredOrigin);
+    } catch {
+      throw new Error("Production SITE_URL is invalid");
+    }
+
+    if (
+      productionUrl.protocol !== "https:" ||
+      !productionUrl.hostname ||
+      productionUrl.username ||
+      productionUrl.password ||
+      productionUrl.port ||
+      productionUrl.pathname !== "/" ||
+      productionUrl.search ||
+      productionUrl.hash ||
+      productionUrl.origin !== configuredOrigin.replace(/\/$/, "")
+    ) {
+      throw new Error("Production SITE_URL is invalid");
+    }
+
+    return productionUrl.origin;
+  }
+
+  // Local development only.
   return process.env.SITE_URL?.trim() || "http://localhost:3000";
 }
 
