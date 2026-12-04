@@ -79,8 +79,8 @@ export async function listPublishedVideos(opts?: {
 }
 
 /** Published + approved + non-demo titles eligible for production sitemaps / indexation. */
-export async function listIndexableVideos(opts?: { take?: number }) {
-  const result = await readDb(() =>
+export async function listIndexableVideosResult(opts?: { take?: number }) {
+  return readDb(() =>
     prisma.video.findMany({
       where: {
         ...publishedWhere,
@@ -108,6 +108,11 @@ export async function listIndexableVideos(opts?: { take?: number }) {
       take: opts?.take ?? 500,
     }),
   );
+}
+
+/** Convenience fallback for non-critical catalog UI; sitemap callers must use the result form. */
+export async function listIndexableVideos(opts?: { take?: number }) {
+  const result = await listIndexableVideosResult(opts);
   return result.status === "ok" ? result.data : [];
 }
 
