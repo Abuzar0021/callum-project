@@ -9,11 +9,12 @@
 
 | Role | SHA | Deployment | Preview URL |
 | --- | --- | --- | --- |
-| **Current PR head (documentation-only stamp)** | `9a099bd3e6923f96fa62aaee7f979a2e6701ec8f` | `dpl_Dtm8at4Xcbn4F4aRFWdiSuERGATN` BUILDING at handover update | https://callum-project-drft51s3g-personalstock12-gmailcoms-projects.vercel.app (not yet READY) |
+| **Current PR head (documentation-only handover stamp)** | `65c2298f7b28f3f5921a609c3cadb96265f1962a` | Auto-deployment created for this commit; check PR #9 deployment status | Branch preview alias above |
 | **Latest application acceptance commit** (DB outage state for category/video routes) | `91c7820a6d9edb8ab3e43df1d699b04de5230f0b` | `dpl_E8RxVQP99Dtqw4SS6zmGSX1EZ4Dp` READY | https://callum-project-ovg5ffjb4-personalstock12-gmailcoms-projects.vercel.app |
 | Neon journey application tip (inherited) | `5523d1f0727656df2749342d20ce5a6e0c23f55e` | `dpl_DzN5HKiUXYzB8Z3XqsDB65wzToLS` | https://callum-project-ji7pgegty-personalstock12-gmailcoms-projects.vercel.app |
 | Embed allowlist application tip (inherited) | `e6adefca231c329935c670b3a585e896c11f0f06` | `dpl_EGY4P18gJgdntdiTPKLjox5SZGMh` | https://callum-project-llh2zjd6j-personalstock12-gmailcoms-projects.vercel.app |
-| Previous handover-only stamp | `074e5c45fd5f661cf0c08e09d5175e92fea0fddf` | `dpl_CTSFSvZztNVgoxmgrGKZ2ibr4sME` READY | https://callum-project-bohhpszfa-personalstock12-gmailcoms-projects.vercel.app |
+| Previous handover-only stamp | `9a099bd3e6923f96fa62aaee7f979a2e6701ec8f` | `dpl_Dtm8at4Xcbn4F4aRFWdiSuERGATN` BUILDING when superseded | https://callum-project-drft51s3g-personalstock12-gmailcoms-projects.vercel.app |
+| Earlier handover-only stamp | `074e5c45fd5f661cf0c08e09d5175e92fea0fddf` | `dpl_CTSFSvZztNVgoxmgrGKZ2ibr4sME` READY | https://callum-project-bohhpszfa-personalstock12-gmailcoms-projects.vercel.app |
 | Earlier handover-only stamp | `e2fede9a4152acaf28fdeee207826122fc755551` | `dpl_F98FCdHsmtV6f4RDz2Ji9xx1LWNN` READY | https://callum-project-3sfy1s2y6-personalstock12-gmailcoms-projects.vercel.app |
 | Earlier handover stamp | `fcac6796725175d70c91dbde511521e64d374a94` | `dpl_4G677WaAB8hLvtzLHbVDvV4QYUSZ` READY | https://callum-project-q7rw08d4m-personalstock12-gmailcoms-projects.vercel.app |
 | Owner merge of PR #14 into #9 | `44aa3b6219ae07885daa8e95ffbcfadd0418e283` | — | — |
