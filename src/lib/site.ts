@@ -35,7 +35,8 @@ function resolveSiteOrigin() {
 
   // Production keeps the explicitly approved SITE_URL. Local development
   // retains the existing configurable localhost behavior.
-  return process.env.SITE_URL ?? "http://localhost:3000";
+  // Empty string is treated as unset so local fallback still works.
+  return process.env.SITE_URL?.trim() || "http://localhost:3000";
 }
 
 export const siteConfig = {
