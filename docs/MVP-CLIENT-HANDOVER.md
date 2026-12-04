@@ -127,3 +127,12 @@ The earlier “Current PR head” row above is synchronized to the actual GitHub
 - PR review threads: the cross-platform lockfile and DB outage/empty-state findings are marked resolved; no new submitted approval review is recorded. The release issue remains open and every gate remains unchecked.
 - New source-level concern: `src/lib/site.ts` currently selects `process.env.SITE_URL` before considering whether this is a preview. If the Vercel Preview environment inherits the production SITE_URL, preview sitemap absolute URLs can point at production despite preview robots disallowing crawling. This needs an explicit preview-origin policy and a test that the generated preview sitemap never emits the production origin.
 - Sitemap regression tests and exact deployed HTTP assertions remain unverified. Do not count Vercel READY as endpoint acceptance.
+
+
+## Preview-origin isolation correction — 2026-12-05 02:18 PKT
+
+- Application change: `src/lib/site.ts` now uses the validated `https://${VERCEL_URL}` hostname for Vercel Preview deployments and does not consult `SITE_URL` in Preview. Missing or malformed preview hostnames fail closed instead of generating production or localhost canonicals. Production `SITE_URL` and local-development behavior are unchanged.
+- Added `src/lib/site.test.ts` with five focused cases: preview with production SITE_URL, missing preview hostname, malformed hostname, production SITE_URL, and local development fallback.
+- Commits: `4641802c297952669417bf12a9a457db90e387d8` (source) and `981bb69b2e431fc1baec52ddcbe7d2eddc44fe58` (tests).
+- **Not yet verified:** these new tests have not been executed in this environment; no fresh typecheck/lint/build/Vitest/Playwright run is claimed. Vercel deployment and live HTTP checks for this exact source commit are pending. Keep issue #13 unchanged until those checks pass.
+- Existing sitemap application source remains `c9be1c7`; sitemap-specific regression tests and exact deployed endpoint HTTP evidence remain outstanding. Preview must remain noindex.
