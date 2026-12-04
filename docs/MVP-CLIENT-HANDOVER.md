@@ -9,6 +9,7 @@
 
 | Role | SHA | Deployment | Preview URL |
 | --- | --- | --- | --- |
+| **Current PR head (doc + e2e focus assertion stamp)** | `7c363d69524f4b451dbd9e6a875009224b0f304d` | (follows `bd2357f` READY) | — |
 | **Verified application commit** (preview-origin + sitemap tests + empty SITE_URL fallback) | `bd2357f6acc056b60274431da2f7d30105bfb077` | `dpl_Bj7f4PzpbMYnQoyUgKejxBt3u5nW` READY | https://callum-project-j5aocnfhe-personalstock12-gmailcoms-projects.vercel.app |
 | Owner preview-origin source | `4641802c297952669417bf12a9a457db90e387d8` | (build failed: regex typo; fixed downstream) | — |
 | Owner preview-origin tests | `981bb69b2e431fc1baec52ddcbe7d2eddc44fe58` | — | — |
