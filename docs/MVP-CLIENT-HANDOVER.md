@@ -9,11 +9,11 @@
 
 | Role | SHA | Deployment | Preview URL |
 | --- | --- | --- | --- |
-| **Current PR head (this doc stamp over app commit)** | `91c7820a6d9edb8ab3e43df1d699b04de5230f0b` | `dpl_E8RxVQP99Dtqw4SS6zmGSX1EZ4Dp` READY | https://callum-project-ovg5ffjb4-personalstock12-gmailcoms-projects.vercel.app |
-| App change on this head | DB outage state for `/category/[slug]` + `/video/[slug]` | same as above | same |
+| **Current PR head (documentation-only stamp)** | `e2fede9a4152acaf28fdeee207826122fc755551` | `dpl_F98FCdHsmtV6f4RDz2Ji9xx1LWNN` READY | https://callum-project-3sfy1s2y6-personalstock12-gmailcoms-projects.vercel.app |
+| **Latest application acceptance commit** (DB outage state for category/video routes) | `91c7820a6d9edb8ab3e43df1d699b04de5230f0b` | `dpl_E8RxVQP99Dtqw4SS6zmGSX1EZ4Dp` READY | https://callum-project-ovg5ffjb4-personalstock12-gmailcoms-projects.vercel.app |
 | Neon journey application tip (inherited) | `5523d1f0727656df2749342d20ce5a6e0c23f55e` | `dpl_DzN5HKiUXYzB8Z3XqsDB65wzToLS` | https://callum-project-ji7pgegty-personalstock12-gmailcoms-projects.vercel.app |
 | Embed allowlist application tip (inherited) | `e6adefca231c329935c670b3a585e896c11f0f06` | `dpl_EGY4P18gJgdntdiTPKLjox5SZGMh` | https://callum-project-llh2zjd6j-personalstock12-gmailcoms-projects.vercel.app |
-| Prior handover-only stamp (superseded as head) | `fcac6796725175d70c91dbde511521e64d374a94` | `dpl_4G677WaAB8hLvtzLHbVDvV4QYUSZ` | https://callum-project-q7rw08d4m-personalstock12-gmailcoms-projects.vercel.app |
+| Prior handover-only stamp (superseded) | `fcac6796725175d70c91dbde511521e64d374a94` | `dpl_4G677WaAB8hLvtzLHbVDvV4QYUSZ` | https://callum-project-q7rw08d4m-personalstock12-gmailcoms-projects.vercel.app |
 | Owner merge of PR #14 into #9 | `44aa3b6219ae07885daa8e95ffbcfadd0418e283` | — | — |
 
 **Branch alias:** https://callum-project-git-cu-978cb4-personalstock12-gmailcoms-projects.vercel.app  
@@ -32,7 +32,7 @@ Preview stays **noindex** / robots disallow (`X-Robots-Tag: noindex`, `robots.tx
 7. **SEO** — canonical/meta; VideoObject; sitemaps exclude draft/demo/`/media/demo`; preview noindex.
 8. **DB outage UX** — public catalog routes distinguish unconfigured / query error / successful empty or missing (see below).
 
-## VERIFIED on current PR head `91c7820` (2026-12-04)
+## VERIFIED on application acceptance commit `91c7820` (2026-12-04)
 
 ### Category + video DB outage preservation
 
@@ -40,17 +40,19 @@ Preview stays **noindex** / robots disallow (`X-Robots-Tag: noindex`, `robots.tx
 - `resolveEntityResult` / `resolveListResult` map `readDb` into ready / missing / empty / unconfigured / error.
 - `/category/[slug]` and `/video/[slug]` render retryable **Catalog unavailable** notices on query failure; genuine missing still **404**; empty category shelf stays an honest empty state.
 - Metadata uses **noindex** on error/unconfigured (“temporarily unavailable”), not a false “not found” title.
-- App Router pages cannot set HTTP 503 from RSC; outage responses remain **200 + clear UI + noindex** (honest limitation). Genuine missing paths return **404** (verified).
+- App Router pages cannot set HTTP 503 from RSC; outage responses remain **200 + clear UI + noindex** (honest limitation). Genuine missing paths return **404** (recorded in HTTP evidence).
 
-### Tests on this head
+### Tests recorded on this application commit
 
 | Check | Result |
 | --- | --- |
 | Vitest | **54/54** (includes `db-page-state` + `videos-results`) |
 | tsc / eslint (touched) / `npm run build` | **PASS** |
 | Playwright vs READY `dpl_E8RxVQP…` | **17/17** |
-| HTTP live category/video + missing 404 + noindex | `http-91c7820.json` |
-| Screenshots 390/768/1440/1920 (Playwright; desktop offline) | `screenshots-91c7820.json` / `91c7820-*.png` |
+| HTTP live category/video + missing 404 + noindex | `http-91c7820.json` in Cursor acceptance store |
+| Screenshots 390/768/1440/1920 (Playwright; desktop app offline) | `screenshots-91c7820.json` / `91c7820-*.png` in Cursor acceptance store |
+
+The test and screenshot artifacts above are recorded by Cursor in `/cursor/stores/self/media/mvp-finish/acceptance/`; they were not independently downloaded or visually re-inspected in this handover update.
 
 ## Inherited evidence (not re-run on `91c7820`)
 
@@ -64,10 +66,18 @@ Preview stays **noindex** / robots disallow (`X-Robots-Tag: noindex`, `robots.tx
 
 1. Adult-compatible hosting / Vercel AUP for explicit production.
 2. Licensed non-demo media required for indexable catalog.
-3. Soft age gate ≠ legal AV.
-4. Brand/domain / Search Console / Semrush / partner — external.
+3. Soft age gate ≠ legal age verification.
+4. Brand/domain / Search Console / Semrush / partner permissions — external.
 5. **No merge** without owner approval. READY ≠ merge.
-6. Issue #13 unchecked (agent lacks `issues:write`).
+6. Issue #13 remains unchecked; this automation cannot update it with current GitHub permissions.
+
+## Next steps
+
+1. Owner/legal: approve a hosting provider whose written acceptable-use terms permit the intended adult content before any explicit upload.
+2. Supply licensed, consent-documented media and complete rights/source records; keep all demo media non-indexable.
+3. Obtain jurisdiction-specific age-verification and moderation/takedown requirements; do not treat the current soft gate or boolean claims as legal assurance.
+4. Approve final brand/trademark/domain and partner creative/placement terms.
+5. After those approvals, run production-only content/SEO validation and obtain owner approval before merge, domain changes, or indexing.
 
 ## Evidence directory
 
