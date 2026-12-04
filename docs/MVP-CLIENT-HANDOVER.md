@@ -4,9 +4,9 @@
 **Issue:** [#13](https://github.com/Abuzar0021/callum-project/issues/13) release gate — **keep open**; agent cannot mark checkboxes (`issues:write` 403)  
 **PR:** [#9](https://github.com/Abuzar0021/callum-project/pull/9) only — **do not merge** to main without owner approval  
 **Branch:** `cursor/velafour-design-implementation-8094`  
-**Current head SHA (exact):** `e6adefca231c329935c670b3a585e896c11f0f06`  
-**Current tip READY deployment:** `dpl_EGY4P18gJgdntdiTPKLjox5SZGMh`  
-**Prior inspected head (embed defect report):** `5b5ef1f06974528026951b4a7a8dfcda947edd51` / `dpl_H2h18NUQyspMPPRxnCCeeosC6fxo`  
+**Current head SHA (exact):** `5523d1f0727656df2749342d20ce5a6e0c23f55e`  
+**App acceptance SHA (embed allowlist):** `e6adefca231c329935c670b3a585e896c11f0f06`  
+**Current tip READY deployment:** `dpl_DzN5HKiUXYzB8Z3XqsDB65wzToLS`  
 **Owner merge of PR #14 into #9 (inherited):** `44aa3b6219ae07885daa8e95ffbcfadd0418e283`
 
 This document scopes the **$5k working vertical slice**: premium adult video discovery with search, categories, playable sample streams, Watch 4, admin publish gates, honest demo labeling, and an indexation-ready SEO/legal pipeline. It is **not** a $50k platform promise.
@@ -16,7 +16,7 @@ This document scopes the **$5k working vertical slice**: premium adult video dis
 | Surface | URL |
 | --- | --- |
 | Branch alias (preferred) | https://callum-project-git-cu-978cb4-personalstock12-gmailcoms-projects.vercel.app |
-| Exact tip READY (`e6adefc` / `dpl_EGY4P18g…`) | https://callum-project-llh2zjd6j-personalstock12-gmailcoms-projects.vercel.app |
+| Exact tip READY (`5523d1f` / `dpl_DzN5HKi…`) | https://callum-project-ji7pgegty-personalstock12-gmailcoms-projects.vercel.app |
 | Production (main — not this PR) | https://callum-project-lemon.vercel.app |
 
 Preview stays **noindex** / robots disallow (`X-Robots-Tag: noindex`, `robots.txt` Disallow `/`). Production naming remains Callum until brand clearance.
@@ -56,35 +56,48 @@ npm run db:seed
 5. **Unpublish** returns the title to `UNPUBLISHED` and drops public/sitemap eligibility.
 6. Demo fixtures remain labeled DEMO and stay out of production sitemaps / stay noindex when `isDemo` or demo media paths.
 
-## VERIFIED on current head `e6adefc` (2026-12-04)
+## VERIFIED on current tip `5523d1f` (2026-12-04)
 
-### Embed host allowlist fix
+### Neon reversible journey (fresh on this tip)
 
-`parseExternalSource` now: parses URL first; requires HTTPS; rejects credentials/unexpected ports; exact allowlisted hosts (`youtube.com`, `www.youtube.com`, `m.youtube.com`, `youtu.be`, `www.youtu.be`; `vimeo.com`, `www.vimeo.com`, `player.vimeo.com`); extracts IDs only from pathname/search for that host; rejects deceptive path hosts and lookalike suffixes. YouTube embed URLs include `mute=1`; Vimeo player embeds include `muted=1` (documented as provider initial-mute; audio stays provider-controlled).
+Against tip READY `dpl_DzN5HKi…` via Vercel one-shot `dpl_BYSCSYWH…` (ADMIN_* injected in build; secrets not logged):
 
-### Tests on this head
+login → keyword → draft → editor → rights/consent → moderate → promote **409 blocked** for `/media/demo` → enqueue → publish → search/canonical (demo excluded from sitemap) → unpublish → detail **404**.
 
-| Check | Result |
+| Field | Value (redacted) |
 | --- | --- |
-| Vitest | **40/40** (includes expanded embed allowlist cases) |
-| tsc / eslint (touched files) / `npm run build` | **PASS** |
-| Playwright vs tip READY | **17/17** (exclusive native mute + provider-audio copy) |
-| Preview noindex | `X-Robots-Tag: noindex`; robots `Disallow: /` — `http-e6adefc.json` |
-| Watch 4 screenshots 1440/390 | `e6adefc-watch4-1440.png`, `e6adefc-watch4-390.png` |
+| videoId | `cmx8xh4gh0002mu02ilkblkf8` |
+| slug | `keyword-draft-qa-editorial-sample-mx8xgy1n-us` |
+| Evidence | `neon-publish-journey-5523d1f.json` |
 
-### Evidence paths (current head)
+### HTTP / noindex / auth (fresh)
 
-- `/cursor/stores/self/media/mvp-finish/acceptance/http-e6adefc.json`
-- `/cursor/stores/self/media/mvp-finish/acceptance/screenshots-e6adefc.json`
-- `/cursor/stores/self/media/mvp-finish/acceptance/e6adefc-watch4-*.png`
+| Path | Status | X-Robots-Tag |
+| --- | --- | --- |
+| `/`, `/categories`, `/search`, `/watch?slug=amber-room-study`, `/video/amber-room-study` | 200 | noindex |
+| `/robots.txt`, `/sitemap.xml`, `/video-sitemap.xml` | 200 | noindex |
+| Unauth admin POST/PATCH (`/api/admin/keywords`, `/api/admin/video/…`, `/api/admin/publish`) | **401** | — |
 
-## Inherited prior evidence (not this head)
+Evidence: `http-5523d1f.json`.
+
+### Duration match (fresh)
+
+| Source | Value |
+| --- | --- |
+| Playable clip `amber-room.mp4` (ffprobe) | **4.000 s** |
+| VideoObject JSON-LD on `/video/amber-room-study` | **PT0M4S** |
+
+### Screenshots
+
+**Not re-captured** this pass (desktop offline). Prior Watch 4 shots remain under `e6adefc-watch4-*.png`.
+
+## Inherited prior evidence (not re-run on `5523d1f`)
 
 | Item | SHA / deploy | Notes |
 | --- | --- | --- |
-| Neon reversible journey | `b9281df` / `dpl_73kyR7oj…` | `neon-publish-journey-b9281df.json` — **not re-run** on `e6adefc` |
-| Full HTTP matrix + 401 | `b9281df` | `http-b9281df.json` — spot-checked noindex on `e6adefc` tip only |
-| Owner mute/label commits | `170e186` → `5b5ef1f` | Mute startup + provider-audio UI; host allowlist fixed in `e6adefc` |
+| Embed host allowlist + mute assertions | `e6adefc` / `dpl_EGY4P18g…` | Vitest **40/40**, Playwright **17/17**, Watch 4 screenshots |
+| Older Neon journey | `b9281df` | Superseded by fresh `5523d1f` PASS above |
+| Owner mute/label commits | `170e186` → `5b5ef1f` | Mute startup + provider-audio UI |
 | PR #14 merge | `44aa3b6` | Owner merge; agent did not re-merge |
 
 ## Exact blockers (honest)
