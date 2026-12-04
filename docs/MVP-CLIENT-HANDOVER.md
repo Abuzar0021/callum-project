@@ -87,3 +87,20 @@ The test and screenshot artifacts above are recorded by Cursor in `/cursor/store
 ## Evidence directory
 
 `/cursor/stores/self/media/mvp-finish/acceptance/`
+
+## Sitemap reliability change — current application commit `c9be1c7` (2026-12-04)
+
+The current PR head is **`c9be1c7752a9782e3588560c01ee692af768d439`**. Vercel deployment **`dpl_54giVM5PPRYeURbVgGRRYpQg4xXM`** is **READY** for that exact application commit: https://callum-project-geyxfa5zw-personalstock12-gmailcoms-projects.vercel.app . This is newer than the prior `65c2298` handover stamp and the earlier `91c7820` app-acceptance deployment.
+
+### Source change inspected at `c9be1c7`
+
+- `src/lib/videos.ts` exports `listIndexableVideosResult()`, preserving the `ok | unconfigured | error` database state. The fallback-to-empty helper remains for non-critical catalog UI only.
+- `src/app/sitemap.ts` uses `listCategoriesResult()` and `listIndexableVideosResult()`; it is request-dynamic and throws a sanitized error for any non-ok result rather than emitting a static-only sitemap.
+- `src/app/video-sitemap.xml/route.ts` returns a sanitized HTTP 503, `Cache-Control: no-store`, and `X-Robots-Tag: noindex, nofollow` for non-ok DB results; XML is emitted only for successful queries.
+- Query excludes drafts, unapproved content, demo records and demo media paths at the database query layer.
+
+### Verification status — not yet accepted
+
+The source change and READY deployment are confirmed, but no sitemap-specific regression-test result or live HTTP response was available in this run. Direct retrieval of `/robots.txt`, `/sitemap.xml`, and `/video-sitemap.xml` from the exact READY deployment failed in the connected browser retrieval service. Do **not** treat READY as proof of endpoint behavior. Required next checks: unit tests for successful empty catalog, DB error, unconfigured DB, and demo/draft exclusion on both sitemap surfaces; exact-deployment HTTP checks for both sitemap endpoints and robots; verify staging remains noindex and production URLs are not leaked into preview XML.
+
+**Current branch alias:** https://callum-project-git-cu-978cb4-personalstock12-gmailcoms-projects.vercel.app . **Issue #13 remains open and unticked; PR #9 remains unmerged.** The connected desktop is offline, so no fresh local browser screenshots were captured.
