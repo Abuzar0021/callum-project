@@ -110,7 +110,7 @@ export function WatchGrid({
           </button>
         </div>
         <p className="type-meta" style={{ margin: 0, textTransform: "none", letterSpacing: 0 }}>
-          Choices persist in localStorage. Autoplay starts muted; unmuting one slot mutes the others.
+          Library audio is coordinated across slots. External embeds start muted; their audio is controlled inside the provider player.
         </p>
         <Button
           type="button"
