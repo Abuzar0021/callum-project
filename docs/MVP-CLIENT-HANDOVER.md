@@ -136,3 +136,11 @@ The earlier “Current PR head” row above is synchronized to the actual GitHub
 - Commits: `4641802c297952669417bf12a9a457db90e387d8` (source) and `981bb69b2e431fc1baec52ddcbe7d2eddc44fe58` (tests).
 - **Not yet verified:** these new tests have not been executed in this environment; no fresh typecheck/lint/build/Vitest/Playwright run is claimed. Vercel deployment and live HTTP checks for this exact source commit are pending. Keep issue #13 unchanged until those checks pass.
 - Existing sitemap application source remains `c9be1c7`; sitemap-specific regression tests and exact deployed endpoint HTTP evidence remain outstanding. Preview must remain noindex.
+
+
+## Preview-origin correction build follow-up — 2026-12-05 02:18 PKT
+
+- The first direct source edit `4641802c297952669417bf12a9a457db90e387d8` produced an invalid escaped regex in `absoluteUrl()`; Vercel deployment `dpl_9ZKBiRrpffJR8Bgj5xXLzQoyyu9g` failed during Next.js parsing at `src/lib/site.ts:52`. This is a real failed build and is retained in the record.
+- Corrected source is now `5ec6363e7d0d2b773a0bc82036c75fef0ed2aab6`; `absoluteUrl()` uses valid `replace(/\\/$/, "")` syntax. Candidate deployment `dpl_Hqn8FW4sctiDAat5UKjBUGKMdkq5` was BUILDING at the last check. Do not treat it as READY until Vercel confirms.
+- Focused origin tests remain in `src/lib/site.test.ts` at `981bb69b2e431fc1baec52ddcbe7d2eddc44fe58`; execution is pending. The current handover commit is being advanced separately and is not an application-test result.
+- Live preview retrieval of `/robots.txt`, `/sitemap.xml`, and `/video-sitemap.xml` also failed through the available browser retrieval service. No HTTP assertions or screenshot acceptance are claimed. Desktop Commander device `DESKTOP-1VQGLIP` is offline.
