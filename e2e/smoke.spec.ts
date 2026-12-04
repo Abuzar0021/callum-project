@@ -208,8 +208,9 @@ test("four-view lets visitors toggle loop, replace media, and switch layout", as
   await first.getByRole("button", { name: "Replace", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Replace slot" });
   await expect(dialog).toBeVisible();
-  // Keyboard focus reaches picker items.
-  await dialog.locator(".grid-picker-item").first().focus();
+  // Dialog autofocuses Close; Tab reaches library picker items.
+  await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(dialog.locator(".grid-picker-item").first()).toBeFocused();
   const choice = dialog.locator(".grid-picker-item").filter({ hasText: "North Window" }).first();
   await expect(choice).toBeVisible();
