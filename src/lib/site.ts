@@ -11,7 +11,7 @@ function resolveSiteOrigin() {
 
     let previewUrl: URL;
     try {
-      previewUrl = new URL(`https://${deploymentHost}`);
+      previewUrl = new URL(\`https://\${deploymentHost}\`);
     } catch {
       throw new Error("Preview deployment hostname is invalid");
     }
@@ -49,14 +49,14 @@ export const siteConfig = {
 };
 
 export function absoluteUrl(path: string) {
-  const base = siteConfig.url.replace(/\\/$/, "");
-  const p = path.startsWith("/") ? path : `/${path}`;
-  return `${base}${p}`;
+  const base = siteConfig.url.replace(/\/$/, "");
+  const p = path.startsWith("/") ? path : \`/\${path}\`;
+  return \`\${base}\${p}\`;
 }
 
 export function formatDuration(seconds?: number | null) {
   if (!seconds || seconds <= 0) return null;
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
-  return `${m}:${String(s).padStart(2, "0")}`;
+  return \`\${m}:\${String(s).padStart(2, "0")}\`;
 }
