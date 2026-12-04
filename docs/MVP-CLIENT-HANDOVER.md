@@ -9,7 +9,7 @@
 
 | Role | SHA | Deployment | Preview URL |
 | --- | --- | --- | --- |
-| **Current PR head (documentation-only handover stamp)** | `1d6cbc0e2e5e6123d6cd0be8aa1c8872804c6016` | `dpl_66aHgeq31SbAt3uvCMqnEKa4yEa7` READY | https://callum-project-g9wnho3hu-personalstock12-gmailcoms-projects.vercel.app |
+| **Current PR head (documentation-only handover stamp)** | `948f24f263ecc9b7e63bb9859f4c9ec9794241a4` | `dpl_45fVcSrYZrHWabjmvyvtkM7qkNzq` READY | https://callum-project-7470zkzri-personalstock12-gmailcoms-projects.vercel.app |
 | **Latest application acceptance commit** (DB outage state for category/video routes) | `91c7820a6d9edb8ab3e43df1d699b04de5230f0b` | `dpl_E8RxVQP99Dtqw4SS6zmGSX1EZ4Dp` READY | https://callum-project-ovg5ffjb4-personalstock12-gmailcoms-projects.vercel.app |
 | Neon journey application tip (inherited) | `5523d1f0727656df2749342d20ce5a6e0c23f55e` | `dpl_DzN5HKiUXYzB8Z3XqsDB65wzToLS` | https://callum-project-ji7pgegty-personalstock12-gmailcoms-projects.vercel.app |
 | Embed allowlist application tip (inherited) | `e6adefca231c329935c670b3a585e896c11f0f06` | `dpl_EGY4P18gJgdntdiTPKLjox5SZGMh` | https://callum-project-llh2zjd6j-personalstock12-gmailcoms-projects.vercel.app |
@@ -19,7 +19,7 @@
 | Earlier handover stamp | `fcac6796725175d70c91dbde511521e64d374a94` | `dpl_4G677WaAB8hLvtzLHbVDvV4QYUSZ` READY | https://callum-project-q7rw08d4m-personalstock12-gmailcoms-projects.vercel.app |
 | Owner merge of PR #14 into #9 | `44aa3b6219ae07885daa8e95ffbcfadd0418e283` | — | — |
 
-**Latest READY PR preview (documentation-only head):** https://callum-project-g9wnho3hu-personalstock12-gmailcoms-projects.vercel.app  
+**Latest READY PR preview (documentation-only head):** https://callum-project-7470zkzri-personalstock12-gmailcoms-projects.vercel.app  
 **Latest READY application preview containing sitemap source changes:** https://callum-project-geyxfa5zw-personalstock12-gmailcoms-projects.vercel.app
 
 **Branch alias:** https://callum-project-git-cu-978cb4-personalstock12-gmailcoms-projects.vercel.app  
@@ -117,3 +117,13 @@ The source change and READY deployment are confirmed, but no sitemap-specific re
 - **Issue #13:** remains open and unticked. **PR #9:** open, unmerged. Staging noindex and production settings unchanged.
 
 The earlier “Current PR head” row above is synchronized to the actual GitHub head as of this snapshot. The historical application acceptance results remain tied to their exact older commits and must not be represented as tests of the current PR head.
+
+
+## Current PR/deployment snapshot — 2026-12-05 01:12 PKT
+
+- GitHub PR #9 current head verified from PR metadata: `948f24f263ecc9b7e63bb9859f4c9ec9794241a4` (handover-only change).
+- Exact matching Vercel deployment: `dpl_45fVcSrYZrHWabjmvyvtkM7qkNzq`, READY; preview: https://callum-project-7470zkzri-personalstock12-gmailcoms-projects.vercel.app
+- Latest sitemap application source remains commit `c9be1c7752a9782e3588560c01ee692af768d439`, deployment `dpl_54giVM5PPRYeURbVgGRRYpQg4xXM`, READY. It is an ancestor of the documentation-only head, not a newly tested application revision.
+- PR review threads: the cross-platform lockfile and DB outage/empty-state findings are marked resolved; no new submitted approval review is recorded. The release issue remains open and every gate remains unchecked.
+- New source-level concern: `src/lib/site.ts` currently selects `process.env.SITE_URL` before considering whether this is a preview. If the Vercel Preview environment inherits the production SITE_URL, preview sitemap absolute URLs can point at production despite preview robots disallowing crawling. This needs an explicit preview-origin policy and a test that the generated preview sitemap never emits the production origin.
+- Sitemap regression tests and exact deployed HTTP assertions remain unverified. Do not count Vercel READY as endpoint acceptance.
