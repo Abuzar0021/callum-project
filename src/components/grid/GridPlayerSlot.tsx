@@ -175,7 +175,7 @@ export function GridPlayerSlot({
           <h3 className="grid-slot-title">{title}</h3>
           {libraryVideo?.isDemo || slot.source.type !== "library" ? (
             <span className="demo-badge">
-              {slot.source.type === "library" ? "Demo" : "External"}
+              {slot.source.type === "library" ? "Demo" : "External · provider audio"}
             </span>
           ) : null}
         </div>
