@@ -49,6 +49,30 @@ describe("site origin selection", () => {
     expect(absoluteUrl("/")).toBe("https://approved-production.example/");
   });
 
+  it.each(["", "   "])("fails closed when production SITE_URL is missing or blank (%j)", async (value) => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("SITE_URL", value);
+
+    await expect(import("@/lib/site")).rejects.toThrow(
+      "Production SITE_URL is required",
+    );
+  });
+
+  it.each([
+    "not a url",
+    "http://approved-production.example",
+    "https://user:secret@approved-production.example",
+    "https://approved-production.example/path",
+    "https://approved-production.example?preview=1",
+  ])("rejects an unsafe production SITE_URL: %s", async (value) => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("SITE_URL", value);
+
+    await expect(import("@/lib/site")).rejects.toThrow(
+      "Production SITE_URL is invalid",
+    );
+  });
+
   it("keeps localhost behavior in local development", async () => {
     vi.stubEnv("VERCEL_ENV", "development");
     vi.stubEnv("SITE_URL", "");
