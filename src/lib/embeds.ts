@@ -3,8 +3,8 @@
  *
  * Supported:
  * - Callum library (native HTML5 video from our catalog)
- * - YouTube public watch/embed URLs (iframe)
- * - Vimeo public URLs (iframe)
+ * - YouTube public watch/embed URLs (iframe; starts muted, audio remains provider-controlled)
+ * - Vimeo public URLs (iframe; starts muted, audio remains provider-controlled)
  *
  * Not supported (and never claimed as working):
  * - Adult tube networks that block or restrict third-party iframes
@@ -73,7 +73,7 @@ export function parseExternalSource(input: string): ParsedEmbed {
     return {
       kind: "youtube",
       videoId,
-      embedUrl: `https://www.youtube.com/embed/${videoId}?enablejsapi=1&rel=0&modestbranding=1`,
+      embedUrl: `https://www.youtube.com/embed/${videoId}?enablejsapi=1&rel=0&modestbranding=1&mute=1`,
     };
   }
 
@@ -83,7 +83,7 @@ export function parseExternalSource(input: string): ParsedEmbed {
     return {
       kind: "vimeo",
       videoId,
-      embedUrl: `https://player.vimeo.com/video/${videoId}`,
+      embedUrl: `https://player.vimeo.com/video/${videoId}?muted=1`,
     };
   }
 
