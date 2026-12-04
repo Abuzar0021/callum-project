@@ -8,20 +8,32 @@ import { VideoGrid } from "@/components/video/VideoGrid";
 import { VideoGridSkeleton } from "@/components/ui/Skeleton";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { ButtonLink } from "@/components/ui/Button";
+import { CatalogNotice, DbUnavailableNotice } from "@/components/layout/DbStatus";
 import { pageMetadata, videoJsonLd } from "@/lib/seo";
 import { shouldUnoptimizeImage } from "@/lib/media";
 import { isDemoFixtureMedia } from "@/lib/publishing";
 import { formatDuration } from "@/lib/site";
-import { getPublishedVideo, relatedVideos } from "@/lib/videos";
+import { resolveEntityResult, resolveListResult } from "@/lib/db-page-state";
+import {
+  getPublishedVideoResult,
+  relatedVideosResult,
+} from "@/lib/videos";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamic = "force-dynamic";
 
-
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const video = await getPublishedVideo(slug);
-  if (!video) {
+  const state = resolveEntityResult(await getPublishedVideoResult(slug));
+  if (state.kind === "error" || state.kind === "unconfigured") {
+    return pageMetadata({
+      title: "Video temporarily unavailable",
+      description: "The catalog database could not be reached for this title.",
+      path: `/video/${slug}`,
+      noIndex: true,
+    });
+  }
+  if (state.kind === "missing") {
     return pageMetadata({
       title: "Video not found",
       description: "This video is not available.",
@@ -29,6 +41,7 @@ export async function generateMetadata({ params }: Props) {
       noIndex: true,
     });
   }
+  const video = state.data;
   const isPreviewEnv = process.env.VERCEL_ENV !== "production";
   const demoMedia =
     isDemoFixtureMedia(video.streamUrl) ||
@@ -50,23 +63,66 @@ async function Related({
   videoId: string;
   categoryIds: string[];
 }) {
-  const related = await relatedVideos(videoId, categoryIds, 4);
-  if (!related.length) return null;
+  const state = resolveListResult(await relatedVideosResult(videoId, categoryIds, 4));
+  if (state.kind === "error") {
+    return (
+      <section style={{ marginTop: 48 }}>
+        <CatalogNotice
+          title="Related titles unavailable"
+          body="Related catalog titles could not be loaded. Retry after connectivity recovers."
+        />
+      </section>
+    );
+  }
+  if (state.kind !== "ready") return null;
   return (
     <section style={{ marginTop: 48 }}>
       <h2 className="type-section" style={{ marginBottom: 16 }}>
         Related
       </h2>
-      <VideoGrid videos={related} />
+      <VideoGrid videos={state.data} />
     </section>
   );
 }
 
 export default async function VideoPage({ params }: Props) {
   const { slug } = await params;
-  const video = await getPublishedVideo(slug);
-  if (!video) notFound();
+  const state = resolveEntityResult(await getPublishedVideoResult(slug));
 
+  if (state.kind === "unconfigured") {
+    return (
+      <div>
+        <Breadcrumbs
+          items={[
+            { name: "Home", path: "/" },
+            { name: slug, path: `/video/${slug}` },
+          ]}
+        />
+        <DbUnavailableNotice />
+      </div>
+    );
+  }
+
+  if (state.kind === "error") {
+    return (
+      <div>
+        <Breadcrumbs
+          items={[
+            { name: "Home", path: "/" },
+            { name: slug, path: `/video/${slug}` },
+          ]}
+        />
+        <CatalogNotice
+          title="Video unavailable"
+          body="The database is configured but this title could not be loaded. Check Postgres connectivity and retry."
+        />
+      </div>
+    );
+  }
+
+  if (state.kind === "missing") notFound();
+
+  const video = state.data;
   const duration = formatDuration(video.durationSeconds);
   const categoryIds = video.categories.map((c) => c.categoryId);
 

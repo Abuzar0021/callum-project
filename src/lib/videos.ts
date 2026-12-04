@@ -111,22 +111,33 @@ export async function listIndexableVideos(opts?: { take?: number }) {
   return result.status === "ok" ? result.data : [];
 }
 
+async function queryPublishedVideo(slug: string) {
+  return prisma.video.findFirst({
+    where: { slug, ...publishedWhere },
+    include: {
+      categories: { include: { category: true } },
+      keywords: { include: { keyword: true } },
+      source: true,
+    },
+  });
+}
+
+export const getPublishedVideoResult = cache(async (slug: string) => {
+  return readDb(() => queryPublishedVideo(slug));
+});
+
+/** Prefer `getPublishedVideoResult` when UX must distinguish outage vs missing. */
 export const getPublishedVideo = cache(async (slug: string) => {
-  const result = await readDb(() =>
-    prisma.video.findFirst({
-      where: { slug, ...publishedWhere },
-      include: {
-        categories: { include: { category: true } },
-        keywords: { include: { keyword: true } },
-        source: true,
-      },
-    }),
-  );
+  const result = await getPublishedVideoResult(slug);
   return result.status === "ok" ? result.data : null;
 });
 
-export async function relatedVideos(videoId: string, categoryIds: string[], take = 4) {
-  const result = await readDb(() =>
+export async function relatedVideosResult(
+  videoId: string,
+  categoryIds: string[],
+  take = 4,
+) {
+  return readDb(() =>
     prisma.video.findMany({
       where: {
         ...publishedWhere,
@@ -140,15 +151,25 @@ export async function relatedVideos(videoId: string, categoryIds: string[], take
       take,
     }),
   );
+}
+
+/** Prefer `relatedVideosResult` when UX must distinguish outage vs empty related. */
+export async function relatedVideos(videoId: string, categoryIds: string[], take = 4) {
+  const result = await relatedVideosResult(videoId, categoryIds, take);
   return result.status === "ok" ? result.data : [];
 }
 
-export const getCategory = cache(async (slug: string) => {
-  const result = await readDb(() =>
+export const getCategoryResult = cache(async (slug: string) => {
+  return readDb(() =>
     prisma.category.findFirst({
       where: { slug, isPublished: true },
     }),
   );
+});
+
+/** Prefer `getCategoryResult` when UX must distinguish outage vs missing category. */
+export const getCategory = cache(async (slug: string) => {
+  const result = await getCategoryResult(slug);
   return result.status === "ok" ? result.data : null;
 });
 

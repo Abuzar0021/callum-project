@@ -4,12 +4,17 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { VideoGrid } from "@/components/video/VideoGrid";
 import { VideoGridSkeleton } from "@/components/ui/Skeleton";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { CatalogNotice, DbUnavailableNotice } from "@/components/layout/DbStatus";
 import { pageMetadata } from "@/lib/seo";
-import { getCategory, listCategories, listPublishedVideos } from "@/lib/videos";
+import { resolveEntityResult, resolveListResult } from "@/lib/db-page-state";
+import {
+  getCategoryResult,
+  listCategories,
+  listPublishedVideosResult,
+} from "@/lib/videos";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamic = "force-dynamic";
-
 
 export async function generateStaticParams() {
   try {
@@ -22,8 +27,16 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const category = await getCategory(slug);
-  if (!category) {
+  const state = resolveEntityResult(await getCategoryResult(slug));
+  if (state.kind === "error" || state.kind === "unconfigured") {
+    return pageMetadata({
+      title: "Category temporarily unavailable",
+      description: "The catalog database could not be reached for this category.",
+      path: `/category/${slug}`,
+      noIndex: true,
+    });
+  }
+  if (state.kind === "missing") {
     return pageMetadata({
       title: "Category not found",
       description: "This category is not available.",
@@ -31,6 +44,7 @@ export async function generateMetadata({ params }: Props) {
       noIndex: true,
     });
   }
+  const category = state.data;
   const isPreviewEnv = process.env.VERCEL_ENV !== "production";
   return pageMetadata({
     title: category.seoTitle ?? category.name,
@@ -44,10 +58,34 @@ export async function generateMetadata({ params }: Props) {
 }
 
 async function CategoryVideos({ slug }: { slug: string }) {
-  const videos = await listPublishedVideos({ categorySlug: slug, take: 24, cardsOnly: true });
+  const state = resolveListResult(
+    await listPublishedVideosResult({ categorySlug: slug, take: 24, cardsOnly: true }),
+  );
+
+  if (state.kind === "unconfigured") {
+    return <DbUnavailableNotice />;
+  }
+  if (state.kind === "error") {
+    return (
+      <CatalogNotice
+        title="Category titles unavailable"
+        body="The database is configured but this category query failed. Check Postgres connectivity and retry."
+      />
+    );
+  }
+  if (state.kind === "empty") {
+    return (
+      <VideoGrid
+        videos={[]}
+        emptyTitle="No titles in this category"
+        emptyBody="This demo category has no published videos yet."
+      />
+    );
+  }
+
   return (
     <VideoGrid
-      videos={videos}
+      videos={state.data}
       emptyTitle="No titles in this category"
       emptyBody="This demo category has no published videos yet."
     />
@@ -56,8 +94,44 @@ async function CategoryVideos({ slug }: { slug: string }) {
 
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
-  const category = await getCategory(slug);
-  if (!category) notFound();
+  const state = resolveEntityResult(await getCategoryResult(slug));
+
+  if (state.kind === "unconfigured") {
+    return (
+      <div className="discovery-page-body">
+        <Breadcrumbs
+          items={[
+            { name: "Home", path: "/" },
+            { name: "Categories", path: "/categories" },
+            { name: slug, path: `/category/${slug}` },
+          ]}
+        />
+        <DbUnavailableNotice />
+      </div>
+    );
+  }
+
+  if (state.kind === "error") {
+    return (
+      <div className="discovery-page-body">
+        <Breadcrumbs
+          items={[
+            { name: "Home", path: "/" },
+            { name: "Categories", path: "/categories" },
+            { name: slug, path: `/category/${slug}` },
+          ]}
+        />
+        <CatalogNotice
+          title="Category unavailable"
+          body="The database is configured but this category could not be loaded. Check Postgres connectivity and retry."
+        />
+      </div>
+    );
+  }
+
+  if (state.kind === "missing") notFound();
+
+  const category = state.data;
 
   return (
     <div className="discovery-page-body">
