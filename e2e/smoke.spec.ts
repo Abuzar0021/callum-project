@@ -191,9 +191,26 @@ test("four-view lets visitors toggle loop, replace media, and switch layout", as
   const previous = await loop.getAttribute("aria-pressed");
   await loop.click();
   await expect(loop).toHaveAttribute("aria-pressed", previous === "true" ? "false" : "true");
+
+  // Native library slots: exclusive audio — unmute one, others stay muted.
+  const slots = page.locator(".grid-slot");
+  const firstMute = first.getByRole("button", { name: /Mute audio|Unmute audio/i });
+  await expect(firstMute).toBeVisible();
+  if ((await firstMute.getAttribute("aria-pressed")) !== "true") {
+    await firstMute.click();
+  }
+  await expect(firstMute).toHaveAttribute("aria-pressed", "true");
+  const secondMute = slots.nth(1).getByRole("button", { name: /Mute audio|Unmute audio/i });
+  await secondMute.click();
+  await expect(secondMute).toHaveAttribute("aria-pressed", "true");
+  await expect(firstMute).toHaveAttribute("aria-pressed", "false");
+
   await first.getByRole("button", { name: "Replace", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Replace slot" });
   await expect(dialog).toBeVisible();
+  // Keyboard focus reaches picker items.
+  await dialog.locator(".grid-picker-item").first().focus();
+  await expect(dialog.locator(".grid-picker-item").first()).toBeFocused();
   const choice = dialog.locator(".grid-picker-item").filter({ hasText: "North Window" }).first();
   await expect(choice).toBeVisible();
   await choice.click();
@@ -203,4 +220,7 @@ test("four-view lets visitors toggle loop, replace media, and switch layout", as
   await expect(page.locator(".grid-slot")).toHaveCount(1);
   await page.getByRole("button", { name: "Grid", exact: true }).click();
   await expect(page.locator(".grid-slot")).toHaveCount(4);
+
+  // Honest copy: external embeds are provider-audio managed (no fake exclusive claim).
+  await expect(page.getByText(/External embeds start muted/i)).toBeVisible();
 });
