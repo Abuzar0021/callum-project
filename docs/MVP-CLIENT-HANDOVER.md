@@ -1,6 +1,6 @@
 # Callum MVP — client handover (authoritative)
 
-**Last reconciled:** 2026-12-05 (Cursor exact-SHA `8c55ef9` suite + HTTP on READY `dpl_BAEUNoy…`)  
+**Last reconciled:** 2026-12-05 (latest PR tip `efafaa2`; browser-audit duration assertion hardened; rerun pending)  
 **Repository:** [Abuzar0021/callum-project](https://github.com/Abuzar0021/callum-project)  
 **Release gate:** [Issue #13](https://github.com/Abuzar0021/callum-project/issues/13) — OPEN; all acceptance boxes remain unchecked  
 **Implementation PR:** [PR #9](https://github.com/Abuzar0021/callum-project/pull/9) — OPEN, unmerged; do not merge without owner approval  
@@ -10,7 +10,7 @@
 
 | Role | Commit / deployment | State | URL |
 |---|---|---|---|
-| **Current PR head** (docs stamp; this commit follows) | `c5fd7a5f6a70c1354557b7484ecbe57432b264e7` / `dpl_Bajq6Txv6jqyzZ3NuFxXDzqcD3cK` | Vercel building/READY check separately | https://callum-project-gtyquu5to-personalstock12-gmailcoms-projects.vercel.app |
+| **Current PR head** (browser-audit hardening) | `efafaa27bf51e62c4ca880c0e3d1027202a28552` / deployment pending lookup | Not yet verified | deployment URL pending |
 | Owner reconciliation handover | `33a1b92aac8772cfbf980651c0c5603c63d97bc9` / `dpl_GYinuLJe755ZLSNxEJwJW8oBs9ZY` | Vercel **READY** | https://callum-project-n7gbswsqv-personalstock12-gmailcoms-projects.vercel.app |
 | **HTTP-check READY preview** (owner-named) | `0ea438c0d224eec68e906c87858eb78b380f21e8` / `dpl_BAEUNoyRiBbbGHAgGQUrdorcWoRN` | Vercel **READY** | https://callum-project-dp44j9koo-personalstock12-gmailcoms-projects.vercel.app |
 | **Application-source revision under acceptance** | `8c55ef9f9bde3fcea827e3d5ae8f56ede33d89b6` / `dpl_Hr63YPcSGWTmBjTTEBPRcyLaLndT` | Vercel **READY** | https://callum-project-hh0onr660-personalstock12-gmailcoms-projects.vercel.app |
@@ -95,3 +95,15 @@ Large-scale licensed content ingestion, richer third-party partner integrations,
 ## Release protection
 
 PR #9 stays open and unmerged; issue #13 stays open with no boxes checked in this session. No explicit media was uploaded, no paid service purchased, no production merge/domain change performed, and no Neon record was published. Latest application source correction `8c55ef9` is deployed in the current READY Preview (via docs-only descendant `0ea438c`); exact-head CI workflow runs were not returned, so source-level test execution remains unproven. Preview remains noindex. Preview remains noindex.
+
+
+## Latest acceptance-tooling change — 2026-12-05
+
+Commit `efafaa27bf51e62c4ca880c0e3d1027202a28552` updates `scripts/browser-ui-audit.mjs`:
+- Removes an unused Playwright `devices` import (the previous exact-SHA ESLint run reported one warning in this file).
+- The demo-duration audit now parses the VideoObject JSON-LD `duration` value and compares both the visible duration badge and structured-data duration against the loaded media element's actual duration.
+- A missing or malformed JSON-LD duration now fails the combined duration assertion instead of merely recording a regex diagnostic.
+
+**Not yet tested on this commit.** Cursor must run the audit against a READY preview with the share-auth URL, capture fresh outputs, verify the actual media metadata is loaded (not an 8-second timeout), and report the visible/media/JSON-LD seconds separately. The existing `8c55ef9` suite (15/15 focused, 92/92 Vitest, tsc, ESLint, build) and the HTTP evidence on `0ea438c` are prior-revision evidence only; they do not validate `efafaa2`.
+
+Preview remains noindex; issue #13 remains unchecked; PR #9 remains unmerged. No publishing or production changes.
