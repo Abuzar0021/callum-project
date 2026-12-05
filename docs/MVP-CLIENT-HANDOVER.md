@@ -77,3 +77,45 @@ Preview stays **noindex** / robots `Disallow: /`.
 ## Evidence directory
 
 `/cursor/stores/self/media/mvp-finish/acceptance/`
+
+
+---
+
+## Current verification addendum — 2026-12-05 (supersedes the older “current head” row above)
+
+**Current PR #9 head:** `8f37f66cea8e8c4976d2c464e87be896fce82737`  
+**Current Vercel deployment:** `dpl_A4CuFGXtSZN9CvGFtzwUFaewynJQ` — **READY**  
+**Exact preview URL:** https://callum-project-f7owvpyzy-personalstock12-gmailcoms-projects.vercel.app  
+**Branch alias:** https://callum-project-git-cu-978cb4-personalstock12-gmailcoms-projects.vercel.app
+
+### What is newly implemented
+
+- `src/lib/site.ts` now fails closed when `VERCEL_ENV=production` and `SITE_URL` is missing/blank or invalid. It requires HTTPS, rejects credentials, non-default ports, path/query/hash, and no longer falls back to localhost in production.
+- Preview canonical origin continues to derive only from validated `VERCEL_URL`; production `SITE_URL` is not used for preview URLs.
+- Local/development retains the localhost fallback.
+- `src/lib/site.test.ts` now includes production missing/blank, malformed, HTTP, credentials, path and query rejection cases plus valid production, preview and local cases.
+
+### Evidence status for this exact head
+
+| Check | Status | Evidence / limitation |
+| --- | --- | --- |
+| GitHub PR head | **Verified** | PR API reports exact SHA above |
+| Vercel deployment | **READY** | Deployment API reports READY and exact Git SHA; build logs show Prisma generation and Next build start |
+| Unit tests on exact head | **Not independently verified in this run** | No GitHub Actions runs returned for this SHA; do not inherit 68/68 from ancestor `bd2357f` |
+| TypeScript / ESLint / Playwright on exact head | **Not independently verified in this run** | Earlier ancestor evidence remains historical only |
+| Live HTTP / robots / sitemap on exact head | **Not verified** | Browser retrieval could not access this Vercel hostname during this run |
+| Current 390/768/1440/1920 screenshots | **Not verified** | Desktop Commander `DESKTOP-1VQGLIP` is offline |
+| Neon credentials-backed rights-reviewed publish/unpublish | **BLOCKED / pending** | Issue #13 owner-authored comment explicitly says the real create → moderate/rights review → publish → search/canonical/sitemap → unpublish audit remains pending. Synthetic QA claims are not legal evidence. |
+
+The older `bd2357f` test, HTTP and screenshot results in this document are retained as **historical evidence for that ancestor only**. They do not certify the new production-origin fail-closed changes at `8f37f66`.
+
+### Release blockers remain
+
+1. Real Neon credentials-backed publishing and unpublishing audit with genuine, authorized test records and documented rights review.
+2. Licensed non-demo media, model/performer releases and consent provenance.
+3. Legally adequate age verification and jurisdiction-specific compliance; a soft age dialog is not age assurance.
+4. Written adult-compatible hosting approval; do not assume Vercel permits explicit material.
+5. Final brand/trademark/domain clearance and owner approval before any production merge or domain change.
+6. Semrush, Candy.ai placement/creative permissions, and Search Console credentials/ownership as applicable.
+
+**Release posture:** PR #9 remains unmerged; issue #13 remains open; staging remains noindex. No production variables, domains, billing or public indexing were changed. A Vercel READY state proves deployment completion only, not functional or legal acceptance.
