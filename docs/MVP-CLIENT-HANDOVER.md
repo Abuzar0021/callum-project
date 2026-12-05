@@ -1,7 +1,6 @@
 # Callum MVP — client handover (authoritative)
 
-> **Live reconciliation — 2026-12-05 13:13 PKT:** PR #9 head is `63347f18d081c49ee8a4cee56fa258e00c183e43` (documentation/audit commit). The latest Vercel Preview for that exact head is READY: [open preview](https://callum-project-l6bhylmgz-personalstock12-gmailcoms-projects.vercel.app), deployment `dpl_GfApBXPFVL2jGL2FxTGUi9qC43pr`. This is a documentation/audit deployment; the latest verified application-code revision remains `5bde2046b3bf0c205268c55b904a2b636d11fcae` at `dpl_62crcP4cZvkGoiLKbXS4aKwmUjqL`. Do not describe the older `06ee726` audit script as the current PR head. Issue #13 remains open and unchecked; PR #9 remains unmerged. Neon audit stopped before publish because owner-cleared test media and rights/consent/age evidence were not supplied. Desktop Commander is offline; no new screenshots were captured in this run.
-
+> **Live reconciliation — 2026-12-05:** PR #9 head is `9f9208cfa8b8563794472b43c1d90b4b69c1701a` (docs). READY preview: https://callum-project-r1c8fszt0-personalstock12-gmailcoms-projects.vercel.app (`dpl_FfPXnKN8smgjc2xVj4g8BDRC4a9T`). Latest verified application-code revision remains `5bde2046b3bf0c205268c55b904a2b636d11fcae` / `dpl_62crcP4…`. Neon publish half still blocked (no owner-cleared asset). Issue #13 unchecked; PR unmerged.
 
 **Date:** 2026-12-04  
 **Issue:** [#13](https://github.com/Abuzar0021/callum-project/issues/13) release gate — **keep open**; agent cannot mark checkboxes (`issues:write` 403)  
@@ -12,7 +11,9 @@
 
 | Role | SHA | Deployment | Preview URL |
 | --- | --- | --- | --- |
-| **Current PR head** (Neon release-gate audit script) | `06ee726c2e83c8360d7f3640ef7f855e195eb495` | oneshot `dpl_Fy2gAnSQbco2RaxVZg8oEV6rEu4r` READY | audit against `5bde204` preview |
+| **Current PR head** (docs + browser-audit evidence stamp follows) | `9f9208cfa8b8563794472b43c1d90b4b69c1701a` | `dpl_FfPXnKN8smgjc2xVj4g8BDRC4a9T` READY | https://callum-project-r1c8fszt0-personalstock12-gmailcoms-projects.vercel.app |
+| Prior docs head | `63347f18d081c49ee8a4cee56fa258e00c183e43` | `dpl_GfApBXPFVL2jGL2FxTGUi9qC43pr` READY | https://callum-project-l6bhylmgz-personalstock12-gmailcoms-projects.vercel.app |
+| Neon release-gate audit script | `06ee726c2e83c8360d7f3640ef7f855e195eb495` | oneshot `dpl_Fy2gAnSQbco2RaxVZg8oEV6rEu4r` | against `5bde204` preview |
 | **Verified application commit** (video-sitemap `content_loc` / `player_loc` allowlist policy) | `5bde2046b3bf0c205268c55b904a2b636d11fcae` | `dpl_62crcP4cZvkGoiLKbXS4aKwmUjqL` READY | https://callum-project-8x58fnivt-personalstock12-gmailcoms-projects.vercel.app |
 | Prior doc tip (pre-locator fix) | `78bec85480e463d1b988eb714d2dd6c090ba606b` | `dpl_5pEbcb…` READY | docs-only ancestor |
 | **Verified application commit** (preview-origin + sitemap tests + empty SITE_URL fallback) | `bd2357f6acc056b60274431da2f7d30105bfb077` | `dpl_Bj7f4PzpbMYnQoyUgKejxBt3u5nW` READY | https://callum-project-j5aocnfhe-personalstock12-gmailcoms-projects.vercel.app |
@@ -86,6 +87,23 @@ No owner-supplied non-explicit test asset with verifiable rights/consent/age doc
 **Owner artifact needed to complete the publish half of the gate:** HTTPS non-explicit test media URL + rights packet + consent/age attestation for that exact asset + explicit authorization to attach it to a reversible Preview QA record.
 
 Inherited `5523d1f` demo-media journey PASS remains historical only and is **not** this release-gate completion.
+
+## Deployed browser UI audit — tip `9f9208c` / `dpl_FfPXnKN…` (2026-12-05)
+
+Fresh Playwright chromium captures against the tip READY preview (share-auth). **Not** reused ancestor screenshots. Age dialog dismissed via **Enter** before each route. Evidence under `/cursor/stores/self/media/mvp-finish/acceptance/browser-ui-audit/`.
+
+| Check | Result |
+| --- | --- |
+| Viewports | **390 / 768 / 1440 / 1920** — 28 full-page PNGs (home, search, categories, category/editorial, video/amber-room-study, Watch 4, admin/login) |
+| Console errors | **0** |
+| Broken images | **0** |
+| Horizontal overflow | **0** |
+| Demo duration labels | media **4s** ↔ UI **0:04** ↔ JSON-LD **PT0M4S** (all four viewports); no PT14M |
+| Watch 4 keyboard | Space/Enter toggles Loop `aria-pressed` |
+| Playwright smoke vs tip READY | **17/17** (`playwright-smoke-9f9208c.txt`) |
+| Raw audit log | `raw-output-9f9208c.txt` + `browser-ui-audit-latest.json` |
+
+Script: `scripts/browser-ui-audit.mjs`. No #13 ticks; no publish; staging noindex retained.
 
 ## Historical VERIFIED on application commit `bd2357f` / `dpl_Bj7f4Pz…` (2026-12-04)
 
