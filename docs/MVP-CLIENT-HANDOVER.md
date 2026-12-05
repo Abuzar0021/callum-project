@@ -99,11 +99,13 @@ PR #9 stays open and unmerged; issue #13 stays open with no boxes checked in thi
 
 ## Latest acceptance-tooling change — 2026-12-05
 
-Commit `efafaa27bf51e62c4ca880c0e3d1027202a28552` updates `scripts/browser-ui-audit.mjs`:
-- Removes an unused Playwright `devices` import (the previous exact-SHA ESLint run reported one warning in this file).
-- The demo-duration audit now parses the VideoObject JSON-LD `duration` value and compares both the visible duration badge and structured-data duration against the loaded media element's actual duration.
-- A missing or malformed JSON-LD duration now fails the combined duration assertion instead of merely recording a regex diagnostic.
+Application QA commit `dac7d0a13b2e9e77122e539a87796cb995a9d2dc` hardens `scripts/browser-ui-audit.mjs` so absent demo media, failed metadata loading, invalid/mismatched three-way duration, navigation/HTTP failures, console errors, broken images, horizontal overflow and Watch 4 keyboard failures set a non-zero exit status. The earlier `efafaa2` change compares actual media duration, visible badge and VideoObject JSON-LD duration.
 
-**Not yet tested on this commit.** Cursor must run the audit against a READY preview with the share-auth URL, capture fresh outputs, verify the actual media metadata is loaded (not an 8-second timeout), and report the visible/media/JSON-LD seconds separately. The existing `8c55ef9` suite (15/15 focused, 92/92 Vitest, tsc, ESLint, build) and the HTTP evidence on `0ea438c` are prior-revision evidence only; they do not validate `efafaa2`.
+**Deployment:** Vercel Preview `dpl_7vpspeWynUNkvLUNRY3n73YyLGSF` is READY for exact application commit `dac7d0a`: https://callum-project-1cu2we868-personalstock12-gmailcoms-projects.vercel.app
 
-Preview remains noindex; issue #13 remains unchecked; PR #9 remains unmerged. No publishing or production changes.
+**Not yet verified on this exact commit:** no exact-SHA test result or fresh browser screenshot artifact was found in the latest Cursor/PR progress. The earlier 15/15 focused, 92/92 Vitest, TypeScript/ESLint/build and HTTP 200 results belong to `8c55ef9` and its docs-only descendant, not `dac7d0a`. The prior 28-screenshot / 17/17 report belongs to `9f9208c`; it is not current-head acceptance. A direct preview open from this session was inaccessible, so no new HTTP result or visual inspection is claimed.
+
+Required next verification: run `node --check scripts/browser-ui-audit.mjs`, ESLint, focused and full tests, typecheck and production build on exact `dac7d0a`; deploy/target its READY preview; run the hardened audit with the authorized Vercel share URL; attach raw JSON and PNG screenshots; separately report loaded media duration, displayed seconds and JSON-LD seconds. Any unavailable/failed media must remain a failed acceptance result, not a pass.
+
+Preview remains noindex; issue #13 remains unchecked; PR #9 remains open and unmerged. Neon publishing remains STOPPED_BEFORE_PUBLISH pending owner-authorized non-explicit media, verifiable rights/license provenance, performer consent and appropriate age evidence, plus explicit reversible Preview publish/unpublish authorization. No production or domain change, paid purchase, explicit media upload or publishing is authorized.
+
