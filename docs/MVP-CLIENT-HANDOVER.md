@@ -173,3 +173,23 @@ This section supersedes any older deployment/evidence statements above where the
 7. Separate owner/reviewer approval before production merge, domain change or public indexing.
 
 No issue #13 checkbox is checked by this reconciliation. No media was published, no production merge/domain change or paid purchase occurred. Preview remains noindex.
+
+
+---
+
+## Live reconciliation — 2026-12-06 00:12 PKT
+
+This section supersedes older PR-head and deployment pointers above where they conflict. Live GitHub and Vercel records were queried for this run.
+
+- **PR #9:** OPEN, not merged. Branch: `cursor/velafour-design-implementation-8094`. Latest handover commit before this reconciliation: `aecd8a6770342d7d464398748ba191dc21c1fa04`.
+- **Latest READY deployment for exact PR head:** `dpl_4V9WTumxGfFSZf2wfbvr6EP9jzar`, commit `aecd8a6`, URL https://callum-project-6wse9uvf1-personalstock12-gmailcoms-projects.vercel.app . Vercel reports READY. This is a documentation-only deployment; it does not constitute a new application-code test.
+- **Latest application acceptance remains:** `dac7d0a13b2e9e77122e539a87796cb995a9d2dc`, READY deployment `dpl_7vpspeWynUNkvLUNRY3n73YyLGSF`, URL https://callum-project-1cu2we868-personalstock12-gmailcoms-projects.vercel.app . Cursor's exact-SHA evidence recorded above remains the latest application verification: focused 15/15, Vitest 92/92, typecheck/lint/build pass, hardened browser audit exit 0 with 28 screenshots, all seven routes 200 at four viewport sizes, 4s / 0:04 / PT0M4S match, failure path exit 1, and HTTP noindex checks. These results are Cursor-reported; PNG artifacts are not independently inspected here.
+- **No newer Cursor completion report** appears in the PR timeline after the 2026-12-05 17:22:40Z report for `dac7d0a`. The PR review timeline contains four COMMENTED submissions, not an APPROVED review. The three inline review threads (lockfile, database outage-state handling, empty-catalog notice) are resolved; two are outdated and one remains resolved on the current PR head.
+- **Issue #13:** OPEN; all acceptance checkboxes remain unchecked. No box was changed in this reconciliation.
+- **Neon:** no newer authorized publish journey evidence. The latest recorded audit remains `STOPPED_BEFORE_PUBLISH`; no rights-reviewed publish/unpublish has been proven. Do not fabricate rights data or publish demo imagery as licensed media.
+- **Desktop Commander:** `DESKTOP-1VQGLIP` is OFFLINE (last seen 91 hours ago).
+- **Independent verification limitation:** this run did not obtain an authenticated live browser/HTTP session to the Vercel Preview, nor inspect the Cursor-hosted PNG files. READY is deployment status, not independent acceptance. Keep Preview noindex.
+
+### Next action / owner dependencies
+
+The engineering acceptance evidence on application SHA `dac7d0a` is substantially complete. The highest-impact remaining workflow is the real Neon rights-review → publish → search/canonical/video-sitemap → unpublish journey, but it must not be attempted until the owner supplies an authorized non-explicit test asset and thumbnail, verifiable rights/license provenance, performer consent/release and appropriate age-verification evidence, plus explicit authorization for one reversible Preview publish/unpublish test. Separately obtain written adult-compatible hosting approval (review Vercel AUP before any explicit hosting), final VELAFOUR brand/trademark/domain clearance, and partner advertising permission if that feature is to be enabled. No production merge, domain change, paid purchase, explicit upload or publishing is authorized.
