@@ -159,6 +159,32 @@ describe("buildVideoSitemapEntry filtering", () => {
     ).toBeNull();
   });
 
+  it("omits otherwise valid video locators when the thumbnail is missing or unsafe", () => {
+    expect(
+      buildVideoSitemapEntry(
+        {
+          slug: "missing-thumbnail",
+          title: "Missing thumbnail",
+          streamUrl: "https://cdn.example.com/clip.mp4",
+        },
+        absoluteUrl,
+        new Set(["cdn.example.com"]),
+      ),
+    ).toBeNull();
+
+    expect(
+      buildVideoSitemapEntry(
+        {
+          slug: "unsafe-thumbnail",
+          title: "Unsafe thumbnail",
+          streamUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          thumbnailUrl: "//untrusted.example/thumb.jpg",
+        },
+        absoluteUrl,
+      ),
+    ).toBeNull();
+  });
+
   it("emits content_loc for allowlisted MP4 without inventing player_loc", () => {
     const entry = buildVideoSitemapEntry(
       {
