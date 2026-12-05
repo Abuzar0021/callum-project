@@ -120,7 +120,7 @@ describe("resolveThumbnailLoc + XML escaping", () => {
       "<video:description>Desc &lt;em&gt; &amp; &apos;apos&apos;</video:description>",
     );
     expect(xml).toContain(
-      "<loc>https://preview-host.example/video/a&amp;b&lt;&quot;x&quot;&gt;</loc>",
+      '<loc>https://preview-host.example/video/a&amp;b&lt;&quot;x&quot;&gt;</loc>',
     );
     expect(xml).toContain(
       "<video:content_loc>https://cdn.example.com/clip.mp4?x=1&amp;y=2</video:content_loc>",
@@ -206,11 +206,12 @@ describe("buildVideoSitemapEntry filtering", () => {
         slug: "yt",
         title: "YT",
         streamUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        thumbnailUrl: "https://img.example/youtube-thumb.jpg",
       },
       absoluteUrl,
-      new Set(["cdn.example.com"]),
     );
     expect(entry?.contentLoc).toBeNull();
     expect(entry?.playerLoc).toContain("youtube.com/embed/");
+    expect(entry?.thumbnailLoc).toBe("https://img.example/youtube-thumb.jpg");
   });
 });
