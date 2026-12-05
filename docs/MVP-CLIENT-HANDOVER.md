@@ -9,6 +9,7 @@
 
 | Role | SHA | Deployment | Preview URL |
 | --- | --- | --- | --- |
+| **Current PR head** (Neon release-gate audit script) | `06ee726c2e83c8360d7f3640ef7f855e195eb495` | oneshot `dpl_Fy2gAnSQbco2RaxVZg8oEV6rEu4r` READY | audit against `5bde204` preview |
 | **Verified application commit** (video-sitemap `content_loc` / `player_loc` allowlist policy) | `5bde2046b3bf0c205268c55b904a2b636d11fcae` | `dpl_62crcP4cZvkGoiLKbXS4aKwmUjqL` READY | https://callum-project-8x58fnivt-personalstock12-gmailcoms-projects.vercel.app |
 | Prior doc tip (pre-locator fix) | `78bec85480e463d1b988eb714d2dd6c090ba606b` | `dpl_5pEbcb…` READY | docs-only ancestor |
 | **Verified application commit** (preview-origin + sitemap tests + empty SITE_URL fallback) | `bd2357f6acc056b60274431da2f7d30105bfb077` | `dpl_Bj7f4PzpbMYnQoyUgKejxBt3u5nW` READY | https://callum-project-j5aocnfhe-personalstock12-gmailcoms-projects.vercel.app |
@@ -51,7 +52,37 @@ Preview stays **noindex** / robots `Disallow: /`.
 - `/robots.txt` = `User-Agent: * Disallow: /` + `X-Robots-Tag: noindex`
 - `/sitemap.xml` = preview-host locs only (no production lemon / no `/media/demo` video locs)
 - `/video-sitemap.xml` = successful empty video set (demo catalog + absent content-host allowlist) — **not** a 503
-- Neon create→rights-review→publish→search/sitemap→unpublish remains **separately pending** (not re-run)
+
+## Neon release-gate re-run on Preview (2026-12-05) — STOPPED BEFORE PUBLISH
+
+Target app preview: `5bde204` / `dpl_62crcP4…`. Audit script SHA: `06ee726`. One-shot: `dpl_Fy2gAnSQbco2RaxVZg8oEV6rEu4r` (READY). Evidence: `neon-release-gate-audit-06ee726.json`. Secrets not logged; project `buildCommand` restored to auto-detect.
+
+### Preview DB / schema (no secret values)
+
+- Neon integration env keys present on Preview/Production: `DATABASE_URL`, `POSTGRES_PRISMA_URL`, `NEON_PROJECT_ID` (and related Postgres keys). Values intentionally not retrieved.
+- Connectivity: `SELECT 1` **OK** on the Preview Neon store during the one-shot.
+- Seed counts: users=1, admins=1, categories=4, keywords=12, videos=13, publishedDemo=8, **publishedNonDemo=0**, **indexableNonDemo=0**, sources=3.
+
+### Verified without inventing clearance
+
+| Check | Result |
+| --- | --- |
+| Admin bootstrap / repeat-seed | **PASS** — `hashUnchanged` + `roleUnchanged`; second ensure did not create |
+| Unauth admin API | **401** |
+| Admin login | **200** (cookie set; credentials not logged) |
+| Keyword CSV empty payload | **400** |
+| Keyword CSV import + DB persistence | **200**, imported=1, source=`csv`, then deleted |
+| Unique unpublished QA draft create/edit | **200** then **deleted** (`videoId` `cmxa1cluq…`, cleaned up) |
+| Preview robots | `Disallow: /` |
+| Rights-review → publish → sitemap | **NOT RUN** |
+
+### Honest stop condition
+
+No owner-supplied non-explicit test asset with verifiable rights/consent/age documentation exists in-repo or on Preview (`docs/ASSET-INVENTORY.md` still unchecked for real media inventory). Seed `/media/demo` fixtures and synthetic consent flags are **not** legal clearance. Per owner instruction, stopped before rights-review/publish.
+
+**Owner artifact needed to complete the publish half of the gate:** HTTPS non-explicit test media URL + rights packet + consent/age attestation for that exact asset + explicit authorization to attach it to a reversible Preview QA record.
+
+Inherited `5523d1f` demo-media journey PASS remains historical only and is **not** this release-gate completion.
 
 ## Historical VERIFIED on application commit `bd2357f` / `dpl_Bj7f4Pz…` (2026-12-04)
 
