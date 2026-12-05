@@ -4,7 +4,7 @@
  * Usage:
  *   PLAYWRIGHT_BASE_URL=<preview> node scripts/browser-ui-audit.mjs
  */
-import { chromium, devices } from "@playwright/test";
+import { chromium } from "@playwright/test";
 import { mkdirSync, writeFileSync, copyFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -119,17 +119,29 @@ async function checkDemoDuration(page) {
   const jsonLd = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(
     "\n",
   );
+  const jsonLdSnippet = jsonLd.match(/"duration"\s*:\s*"((?:PT)(?:\d+H)?(?:\d+M)?(?:\d+S)?)"/)?.[1] || null;
+  const durationParts = jsonLdSnippet?.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
+  const jsonLdSeconds = durationParts
+    ? Number(durationParts[1] || 0) * 3600 +
+      Number(durationParts[2] || 0) * 60 +
+      Number(durationParts[3] || 0)
+    : null;
+  const mediaSeconds = Number.isFinite(mediaDuration) ? Math.round(mediaDuration) : null;
+  const displayMatches = displayedSeconds != null && mediaSeconds != null &&
+    Math.abs(displayedSeconds - mediaSeconds) <= 1;
+  const jsonLdMatches = jsonLdSeconds != null && mediaSeconds != null &&
+    Math.abs(jsonLdSeconds - mediaSeconds) <= 1;
   return {
     present: true,
     mediaDuration,
     label,
     displayedSeconds,
-    match:
-      displayedSeconds != null &&
-      Number.isFinite(mediaDuration) &&
-      Math.abs(displayedSeconds - Math.round(mediaDuration)) <= 1,
-    jsonLdHasPT14M: /PT14M/.test(jsonLd),
-    jsonLdSnippet: jsonLd.match(/PT\d+M\d*S?/)?.[0] || null,
+    mediaSeconds,
+    jsonLdSnippet,
+    jsonLdSeconds,
+    displayMatches,
+    jsonLdMatches,
+    match: displayMatches && jsonLdMatches,
   };
 }
 
