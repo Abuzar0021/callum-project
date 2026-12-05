@@ -151,3 +151,38 @@ PR description calls the Neon journey at `5523d1f` an inherited “PASS”, whil
 ### Release posture
 
 Issue #13 remains open and all checkboxes remain unchanged. PR #9 remains open and unmerged. Staging remains noindex. No production domain/environment changes, paid services, explicit media uploads, or production merge were performed.
+
+
+---
+
+## Current exact-head audit — 2026-12-05 08:34 PKT
+
+**PR #9 head:** `f74b60d83ff2b55b19ad34dc0098b7193dd20a1a` (open, unmerged)  
+**Vercel deployment:** `dpl_Dtxe2g9qhZK1ny7jstVJ6vhcLupZ` — **READY** for this exact SHA  
+**Preview:** https://callum-project-atug3vyns-personalstock12-gmailcoms-projects.vercel.app
+
+### Exact-head source audit: video sitemap
+
+Re-fetched and inspected `src/app/video-sitemap.xml/route.ts`, `src/lib/videos.ts`, `src/lib/sitemap-surfaces.test.ts`, and `prisma/schema.prisma` from the PR branch.
+
+- The successful empty video sitemap is correct while only synthetic demo titles are published.
+- **Unresolved implementation defect for future indexable content:** the indexable-video query selects `streamUrl`, but the XML renderer does not emit Google's required `video:content_loc` or `video:player_loc`. The existing positive fixture contains a direct-looking MP4 URL but asserts only the page URL/title; it does not assert a video locator. Thus the test can pass while a populated video sitemap remains incomplete.
+- A generic `streamUrl` must not be presumed to be a direct video file. Before a row is emitted, the app needs provider-aware validation and exactly one appropriate locator: verified direct-file `content_loc` or supported embed `player_loc`. Unknown/unsupported URLs should cause the row to be omitted, not a fabricated locator.
+- XML URL values must be escaped, and thumbnail URLs must be absolute. Add focused tests for valid direct file, supported player, unknown host/provider, unsupported format, malformed/credential-bearing/non-HTTPS URL, missing locator, and XML escaping.
+
+A specific implementation/test request was posted to PR #9 comment [#7431176929](https://github.com/Abuzar0021/callum-project/pull/9#issuecomment-7431176929). This is a request to Cursor, not a claim that the fix has landed.
+
+### Current live verification limitations
+
+- Vercel API reports deployment READY for exact SHA above; READY is not functional acceptance.
+- Direct retrieval attempts for `/robots.txt`, `/sitemap.xml`, and `/video-sitemap.xml` from this run were inaccessible; no fresh HTTP status/header/body result is claimed.
+- Desktop Commander `DESKTOP-1VQGLIP` is **Offline** (last seen approximately 75 hours before this audit); no new 390/768/1440/1920 screenshots were captured.
+- Current PR reviews are historical COMMENTED reviews from Nov 30; no approval or new passing review was found in the latest review list.
+
+### Neon and release-gate reconciliation
+
+PR description labels the journey at `5523d1f` inherited PASS, but the formal owner-authored issue #13 still requires proof of a real credentials-backed Neon create → genuine moderation/rights review → publish → search/canonical/sitemap → unpublish sequence. The current source schema has rights/moderation fields, but those fields and synthetic QA assertions are not proof of actual consent or legal clearance. No Neon credentials-backed connector/operation was available in this run; no DB records were created or changed. Treat this audit as **pending** until reproducible evidence identifies the real Neon target and controlled authorized test record.
+
+PR #9 body also states the owner merged PR #14 at `44aa3b6`; confirm the base branch ancestry before duplicating its work. Do not re-merge #14 or change the production base/domain.
+
+**Release posture:** issue #13 remains open and all checkboxes remain unchanged; PR #9 remains open/unmerged; staging remains noindex. No production changes, domain changes, paid services, or explicit media uploads were made.
