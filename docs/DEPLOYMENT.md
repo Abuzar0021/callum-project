@@ -13,12 +13,12 @@ Copy `.env.example` to `.env` and set:
 | `DATABASE_URL` | yes | Postgres connection string |
 | `AUTH_SECRET` | yes | Long random string (16+ chars) for admin JWT cookies |
 | `SITE_URL` | yes | Public origin, e.g. `https://callum.example` (also drives secure cookies when https) |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | yes for seed | Bootstrap admin created by `npm run db:seed` |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | yes for first seed | Explicit admin bootstrap only (no defaults). Re-seed never overwrites an existing user's `passwordHash` or `role`. |
 | `SEMRUSH_API_KEY` | no | Live Semrush enrichment; without it, keyword metrics stay labeled demo |
 | `IMAGE_OPTIMIZATION` | no | Set to `0` to force Next image unoptimized mode |
 | `TRUST_PROXY` | no | Set to `1` only when ingress overwrites `X-Forwarded-For` / `X-Real-IP`. Leave unset for direct port exposure. |
 
-Never commit real secrets. Compose defaults are for local demo only.
+Never commit real secrets. Compose requires explicit `ADMIN_EMAIL` / `ADMIN_PASSWORD` (no hardcoded fallbacks).
 
 ## Docker Compose
 

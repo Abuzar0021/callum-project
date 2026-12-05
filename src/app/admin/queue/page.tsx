@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -57,6 +58,8 @@ export default async function AdminQueuePage() {
                   <div className="type-meta" style={{ textTransform: "none", letterSpacing: 0 }}>
                     {item.video.slug}
                   </div>
+                  <Link href={"/admin/video/" + encodeURIComponent(item.video.id) + "/edit"}
+                    className="type-meta">Edit content &amp; SEO</Link>
                 </td>
                 <td>
                   {item.video.moderationStatus}
@@ -82,7 +85,16 @@ export default async function AdminQueuePage() {
                 <td>
                   <PublishActions
                     queueItemId={item.id}
-                    disabled={item.status === "PUBLISHED" || !due || !live.ok}
+                    videoId={item.videoId}
+                    canPublish={
+                      item.status !== "PUBLISHED" &&
+                      item.video.publishStatus !== "PUBLISHED" &&
+                      due &&
+                      live.ok
+                    }
+                    canUnpublish={
+                      item.video.publishStatus === "PUBLISHED" || item.status === "PUBLISHED"
+                    }
                   />
                 </td>
               </tr>

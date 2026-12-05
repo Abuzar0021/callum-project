@@ -8,19 +8,32 @@ import { VideoGrid } from "@/components/video/VideoGrid";
 import { VideoGridSkeleton } from "@/components/ui/Skeleton";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { ButtonLink } from "@/components/ui/Button";
+import { CatalogNotice, DbUnavailableNotice } from "@/components/layout/DbStatus";
 import { pageMetadata, videoJsonLd } from "@/lib/seo";
 import { shouldUnoptimizeImage } from "@/lib/media";
+import { isDemoFixtureMedia } from "@/lib/publishing";
 import { formatDuration } from "@/lib/site";
-import { getPublishedVideo, relatedVideos } from "@/lib/videos";
+import { resolveEntityResult, resolveListResult } from "@/lib/db-page-state";
+import {
+  getPublishedVideoResult,
+  relatedVideosResult,
+} from "@/lib/videos";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamic = "force-dynamic";
 
-
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const video = await getPublishedVideo(slug);
-  if (!video) {
+  const state = resolveEntityResult(await getPublishedVideoResult(slug));
+  if (state.kind === "error" || state.kind === "unconfigured") {
+    return pageMetadata({
+      title: "Video temporarily unavailable",
+      description: "The catalog database could not be reached for this title.",
+      path: `/video/${slug}`,
+      noIndex: true,
+    });
+  }
+  if (state.kind === "missing") {
     return pageMetadata({
       title: "Video not found",
       description: "This video is not available.",
@@ -28,10 +41,18 @@ export async function generateMetadata({ params }: Props) {
       noIndex: true,
     });
   }
+  const video = state.data;
+  const isPreviewEnv = process.env.VERCEL_ENV !== "production";
+  const demoMedia =
+    isDemoFixtureMedia(video.streamUrl) ||
+    isDemoFixtureMedia(video.thumbnailUrl) ||
+    isDemoFixtureMedia(video.posterUrl);
   return pageMetadata({
     title: video.seoTitle ?? video.title,
     description: video.seoDescription ?? video.description ?? `${video.title} on Callum.`,
     path: `/video/${video.slug}`,
+    // Demo fixtures, demo media paths, and preview deploys stay out of the index.
+    noIndex: isPreviewEnv || video.isDemo || demoMedia,
   });
 }
 
@@ -42,23 +63,66 @@ async function Related({
   videoId: string;
   categoryIds: string[];
 }) {
-  const related = await relatedVideos(videoId, categoryIds, 4);
-  if (!related.length) return null;
+  const state = resolveListResult(await relatedVideosResult(videoId, categoryIds, 4));
+  if (state.kind === "error") {
+    return (
+      <section style={{ marginTop: 48 }}>
+        <CatalogNotice
+          title="Related titles unavailable"
+          body="Related catalog titles could not be loaded. Retry after connectivity recovers."
+        />
+      </section>
+    );
+  }
+  if (state.kind !== "ready") return null;
   return (
     <section style={{ marginTop: 48 }}>
       <h2 className="type-section" style={{ marginBottom: 16 }}>
         Related
       </h2>
-      <VideoGrid videos={related} />
+      <VideoGrid videos={state.data} />
     </section>
   );
 }
 
 export default async function VideoPage({ params }: Props) {
   const { slug } = await params;
-  const video = await getPublishedVideo(slug);
-  if (!video) notFound();
+  const state = resolveEntityResult(await getPublishedVideoResult(slug));
 
+  if (state.kind === "unconfigured") {
+    return (
+      <div>
+        <Breadcrumbs
+          items={[
+            { name: "Home", path: "/" },
+            { name: slug, path: `/video/${slug}` },
+          ]}
+        />
+        <DbUnavailableNotice />
+      </div>
+    );
+  }
+
+  if (state.kind === "error") {
+    return (
+      <div>
+        <Breadcrumbs
+          items={[
+            { name: "Home", path: "/" },
+            { name: slug, path: `/video/${slug}` },
+          ]}
+        />
+        <CatalogNotice
+          title="Video unavailable"
+          body="The database is configured but this title could not be loaded. Check Postgres connectivity and retry."
+        />
+      </div>
+    );
+  }
+
+  if (state.kind === "missing") notFound();
+
+  const video = state.data;
   const duration = formatDuration(video.durationSeconds);
   const categoryIds = video.categories.map((c) => c.categoryId);
 
@@ -117,7 +181,9 @@ export default async function VideoPage({ params }: Props) {
             ) : null}
           </div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
-            <ButtonLink href="/watch">Open in watch grid</ButtonLink>
+            <ButtonLink href={`/watch?slug=${encodeURIComponent(video.slug)}`}>
+              Open in watch grid
+            </ButtonLink>
             {video.streamUrl ? (
               <span className="type-meta" style={{ alignSelf: "center" }}>
                 Demo stream available on this page
@@ -131,7 +197,7 @@ export default async function VideoPage({ params }: Props) {
             <span className="type-meta">Rights: {video.rightsStatus.toLowerCase()}</span>
           </div>
 
-          <h1 className="type-title" style={{ margin: "0 0 12px" }}>
+          <h1 className="type-title" style={{ margin: "0 0 12px", maxWidth: "22ch" }}>
             {video.title}
           </h1>
           {video.description ? (
@@ -141,14 +207,16 @@ export default async function VideoPage({ params }: Props) {
           ) : null}
 
           <dl
+            className="video-meta-list"
             style={{
               display: "grid",
-              gap: 10,
+              gap: 0,
               margin: "0 0 24px",
               fontSize: "0.875rem",
+              borderTop: "1px solid var(--border)",
             }}
           >
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", padding: "12px 0", borderBottom: "1px solid var(--border)" }}>
               <dt className="type-meta" style={{ minWidth: 88 }}>
                 Categories
               </dt>
@@ -166,7 +234,7 @@ export default async function VideoPage({ params }: Props) {
               </dd>
             </div>
             {video.keywords.length ? (
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", padding: "12px 0", borderBottom: "1px solid var(--border)" }}>
                 <dt className="type-meta" style={{ minWidth: 88 }}>
                   Keywords
                 </dt>
@@ -176,7 +244,7 @@ export default async function VideoPage({ params }: Props) {
               </div>
             ) : null}
             {video.source ? (
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", padding: "12px 0", borderBottom: "1px solid var(--border)" }}>
                 <dt className="type-meta" style={{ minWidth: 88 }}>
                   Source
                 </dt>

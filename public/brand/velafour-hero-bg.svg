@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-hidden="true">
+  <!-- Text-free atmospheric field for hero backgrounds. No lettering. -->
+  <rect width="1920" height="1080" fill="#101012"/>
+  <rect x="0" y="0" width="1920" height="1080" fill="#19191C"/>
+  <!-- Left / center planes so mobile cover-crop still shows structure -->
+  <rect x="0" y="0" width="520" height="1080" fill="#141416"/>
+  <rect x="80" y="120" width="96" height="96" fill="#242428"/>
+  <rect x="80" y="120" width="40" height="40" fill="#F25582"/>
+  <rect x="196" y="236" width="40" height="40" fill="#35343A"/>
+  <rect x="80" y="720" width="280" height="8" fill="#35343A"/>
+  <!-- Right panel + accent block -->
+  <rect x="1180" y="0" width="740" height="1080" fill="#161618"/>
+  <rect x="1320" y="160" width="420" height="520" fill="#242428"/>
+  <rect x="1580" y="520" width="200" height="200" fill="#F25582"/>
+  <rect x="0" y="900" width="1920" height="2" fill="#35343A"/>
+</svg>

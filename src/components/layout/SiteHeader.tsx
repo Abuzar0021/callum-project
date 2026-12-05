@@ -3,18 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { BrandLockup } from "@/components/layout/BrandMark";
+import { provisionalBrand } from "@/lib/brand";
 
 const links = [
-  { href: "/", label: "Home" },
   { href: "/watch", label: "Watch" },
   { href: "/trending", label: "Trending" },
-  { href: "/search", label: "Search" },
-  { href: "/category/editorial", label: "Editorial" },
+  { href: "/categories", label: "Categories" },
 ];
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
@@ -35,39 +37,37 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  useEffect(() => {
+    lastY.current = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY.current;
+      if (open) {
+        setHidden(false);
+      } else if (y < 48) {
+        setHidden(false);
+      } else if (delta > 8) {
+        setHidden(true);
+      } else if (delta < -8) {
+        setHidden(false);
+      }
+      lastY.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [open]);
+
   return (
-    <header
-      style={{
-        position: "sticky",
-        top: 0,
-        zIndex: 40,
-        background: "var(--bg)",
-        borderBottom: "1px solid var(--border)",
-      }}
-    >
-      <div
-        className="site-header-inner"
-        style={{
-          maxWidth: "var(--content-max)",
-          margin: "0 auto",
-          padding: "0 20px",
-          height: "var(--header-h)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 24,
-        }}
-      >
-        <Link
-          href="/"
-          className="pressable"
-          style={{
-            fontSize: "1.25rem",
-            letterSpacing: "-0.04em",
-            fontWeight: 600,
-          }}
-        >
-          Callum
+    <header className={`site-header${hidden ? " is-hidden" : ""}`}>
+      <div className="site-header-inner">
+        <Link href="/" className="site-brand pressable" aria-label={`${provisionalBrand.workingName} home`}>
+          <span className="site-brand-lockup-desktop">
+            <BrandLockup height={26} />
+          </span>
+          <span className="site-brand-lockup-mobile">
+            <BrandLockup height={22} />
+          </span>
+          <span className="preview-chip">Preview</span>
         </Link>
 
         <nav aria-label="Primary" className="site-header-desktop">
@@ -87,31 +87,33 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          <Link href="/search" className="btn btn-primary site-header-cta">
+            Search
+          </Link>
         </nav>
 
-        <button
-          ref={menuBtnRef}
-          type="button"
-          className="btn btn-ghost site-header-menu"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
-        >
-          Menu
-        </button>
+        <div className="site-header-mobile-actions">
+          <Link href="/search" className="btn btn-ghost site-header-menu">
+            Search
+          </Link>
+          <button
+            ref={menuBtnRef}
+            type="button"
+            className="btn btn-ghost site-header-menu"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            Menu
+          </button>
+        </div>
       </div>
 
       {open ? (
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          style={{
-            borderTop: "1px solid var(--border)",
-            padding: "12px 20px 16px",
-            display: "grid",
-            gap: 8,
-            background: "var(--surface)",
-          }}
+          className="site-header-mobile-nav"
         >
           {links.map((link, i) => (
             <Link
@@ -124,6 +126,9 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
+          <Link href="/watch" className="btn btn-primary" onClick={() => setOpen(false)}>
+            Open four view
+          </Link>
         </nav>
       ) : null}
     </header>

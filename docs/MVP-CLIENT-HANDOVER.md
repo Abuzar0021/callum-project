@@ -1,0 +1,97 @@
+# Callum MVP — client handover (authoritative)
+
+**Last reconciled:** 2026-12-05 (Cursor exact-SHA `8c55ef9` suite + HTTP on READY `dpl_BAEUNoy…`)  
+**Repository:** [Abuzar0021/callum-project](https://github.com/Abuzar0021/callum-project)  
+**Release gate:** [Issue #13](https://github.com/Abuzar0021/callum-project/issues/13) — OPEN; all acceptance boxes remain unchecked  
+**Implementation PR:** [PR #9](https://github.com/Abuzar0021/callum-project/pull/9) — OPEN, unmerged; do not merge without owner approval  
+**Branch:** `cursor/velafour-design-implementation-8094`
+
+## Current deployment and commit map
+
+| Role | Commit / deployment | State | URL |
+|---|---|---|---|
+| **Current PR head** (docs stamp; this commit follows) | `c5fd7a5f6a70c1354557b7484ecbe57432b264e7` / `dpl_Bajq6Txv6jqyzZ3NuFxXDzqcD3cK` | Vercel building/READY check separately | https://callum-project-gtyquu5to-personalstock12-gmailcoms-projects.vercel.app |
+| Owner reconciliation handover | `33a1b92aac8772cfbf980651c0c5603c63d97bc9` / `dpl_GYinuLJe755ZLSNxEJwJW8oBs9ZY` | Vercel **READY** | https://callum-project-n7gbswsqv-personalstock12-gmailcoms-projects.vercel.app |
+| **HTTP-check READY preview** (owner-named) | `0ea438c0d224eec68e906c87858eb78b380f21e8` / `dpl_BAEUNoyRiBbbGHAgGQUrdorcWoRN` | Vercel **READY** | https://callum-project-dp44j9koo-personalstock12-gmailcoms-projects.vercel.app |
+| **Application-source revision under acceptance** | `8c55ef9f9bde3fcea827e3d5ae8f56ede33d89b6` / `dpl_Hr63YPcSGWTmBjTTEBPRcyLaLndT` | Vercel **READY** | https://callum-project-hh0onr660-personalstock12-gmailcoms-projects.vercel.app |
+| Previous READY PR-head deployment | `dd4a741bf1083c15094b78dd8b6f8f3eeec6d073` / `dpl_EX7x764jNQVpQDuRywi8LWUeAYr8` | Vercel **READY** | https://callum-project-ct52mx0e9-personalstock12-gmailcoms-projects.vercel.app |
+| Prior application verification | `5bde2046b3bf0c205268c55b904a2b636d11fcae` / `dpl_62crcP4cZvkGoiLKbXS4aKwmUjqL` | Vercel **READY** | https://callum-project-8x58fnivt-personalstock12-gmailcoms-projects.vercel.app |
+| Fresh browser-audit target | `9f9208cfa8b8563794472b43c1d90b4b69c1701a` / `dpl_FfPXnKN8smgjc2xVj4g8BDRC4a9T` | Vercel **READY** | https://callum-project-r1c8fszt0-personalstock12-gmailcoms-projects.vercel.app |
+
+Commit `8c55ef9` fixes a contradictory regression fixture discovered during independent source inspection: the YouTube `player_loc` success case omitted the thumbnail now required by `buildVideoSitemapEntry`, so it would be filtered to null. The fixture now includes a safe HTTPS thumbnail and asserts it; the XML page-URL assertion also expects escaped quotes.
+
+**Exact-SHA suite (fresh, not reused):** detached worktree at `8c55ef9` + `npm ci` → focused `video-sitemap-media.test.ts` **15/15**; full Vitest **92/92**; `tsc --noEmit` **PASS**; ESLint **0 errors** (1 unused-import warning in `scripts/browser-ui-audit.mjs`); `npm run build` **PASS**. Raw outputs: `/cursor/stores/self/media/mvp-finish/acceptance/app-verify-8c55ef9/`. GitHub Actions still returned no workflow runs for the docs tip; local suite substitutes.
+
+**Fresh HTTP on owner-named READY preview** `dpl_BAEUNoy…` / `0ea438c` (share-auth; not blocked): `/` `/robots.txt` `/sitemap.xml` `/video-sitemap.xml` all **200** with `x-robots-tag: noindex`; robots `Disallow: /`; sitemap 13 preview-host locs (no `/media/demo`, no amber-room video locs); video-sitemap **successful empty** urlset (demo-only catalog). Evidence: `http-0ea438c-dpl_BAEUNoy.json` + `*.raw.txt` in the same evidence directory.
+
+Neon remains **STOPPED_BEFORE_PUBLISH**. Issue #13 unchecked; PR unmerged; staging noindex retained. Vercel READY proves deployment completion, not full acceptance.
+
+## Product scope and demo honesty
+
+This is a provisional VELAFOUR-branded, premium adult-video discovery MVP, not a Candy.ai clone or an AI-companion product. The design direction is charcoal `#101012`, muted rose `#F25582`, compact navigation and dense image-led browsing. Brand/trademark/domain approval is outstanding.
+
+Original non-explicit concept WebP assets from PR #12 are included. They are demonstration imagery, not real performers or playable video. Demo records must remain discreetly labelled; no invented ratings, followers, traffic, rights clearances, subscriptions, or commercial outcomes.
+
+Implemented surfaces include home/discovery, search, category overview and category detail, video detail, Watch 4, admin login/moderation/editing, keyword CSV workflow and SEO routes. Full acceptance of each surface must be based on the evidence below, not inferred from source presence alone.
+
+## Application implementation and evidence
+
+### Video sitemap locator policy — application SHA `8c55ef9` (fresh) / prior `5bde204`
+
+- `VIDEO_SITEMAP_CONTENT_HOSTS` is an optional comma-separated exact-host allowlist. It fails closed when unset/empty.
+- `video:content_loc` is emitted only for HTTPS URLs on an exact allowlisted hostname and a supported `.mp4` or `.webm` path.
+- `video:player_loc` is emitted only when the existing parser proves a supported YouTube/Vimeo player URL; a generic `streamUrl` is not treated as proof of an embed.
+- Thumbnail URLs are validated and made absolute; XML values are escaped.
+- Rows without a valid locator are omitted. A demo-only catalog may correctly produce a successful empty video sitemap.
+
+**Fresh on `8c55ef9` (2026-12-05):** focused `video-sitemap-media` **15/15**; full Vitest **92/92**; tsc/eslint/build **PASS** (1 ESLint warning). HTTP on READY docs tip `0ea438c` / `dpl_BAEUNoy…`: preview noindex + successful empty video sitemap. Evidence: `/cursor/stores/self/media/mvp-finish/acceptance/app-verify-8c55ef9/`.
+
+Inherited Cursor checks on `5bde204` (not re-claimed as this run): focused locator/sitemap **25/25**; Vitest **91/91**; Playwright **17/17**; `http-5bde204.json`.
+
+### Browser UI audit — target SHA 9f9208c
+
+Cursor reports 28 fresh PNG captures after dismissing the age dialog at 390, 768, 1440 and 1920 px, covering home, search, categories, category detail, video detail, Watch 4 and admin login. Reported results: 0 console errors, 0 broken images, 0 horizontal overflow; demo duration consistent at 4 seconds / `0:04` / JSON-LD `PT0M4S`; Watch 4 Space/Enter loop control worked; Playwright smoke **17/17**.
+
+Evidence directory on Cursor machine: `/cursor/stores/self/media/mvp-finish/acceptance/browser-ui-audit/`. Screenshots were not accessible for independent visual inspection in this session. These results are not represented as a fresh run on current PR head 386467f.
+
+## Neon and admin release-gate audit — STOPPED_BEFORE_PUBLISH
+
+Cursor's Preview audit script commit: `06ee726c2e83c8360d7f3640ef7f855e195eb495`; evidence: `neon-release-gate-audit-06ee726.json`.
+
+Reported Preview database findings (secret values were not retrieved or logged):
+- Neon connectivity: `SELECT 1` succeeded.
+- Seed: 1 user/admin, 4 categories, 12 keywords, 13 videos, 8 demo-published, 0 published non-demo and 0 indexable non-demo records.
+- Repeat admin bootstrap preserved existing password hash and role.
+- Unauthenticated admin API returned 401.
+- Keyword CSV invalid/empty request returned 400; valid import returned 200 and persisted, then the QA row was deleted.
+- A uniquely tagged unpublished QA draft was created, edited and deleted.
+
+**Publishing was deliberately not attempted.** The demo media is not rights clearance. The required owner-cleared non-explicit media, rights/license provenance, performer consent and age-verification evidence, and explicit authorization for a reversible Preview publish/unpublish test were not available. The older `5523d1f` demo-media journey is not proof of this release gate. Do not run synthetic-claim scripts or mark rights checks as passed.
+
+## SEO, crawl controls and hosting
+
+Source inspection of `src/app/robots.ts` confirms non-production Vercel deployments disallow `/`; production permits crawling but disallows admin/API and advertises the sitemap. Prior Cursor HTTP evidence on 5bde204 reports Preview `/robots.txt` with `Disallow: /` and `X-Robots-Tag: noindex`, sitemap URLs on the Preview host, and a successful empty video sitemap. At the 2026-12-05 19:27 PKT reconciliation, Vercel API confirmed `dpl_BAEUNoyRiBbbGHAgGQUrdorcWoRN` is READY for the prior handover commit `0ea438c`; the new handover-only commit `33a1b92` has deployment `dpl_GYinuLJe755ZLSNxEJwJW8oBs9ZY` BUILDING. The application code remains unchanged from `8c55ef9`; exact-head workflow runs were queried and none were returned. Direct HTTP and connected-browser checks remain unavailable in this session; no new HTTP response or screenshot is claimed. Direct retrieval through the available browser and web services failed, and the local runtime had no DNS resolution; no new HTTP response or screenshot is claimed. Desktop Commander `DESKTOP-1VQGLIP` was reported OFFLINE (last seen 84 hours earlier).
+
+Production indexing must wait for approved content and compliance. Google explicit-content guidance: https://developers.google.com/search/docs/specialty/explicit/guidelines . Vercel's Acceptable Use Policy must be reviewed for the intended content and service model: https://vercel.com/legal/acceptable-use-policy . Do not assume Vercel is approved to host explicit media; use a separately approved adult-compatible media host if required. Keep Preview noindex.
+
+## Remaining release blockers and owner actions
+
+1. Supply a non-explicit HTTPS test video and thumbnail that the owner is authorized to use for Preview testing.
+2. Supply privately and securely verifiable rights/license provenance, performer consent/release and appropriate age-verification evidence. Do not put sensitive identity documents in GitHub.
+3. Explicitly authorize one reversible Preview QA publish/unpublish test using that asset.
+4. Obtain written adult-compatible hosting approval and confirm the media-host policy before configuring `VIDEO_SITEMAP_CONTENT_HOSTS`.
+5. Approve the VELAFOUR name/brand, trademark/domain and any partner advertising placement/creative. Candy.ai interaction remains demo-only without signed permission.
+6. Independently inspect the 28 screenshot artifacts and rerun deployed browser/HTTP checks against the current preview when browser/desktop access is available.
+7. Obtain owner/reviewer approval before any production merge, domain change or production indexing.
+
+## Safe admin bootstrap
+
+Set explicit `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `AUTH_SECRET` and database configuration in the target environment before the first admin bootstrap. Never use a hardcoded fallback, commit credentials, print secret values, or re-seed over an existing password hash/role. Use the tested repeat-seed behavior; rotate credentials through the approved secret-management procedure, not by relying on seed overwrite.
+
+## Phase 2 (outside the $5k vertical slice)
+
+Large-scale licensed content ingestion, richer third-party partner integrations, Semrush/live-source imports (credential and permission gated), production analytics, and any expanded discovery/monetization features. No automated indexing guarantee should be promised.
+
+## Release protection
+
+PR #9 stays open and unmerged; issue #13 stays open with no boxes checked in this session. No explicit media was uploaded, no paid service purchased, no production merge/domain change performed, and no Neon record was published. Latest application source correction `8c55ef9` is deployed in the current READY Preview (via docs-only descendant `0ea438c`); exact-head CI workflow runs were not returned, so source-level test execution remains unproven. Preview remains noindex. Preview remains noindex.

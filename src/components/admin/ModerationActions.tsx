@@ -68,6 +68,34 @@ export function ModerationActions({
     });
   }
 
+  async function promoteFromDemo() {
+    setBusy(true);
+    setError("");
+    const res = await fetch("/api/admin/promote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        videoId,
+        sourceReviewed: true,
+        licenseReviewed: true,
+        consentReviewed: true,
+        notes:
+          "Admin-attested source, license, and consent review before clearing demo flag. Demo fixture media remains blocked server-side.",
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    setBusy(false);
+    if (!res.ok) {
+      setError(
+        Array.isArray(data.reasons)
+          ? data.reasons[0]
+          : data.error || "Promotion blocked",
+      );
+      return;
+    }
+    router.refresh();
+  }
+
   return (
     <div style={{ display: "grid", gap: 8 }}>
       <label className="type-meta" style={{ display: "grid", gap: 4 }}>
@@ -117,6 +145,9 @@ export function ModerationActions({
         </Button>
         <Button type="button" variant="ghost" disabled={busy} onClick={() => apply("REMOVED")}>
           Remove
+        </Button>
+        <Button type="button" variant="ghost" disabled={busy} onClick={promoteFromDemo}>
+          Promote (clear demo)
         </Button>
       </div>
       {error ? (

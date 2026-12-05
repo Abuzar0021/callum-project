@@ -4,89 +4,137 @@ import { VideoGrid } from "@/components/video/VideoGrid";
 import { VideoGridSkeleton } from "@/components/ui/Skeleton";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { ButtonLink } from "@/components/ui/Button";
+import { CatalogNotice, DbUnavailableNotice } from "@/components/layout/DbStatus";
+import { HomeHero } from "@/components/home/HomeHero";
+import { FeaturedConceptGrid } from "@/components/home/FeaturedConceptGrid";
+import { HomeFilters } from "@/components/home/HomeFilters";
 import { pageMetadata } from "@/lib/seo";
-import { listCategories, listPublishedVideos } from "@/lib/videos";
+import { provisionalBrand } from "@/lib/brand";
+import { isDatabaseConfigured } from "@/lib/db";
+import { listCategoriesResult, listPublishedVideosResult } from "@/lib/videos";
+import { resolveDemoThumbnail } from "@/lib/demo-media";
+
 export const dynamic = "force-dynamic";
 
+const isPreviewEnv = process.env.VERCEL_ENV !== "production";
 
 export const metadata = pageMetadata({
-  title: "Callum | Premium adult video discovery",
-  description:
-    "Discover curated adult video with clear rights and moderation metadata. Demo catalog for the Callum MVP.",
+  title: `${provisionalBrand.workingName} | Adult video discovery preview`,
+  description: provisionalBrand.heroSupport,
   path: "/",
+  absoluteTitle: true,
+  noIndex: isPreviewEnv,
 });
 
-async function HomeCatalog() {
-  const [videos, categories] = await Promise.all([
-    listPublishedVideos({ take: 8, order: "recent", cardsOnly: true }),
-    listCategories(),
+function withDemoThumbs<T extends { slug: string; thumbnailUrl?: string | null; isDemo?: boolean }>(
+  videos: T[],
+) {
+  return videos.map((v) => ({
+    ...v,
+    thumbnailUrl: v.isDemo ? resolveDemoThumbnail(v.slug, v.thumbnailUrl) : v.thumbnailUrl,
+  }));
+}
+
+async function HomeContent() {
+  if (!isDatabaseConfigured()) {
+    return (
+      <>
+        <HomeHero />
+        <FeaturedConceptGrid />
+        <div className="home-page-body">
+          <HomeFilters categories={[]} />
+          <DbUnavailableNotice />
+        </div>
+      </>
+    );
+  }
+
+  const [videosResult, categoriesResult] = await Promise.all([
+    listPublishedVideosResult({ take: 8, order: "recent", cardsOnly: true }),
+    listCategoriesResult(),
   ]);
+
+  if (videosResult.status !== "ok" || categoriesResult.status !== "ok") {
+    const failed = videosResult.status === "error" || categoriesResult.status === "error";
+    return (
+      <>
+        <HomeHero />
+        <FeaturedConceptGrid />
+        <div className="home-page-body">
+          <HomeFilters categories={[]} />
+          {failed ? (
+            <CatalogNotice
+              title="Catalog unavailable"
+              body="The database is configured but queries failed. Check Postgres connectivity and application logs, then retry."
+            />
+          ) : (
+            <DbUnavailableNotice />
+          )}
+        </div>
+      </>
+    );
+  }
+
+  const videos = withDemoThumbs(videosResult.data);
+  const categories = categoriesResult.data;
 
   return (
     <>
-      <section style={{ marginBottom: 36 }} className="motion-fade-up">
-        <p className="type-meta" style={{ marginBottom: 10 }}>
-          Demo catalog
-        </p>
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: 10,
-          }}
-        >
-          {categories.map((c) =>
-            c._count.videos > 0 ? (
-              <Link
-                key={c.slug}
-                href={`/category/${c.slug}`}
-                className="btn btn-ghost pressable"
-                style={{ padding: "8px 12px" }}
-              >
-                {c.name}
-                <span className="type-meta" style={{ textTransform: "none", letterSpacing: 0 }}>
-                  {c._count.videos}
-                </span>
-              </Link>
-            ) : (
-              <span
-                key={c.slug}
-                className="type-meta"
-                style={{
-                  padding: "8px 12px",
-                  border: "1px solid var(--border)",
-                  color: "var(--text-muted)",
-                }}
-              >
-                {c.name} · empty
-              </span>
-            ),
+      <HomeHero />
+      <FeaturedConceptGrid />
+
+      <div className="home-page-body">
+        <HomeFilters
+          categories={categories.map((c) => ({
+            slug: c.slug,
+            name: c.name,
+            count: c._count.videos,
+          }))}
+        />
+
+        <section className="section-block" aria-labelledby="shelf-latest-heading">
+          <div className="section-heading">
+            <div>
+              <p className="type-meta">Catalog</p>
+              <h2 id="shelf-latest-heading" className="type-section" style={{ margin: "8px 0 0" }}>
+                Fresh from the shelf
+              </h2>
+            </div>
+            <Link href="/trending" className="nav-link">
+              Trending →
+            </Link>
+          </div>
+          {videos.length > 0 ? (
+            <VideoGrid
+              videos={videos}
+              emptyTitle="Sample catalog empty"
+              emptyBody="Seed the demo fixtures or publish titles to populate this shelf."
+            />
+          ) : (
+            <CatalogNotice
+              title="Sample catalog — media integrations pending"
+              body="No published demo titles are available yet. Concept portraits above are visual placeholders only."
+            />
           )}
-        </div>
-      </section>
+        </section>
 
-      <section>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "baseline",
-            gap: 16,
-            marginBottom: 18,
-          }}
-        >
-          <h2 className="type-section" style={{ margin: 0 }}>
-            Latest
-          </h2>
-          <Link href="/trending" className="nav-link">
-            Trending
-          </Link>
-        </div>
-        <VideoGrid videos={videos} />
-      </section>
+        <section className="section-block home-watch-intro" aria-labelledby="watch-intro-heading">
+          <div className="home-watch-intro-copy">
+            <p className="type-meta">Four view</p>
+            <h2 id="watch-intro-heading" className="type-section" style={{ margin: "8px 0 12px" }}>
+              Compare four streams at once
+            </h2>
+            <p className="type-body" style={{ margin: "0 0 18px", maxWidth: 480 }}>
+              Independent play, mute, and replace on a balanced 2×2 grid. Built for discovery
+              browsing — not fake tiles.
+            </p>
+            <ButtonLink href="/watch">Open watch grid</ButtonLink>
+          </div>
+        </section>
 
-      <div style={{ marginTop: 40 }}>
-        <AdSlot placement="HOME_INLINE" slug="home-inline-partner" />
+        <div className="section-block">
+          <AdSlot placement="HOME_INLINE" slug="home-inline-partner" />
+        </div>
       </div>
     </>
   );
@@ -94,28 +142,19 @@ async function HomeCatalog() {
 
 export default function HomePage() {
   return (
-    <div>
-      <section className="motion-fade-up" style={{ marginBottom: 48, maxWidth: 720 }}>
-        <p className="type-meta" style={{ marginBottom: 14 }}>
-          Adults only
-        </p>
-        <h1 className="type-display" style={{ margin: "0 0 16px" }}>
-          Callum
-        </h1>
-        <p className="type-body" style={{ margin: "0 0 24px", fontSize: "1.0625rem", maxWidth: 560 }}>
-          Premium adult video discovery with honest catalog metadata, technical SEO,
-          and a calm editorial interface. Content below is synthetic demo data.
-        </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-          <ButtonLink href="/watch">Open watch grid</ButtonLink>
-          <ButtonLink href="/search" variant="ghost">
-            Browse catalog
-          </ButtonLink>
-        </div>
-      </section>
-
-      <Suspense fallback={<VideoGridSkeleton count={8} />}>
-        <HomeCatalog />
+    <div className="home-page">
+      <Suspense
+        fallback={
+          <>
+            <HomeHero />
+            <FeaturedConceptGrid />
+            <div className="home-page-body">
+              <VideoGridSkeleton count={8} />
+            </div>
+          </>
+        }
+      >
+        <HomeContent />
       </Suspense>
     </div>
   );
