@@ -226,3 +226,21 @@ The latest PR-head Preview is READY but has no password/SSO protection. No produ
 - PR reviews: four COMMENTED submissions, zero APPROVED. Desktop Commander `DESKTOP-1VQGLIP` remains OFFLINE (last seen 93 hours ago); no retained remote tool calls or new Cursor report were available.
 - Neon rights-review → publish → search/canonical/video-sitemap → unpublish remains **STOPPED_BEFORE_PUBLISH**. No owner-cleared non-explicit video/thumbnail, verifiable rights/license and performer consent/age evidence, or explicit reversible Preview publish permission is available. Do not mark the gate complete or run a synthetic-rights publishing test.
 - No issue checkboxes changed; no production merge, domain change, paid purchase, explicit media upload or publish action. Preview remains noindex. Next actionable step is the owner-authorized rights-cleared test asset plus explicit reversible Preview publish permission; separately obtain written adult-compatible hosting approval and final VELAFOUR brand/domain/partner approvals.
+
+
+---
+
+## Live automation reconciliation — 2026-12-06 03:49 PKT
+
+- GitHub issue #13 remains OPEN; all release-gate checkboxes are unchanged and unchecked. PR #9 remains OPEN/unmerged on `cursor/velafour-design-implementation-8094`.
+- Current PR head at this check: `9492e2ac816a7e1d34f0b457fb980bc4f2c0d7f7` (handover-only commit). Its exact Vercel Preview deployment is READY: `dpl_8HwnVXsp7k13UX1yx6KdfGvDsHrv`, https://callum-project-obrf7xkql-personalstock12-gmailcoms-projects.vercel.app . This is deployment availability, not a fresh functional acceptance run.
+- Latest Cursor completion evidence remains the exact application SHA `dac7d0a13b2e9e77122e539a87796cb995a9d2dc`: reported 15/15 focused video-sitemap tests, 92/92 Vitest, TypeScript, ESLint and production build pass; hardened browser audit exit 0 with 28 screenshots across four viewports, seven routes, 0 console errors/broken images/overflow, and matching 4-second media / `0:04` visible label / `PT0M4S` JSON-LD. Deliberately blocked media path exited 1. These results remain Cursor-reported and are not a new run on this docs head.
+- PR review submissions: four, all COMMENTED; no APPROVED review. Three inline review threads are present. No later Cursor completion comment appears after the exact-`dac7d0a` report.
+- Vercel's latest deployment list shows the exact `9492e2a` Preview READY. Project preview password/SSO remain disabled per prior project audit; assume publicly reachable and keep synthetic, non-explicit content only.
+- Fresh web retrieval attempts for the current deployment's `/robots.txt`, `/sitemap.xml`, and `/video-sitemap.xml` were inaccessible in this session. No new HTTP status/header or screenshot pass is claimed. The prior exact-`dac7d0a` Cursor HTTP report (200/noindex) remains historical evidence only.
+- Desktop Commander `DESKTOP-1VQGLIP` is OFFLINE (last seen 94 hours ago). No independent screenshot inspection was possible.
+- Neon rights-review → publish → search/canonical/video-sitemap → unpublish remains `STOPPED_BEFORE_PUBLISH`. Historical connectivity/admin/CSV/draft checks do not prove the publish journey. Do not fabricate rights metadata or use concept artwork as real video evidence.
+
+### Highest-impact next action and blockers
+
+The application source has not changed since its hardened exact-SHA acceptance; no cosmetic or speculative code change is justified. The next meaningful test remains a reversible Preview rights-review → publish → search/sitemap → unpublish journey, but it must wait for an owner-authorized non-explicit HTTPS video and thumbnail, verifiable license/rights provenance, performer consent/release and appropriate age evidence supplied securely, plus explicit authorization for the test. Separately obtain written adult-compatible hosting approval (review Vercel AUP before any explicit hosting), VELAFOUR brand/trademark/domain clearance, and partner-advertising permission if required. Keep Preview noindex. No publish, production merge, domain change, paid purchase or issue checkbox change was performed.
