@@ -403,3 +403,49 @@ Until those materials exist, do not fabricate rights/consent/age fields, do not 
 Licensed media and performer consent; legally adequate age verification and jurisdiction-specific review; written adult-compatible hosting approval (including Vercel AUP determination or alternative host); brand/trademark/domain clearance; any partner advertising/placement permissions; and Search Console/Semrush credentials where applicable.
 
 **Release posture:** Preview remains noindex; PR #9 remains unmerged; issue #13 remains open and unchecked. The technical Neon connectivity/admin/CSV/draft-cleanup subchecks are now evidenced by Cursor's Preview audit, but the rights-reviewed publish→search/canonical/sitemap→unpublish gate remains STOPPED BEFORE PUBLISH.
+
+
+---
+
+## Superseding automation reconciliation — 2026-12-05 14:38 PKT
+
+This section supersedes the earlier 12:10/current-head claims above where the PR head or browser audit status differs.
+
+### Exact current PR and deployment map
+
+- PR #9 is **OPEN, unmerged**; current head is `3733f2492e49d1405bee6ca19dcefee646651241` (commit message: docs: bind browser-audit handover to READY tip deploy).
+- Latest Vercel deployment for that exact head: `dpl_CdgRvURsLN25RVCcdigmYXo7TyeD`, **READY**; preview https://callum-project-87cx0a3nc-personalstock12-gmailcoms-projects.vercel.app.
+- Current docs tip deployment `ad200e5` is also READY at https://callum-project-jz68cp5b7-personalstock12-gmailcoms-projects.vercel.app, but is an ancestor of the current head.
+- Browser-audit target remains exact app/doc commit `9f9208cfa8b8563794472b43c1d90b4b69c1701a`, deployment `dpl_FfPXnKN8smgjc2xVj4g8BDRC4a9T`, READY at https://callum-project-r1c8fszt0-personalstock12-gmailcoms-projects.vercel.app.
+
+### Fresh browser evidence reported by Cursor
+
+Cursor posted a fresh audit result on PR #9 (comment `7434725073`) after the prior handover instruction. It reports:
+
+- 28 new full-page PNG captures across 390 / 768 / 1440 / 1920 px, covering home, search, categories, category/editorial, video detail, Watch 4 and admin/login; age dialog dismissed before each capture.
+- 0 console errors, 0 broken images, 0 horizontal overflow.
+- Demo clip duration consistency: media 4 seconds, UI `0:04`, JSON-LD `PT0M4S`.
+- Watch 4 Space/Enter Loop keyboard toggle passed.
+- Playwright smoke: 17/17 against the READY `9f9208c` audit preview.
+- Evidence directory: `/cursor/stores/self/media/mvp-finish/acceptance/browser-ui-audit/`; raw output `raw-output-9f9208c.txt`; summary `browser-ui-audit-latest.json`.
+
+These are **Cursor-reported results and stored project evidence**, not independently re-executed by this automation. The screenshot files are not attached to this handover; preserve their exact evidence-store paths and do not imply they were captured on the current `3733f24` docs-only head.
+
+### Formal gate and review state
+
+- Issue #13 was fetched again: **OPEN**, all owner acceptance checkboxes remain unchecked.
+- PR #9 was fetched again: **OPEN**, not merged, mergeable; current head as above.
+- Latest review submissions remain COMMENTED, not APPROVED. Existing inline threads are resolved; the lockfile thread is outdated/resolved.
+- The PR body and latest Cursor comment both retain the Neon audit as **STOPPED_BEFORE_PUBLISH**. Cursor reports Preview DB connectivity, seed inspection (8 demo-published / 0 indexable non-demo), safe repeat bootstrap, unauthenticated admin 401, keyword CSV validation/import persistence, and reversible unpublished draft create/edit/cleanup. The rights-reviewed publish → search/canonical/sitemap → unpublish flow was deliberately not run because no owner-cleared non-explicit asset and corresponding rights/consent/age evidence plus explicit QA authorization exists. Do not use synthetic QA claim values as legal evidence.
+- No issue #13 checkboxes were changed.
+
+### Independent verification limitations and protection
+
+- Vercel deployment metadata confirms READY for the current exact PR head. READY is not functional acceptance.
+- Direct retrieval of the current preview URL through the available browser retrieval service failed with an inaccessible-deployment error; no new independent live HTTP status/header/body assertions are claimed.
+- Remote Desktop Commander reports `DESKTOP-1VQGLIP` **Offline**, last seen 81 hours ago. No local desktop/browser session was available for independent screenshot inspection.
+- Staging remains noindex. No production merge, production domain/environment change, paid service, explicit media upload, or Neon publish operation was performed.
+
+### Remaining external approvals
+
+Owner-cleared non-explicit test media and rights provenance; performer/model consent and age evidence handled securely; explicit authorization for one reversible Preview publish/unpublish QA record; legally sufficient age verification/jurisdictional review; written adult-compatible hosting/Vercel AUP determination or alternative host; final brand/trademark/domain clearance; and any partner placement/creative permissions. Search Console/Semrush credentials remain gated where applicable.
