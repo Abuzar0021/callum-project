@@ -240,3 +240,46 @@ Vercel API reports the current documentation commit deployment READY. This does 
 Issue #13 remains open with all checkboxes unchecked. PR #9 remains open/unmerged. The latest review submissions are historical COMMENTED reviews from 2026-11-30; no approval was found. PR body still describes a Neon journey at `5523d1f` as inherited PASS, but issue #13 and prior handover evidence require the actual credentials-backed Neon create → genuine moderation/rights review → publish → search/canonical/sitemap → unpublish audit. No Neon database connector/credentials were available in this run, so no database writes or legal-clearance claims were made.
 
 **Protection:** staging remains noindex; no production merge, domain/environment changes, explicit media uploads, or paid services were performed. External blockers remain licensed media/performer consent, lawful age verification, adult-compatible hosting approval, brand/domain clearance, and partner permissions.
+
+
+---
+
+## Superseding exact-head update — 2026-12-05 11:21 PKT
+
+This section supersedes the earlier 09:42 audit above. Cursor subsequently landed the requested **application-code** video sitemap fix; the older statement that the renderer has no locator support is stale.
+
+- **PR #9 head:** `e3e82d2f915401ce6557e1a0cc1c7922864a8da8` (documentation stamp; open, unmerged).
+- **Application implementation:** `5bde2046b3bf0c205268c55b904a2b636d11fcae`.
+- **Exact application deployment:** `dpl_62crcP4cZvkGoiLKbXS4aKwmUjqL`, READY at https://callum-project-8x58fnivt-personalstock12-gmailcoms-projects.vercel.app.
+- **Latest PR-head deployment:** `dpl_8cjX2PWSjmt1w9ojqGZLiwYwzdpb`, READY at https://callum-project-kp87x4h9g-personalstock12-gmailcoms-projects.vercel.app (same PR branch, docs-only commit after the verified app SHA).
+
+### Video sitemap implementation now present
+
+Re-fetched and inspected `src/app/video-sitemap.xml/route.ts`, `src/lib/video-sitemap-media.ts`, `src/lib/video-sitemap-media.test.ts`, and `src/lib/videos.ts` at the current PR branch.
+
+- `VIDEO_SITEMAP_CONTENT_HOSTS` is an explicit comma-separated hostname allowlist; absent/empty fails closed.
+- Direct `content_loc` requires HTTPS, exact allowlisted hostname, no credentials/non-default port, and `.mp4` or `.webm` pathname.
+- `player_loc` is generated only when the existing embed parser proves YouTube or Vimeo; generic MP4 URLs are not converted into player URLs.
+- Thumbnail URLs must be HTTPS absolute or safe same-origin relative paths resolved against canonical origin.
+- Page URL, thumbnail, locator, title and description are XML-escaped.
+- Rows with neither valid locator are omitted; a successful empty video sitemap remains correct for the current demo-only catalog.
+
+### Cursor-reported exact application acceptance (evidence path supplied by agent)
+
+Cursor reports on application SHA `5bde204`:
+- Focused locator + sitemap Vitest: **25/25**.
+- Full Vitest: **91/91**.
+- TypeScript, touched-file ESLint and production build: **PASS**.
+- Playwright against READY preview: **17/17**.
+- HTTP smoke evidence file: `http-5bde204.json` in `/cursor/stores/self/media/mvp-finish/acceptance/`; reported `/`, `/robots.txt`, `/sitemap.xml`, and `/video-sitemap.xml` as noindex, robots Disallow `/`, sitemap URLs on preview host, and a successful empty video urlset.
+
+These test and HTTP results are **Cursor-reported evidence**; this run independently inspected the source and Vercel deployment metadata, but could not retrieve the preview endpoints through the available browser/web retrieval paths. Desktop Commander `DESKTOP-1VQGLIP` is offline, so no new responsive screenshots were captured. Do not describe this run as an independent visual acceptance.
+
+### Remaining release gates
+
+- Neon create → genuine rights/moderation review → publish → search/canonical/sitemap → unpublish remains pending as a release-gate re-run. The earlier PR14 journey is inherited evidence only; no database record was created or changed in this run.
+- Current 390/768/1440/1920 screenshot set and independent browser journey remain outstanding.
+- Actual licensed non-demo media is required before the video sitemap can contain real indexable video entries; the empty sitemap is expected for the demo-only catalog.
+- Adult-compatible hosting/Vercel AUP determination, legally sufficient age verification, performer rights/consent, brand/domain clearance, and partner/Search Console/Semrush credentials require external approval or access.
+
+Issue #13 remains open and unchecked; PR #9 remains open and unmerged. Staging remains noindex. No production merge, domain/environment changes, paid services, explicit uploads, or database writes were made.
