@@ -1,6 +1,6 @@
 # Callum MVP — client handover (authoritative)
 
-**Last reconciled:** 2026-12-05 19:27 PKT (live GitHub and Vercel state checked)  
+**Last reconciled:** 2026-12-05 (Cursor exact-SHA `8c55ef9` suite + HTTP on READY `dpl_BAEUNoy…`)  
 **Repository:** [Abuzar0021/callum-project](https://github.com/Abuzar0021/callum-project)  
 **Release gate:** [Issue #13](https://github.com/Abuzar0021/callum-project/issues/13) — OPEN; all acceptance boxes remain unchecked  
 **Implementation PR:** [PR #9](https://github.com/Abuzar0021/callum-project/pull/9) — OPEN, unmerged; do not merge without owner approval  
@@ -10,14 +10,21 @@
 
 | Role | Commit / deployment | State | URL |
 |---|---|---|---|
+| **Current PR head** (docs stamp; this commit follows) | `c5fd7a5f6a70c1354557b7484ecbe57432b264e7` / `dpl_Bajq6Txv6jqyzZ3NuFxXDzqcD3cK` | Vercel building/READY check separately | https://callum-project-gtyquu5to-personalstock12-gmailcoms-projects.vercel.app |
+| Owner reconciliation handover | `33a1b92aac8772cfbf980651c0c5603c63d97bc9` / `dpl_GYinuLJe755ZLSNxEJwJW8oBs9ZY` | Vercel **READY** | https://callum-project-n7gbswsqv-personalstock12-gmailcoms-projects.vercel.app |
+| **HTTP-check READY preview** (owner-named) | `0ea438c0d224eec68e906c87858eb78b380f21e8` / `dpl_BAEUNoyRiBbbGHAgGQUrdorcWoRN` | Vercel **READY** | https://callum-project-dp44j9koo-personalstock12-gmailcoms-projects.vercel.app |
 | **Application-source revision under acceptance** | `8c55ef9f9bde3fcea827e3d5ae8f56ede33d89b6` / `dpl_Hr63YPcSGWTmBjTTEBPRcyLaLndT` | Vercel **READY** | https://callum-project-hh0onr660-personalstock12-gmailcoms-projects.vercel.app |
-| **Prior handover-only revision** | `0ea438c0d224eec68e906c87858eb78b380f21e8` / `dpl_BAEUNoyRiBbbGHAgGQUrdorcWoRN` | Vercel **READY** | https://callum-project-dp44j9koo-personalstock12-gmailcoms-projects.vercel.app |
-| **This reconciliation's handover commit** | `33a1b92aac8772cfbf980651c0c5603c63d97bc9` / `dpl_GYinuLJe755ZLSNxEJwJW8oBs9ZY` | Vercel **BUILDING** at 19:27 PKT | https://callum-project-n7gbswsqv-personalstock12-gmailcoms-projects.vercel.app |
 | Previous READY PR-head deployment | `dd4a741bf1083c15094b78dd8b6f8f3eeec6d073` / `dpl_EX7x764jNQVpQDuRywi8LWUeAYr8` | Vercel **READY** | https://callum-project-ct52mx0e9-personalstock12-gmailcoms-projects.vercel.app |
-| Last independently identified application implementation | `5bde2046b3bf0c205268c55b904a2b636d11fcae` / `dpl_62crcP4cZvkGoiLKbXS4aKwmUjqL` | Vercel **READY** | https://callum-project-8x58fnivt-personalstock12-gmailcoms-projects.vercel.app |
+| Prior application verification | `5bde2046b3bf0c205268c55b904a2b636d11fcae` / `dpl_62crcP4cZvkGoiLKbXS4aKwmUjqL` | Vercel **READY** | https://callum-project-8x58fnivt-personalstock12-gmailcoms-projects.vercel.app |
 | Fresh browser-audit target | `9f9208cfa8b8563794472b43c1d90b4b69c1701a` / `dpl_FfPXnKN8smgjc2xVj4g8BDRC4a9T` | Vercel **READY** | https://callum-project-r1c8fszt0-personalstock12-gmailcoms-projects.vercel.app |
 
-Commit `8c55ef9` fixes a contradictory regression fixture discovered during independent source inspection: the YouTube `player_loc` success case omitted the thumbnail now required by `buildVideoSitemapEntry`, so it would be filtered to null. The fixture now includes a safe HTTPS thumbnail and asserts it; the XML page-URL assertion also expects escaped quotes. Exact-head tests are pending; no CI workflow runs were returned for this commit. The current PR head and browser-audit target are different revisions. The live PR head was `0ea438c` when this reconciliation began; this handover-only update is commit `33a1b92` and becomes the branch head. No application source changed in this documentation-only update. A GitHub compare from application verification SHA `5bde204` to current head `386467f` shows 16 commits ahead, with changes limited to `docs/MVP-CLIENT-HANDOVER.md`, `scripts/browser-ui-audit.mjs`, and `scripts/neon-release-gate-audit.mjs`; no application source changed in that range. Therefore the application test evidence at `5bde204` remains relevant to the unchanged app source, but the 28-screenshot audit at `9f9208c` is still not a fresh run on the current PR head. Vercel READY proves deployment completion, not application acceptance.
+Commit `8c55ef9` fixes a contradictory regression fixture discovered during independent source inspection: the YouTube `player_loc` success case omitted the thumbnail now required by `buildVideoSitemapEntry`, so it would be filtered to null. The fixture now includes a safe HTTPS thumbnail and asserts it; the XML page-URL assertion also expects escaped quotes.
+
+**Exact-SHA suite (fresh, not reused):** detached worktree at `8c55ef9` + `npm ci` → focused `video-sitemap-media.test.ts` **15/15**; full Vitest **92/92**; `tsc --noEmit` **PASS**; ESLint **0 errors** (1 unused-import warning in `scripts/browser-ui-audit.mjs`); `npm run build` **PASS**. Raw outputs: `/cursor/stores/self/media/mvp-finish/acceptance/app-verify-8c55ef9/`. GitHub Actions still returned no workflow runs for the docs tip; local suite substitutes.
+
+**Fresh HTTP on owner-named READY preview** `dpl_BAEUNoy…` / `0ea438c` (share-auth; not blocked): `/` `/robots.txt` `/sitemap.xml` `/video-sitemap.xml` all **200** with `x-robots-tag: noindex`; robots `Disallow: /`; sitemap 13 preview-host locs (no `/media/demo`, no amber-room video locs); video-sitemap **successful empty** urlset (demo-only catalog). Evidence: `http-0ea438c-dpl_BAEUNoy.json` + `*.raw.txt` in the same evidence directory.
+
+Neon remains **STOPPED_BEFORE_PUBLISH**. Issue #13 unchecked; PR unmerged; staging noindex retained. Vercel READY proves deployment completion, not full acceptance.
 
 ## Product scope and demo honesty
 
@@ -29,7 +36,7 @@ Implemented surfaces include home/discovery, search, category overview and categ
 
 ## Application implementation and evidence
 
-### Video sitemap locator policy — application SHA 5bde204
+### Video sitemap locator policy — application SHA `8c55ef9` (fresh) / prior `5bde204`
 
 - `VIDEO_SITEMAP_CONTENT_HOSTS` is an optional comma-separated exact-host allowlist. It fails closed when unset/empty.
 - `video:content_loc` is emitted only for HTTPS URLs on an exact allowlisted hostname and a supported `.mp4` or `.webm` path.
@@ -37,7 +44,9 @@ Implemented surfaces include home/discovery, search, category overview and categ
 - Thumbnail URLs are validated and made absolute; XML values are escaped.
 - Rows without a valid locator are omitted. A demo-only catalog may correctly produce a successful empty video sitemap.
 
-Cursor's recorded checks on 5bde204: focused locator/sitemap tests **25/25**; full Vitest **91/91**; TypeScript, touched ESLint and build **PASS**; Playwright **17/17**. HTTP evidence recorded at `/cursor/stores/self/media/mvp-finish/acceptance/http-5bde204.json` reports preview noindex/robots and an empty demo-only video sitemap. These results are Cursor-reported; they have not been independently rerun in this handover session.
+**Fresh on `8c55ef9` (2026-12-05):** focused `video-sitemap-media` **15/15**; full Vitest **92/92**; tsc/eslint/build **PASS** (1 ESLint warning). HTTP on READY docs tip `0ea438c` / `dpl_BAEUNoy…`: preview noindex + successful empty video sitemap. Evidence: `/cursor/stores/self/media/mvp-finish/acceptance/app-verify-8c55ef9/`.
+
+Inherited Cursor checks on `5bde204` (not re-claimed as this run): focused locator/sitemap **25/25**; Vitest **91/91**; Playwright **17/17**; `http-5bde204.json`.
 
 ### Browser UI audit — target SHA 9f9208c
 
