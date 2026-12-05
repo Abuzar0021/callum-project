@@ -119,3 +119,35 @@ The older `bd2357f` test, HTTP and screenshot results in this document are retai
 6. Semrush, Candy.ai placement/creative permissions, and Search Console credentials/ownership as applicable.
 
 **Release posture:** PR #9 remains unmerged; issue #13 remains open; staging remains noindex. No production variables, domains, billing or public indexing were changed. A Vercel READY state proves deployment completion only, not functional or legal acceptance.
+
+
+---
+
+## Current verification addendum — 2026-12-05 07:53 PKT (supersedes earlier “current head” rows)
+
+**PR #9 head:** `f952f4d4f58b6a96a47d7eb0665f524cd6db82c0`  
+**Latest Vercel preview:** `dpl_CY16DFJ6ryWyMPV3ZRJ29GJwJiuB` — **READY**  
+**Exact preview URL:** https://callum-project-2po8i00wp-personalstock12-gmailcoms-projects.vercel.app  
+**Branch:** `cursor/velafour-design-implementation-8094`
+
+### Current source review
+
+- Re-fetched `src/app/video-sitemap.xml/route.ts` and `src/lib/videos.ts` from the current branch. Database errors still fail safely (503/no-store/noindex); demo/draft/unapproved records are excluded at query level.
+- The current video sitemap route does not emit `video:content_loc` or `video:player_loc`. The current handover/PR evidence says the live sitemap is intentionally empty because only demo titles are published. **An empty video sitemap is not itself a defect in this demo-only state.** Before any eligible non-demo video is included, the route must require exactly one valid Google video locator: a verified direct media file URL or a supported player/embed URL. Do not treat arbitrary `streamUrl` as a direct media file; do not emit a record with neither locator. Add provider-aware tests and retain the demo/rights exclusions. No licensed non-demo media is currently evidenced.
+- Re-fetched `src/app/robots.ts`: non-production preview returns `Disallow: /`; production allows crawling except admin/API and points to the canonical sitemap. No settings were changed.
+
+### Deployment and test evidence
+
+- Vercel reports the exact current PR head `f952f4d` deployment READY. This is deployment/build status only.
+- GitHub Actions query for pull-request workflow runs on this exact SHA returned no runs.
+- Direct browser retrieval of this preview's `/robots.txt`, `/sitemap.xml`, and `/video-sitemap.xml` failed in this run; therefore no fresh HTTP status/header/body assertions are claimed.
+- Current screenshots at 390/768/1440/1920 were not captured in this run; Desktop Commander `DESKTOP-1VQGLIP` is offline (last seen 74 hours ago).
+- Older `bd2357f` test/screenshot/HTTP results remain historical evidence for that ancestor only; do not promote them to current-head proof.
+
+### Neon evidence reconciliation — release blocker
+
+PR description calls the Neon journey at `5523d1f` an inherited “PASS”, while issue #13 and the latest handover text require the genuine credentials-backed Neon create → moderation/rights review → publish → search/canonical/sitemap → unpublish audit. These statements must not be conflated. The inherited PASS is not accepted as this release gate without evidence identifying the actual database target and demonstrating the full journey on a controlled, authorized test record. Synthetic QA rights/age/consent values are not legal clearance. No Neon credential/database connector was available in this run, and no records were created or changed. Treat the real Neon audit as **pending** until exact evidence is attached.
+
+### Release posture
+
+Issue #13 remains open and all checkboxes remain unchanged. PR #9 remains open and unmerged. Staging remains noindex. No production domain/environment changes, paid services, explicit media uploads, or production merge were performed.
