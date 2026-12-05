@@ -1,6 +1,6 @@
 # Callum MVP — client handover (authoritative)
 
-**Last reconciled:** 2026-12-05 15:31 PKT  
+**Last reconciled:** 2026-12-05 16:24 PKT  
 **Repository:** [Abuzar0021/callum-project](https://github.com/Abuzar0021/callum-project)  
 **Release gate:** [Issue #13](https://github.com/Abuzar0021/callum-project/issues/13) — OPEN; all acceptance boxes remain unchecked  
 **Implementation PR:** [PR #9](https://github.com/Abuzar0021/callum-project/pull/9) — OPEN, unmerged; do not merge without owner approval  
@@ -10,11 +10,11 @@
 
 | Role | Commit / deployment | State | URL |
 |---|---|---|---|
-| **Current PR head** | `0c71673bfd06b896148f64464ac50aed1aa0ac89` / `dpl_4WinFzD2YhLzveUE4xwbMtxEMf4P` | Vercel **READY** | https://callum-project-ivj7d6aa9-personalstock12-gmailcoms-projects.vercel.app |
+| **Current PR head** | `dd4a741bf1083c15094b78dd8b6f8f3eeec6d073` / `dpl_EX7x764jNQVpQDuRywi8LWUeAYr8` | Vercel **READY** | https://callum-project-ct52mx0e9-personalstock12-gmailcoms-projects.vercel.app |
 | Last independently identified application implementation | `5bde2046b3bf0c205268c55b904a2b636d11fcae` / `dpl_62crcP4cZvkGoiLKbXS4aKwmUjqL` | Vercel **READY** | https://callum-project-8x58fnivt-personalstock12-gmailcoms-projects.vercel.app |
 | Fresh browser-audit target | `9f9208cfa8b8563794472b43c1d90b4b69c1701a` / `dpl_FfPXnKN8smgjc2xVj4g8BDRC4a9T` | Vercel **READY** | https://callum-project-r1c8fszt0-personalstock12-gmailcoms-projects.vercel.app |
 
-The current PR head and the browser-audit target are different revisions. The current head's latest commit is documentation reconciliation; do not describe the 9f9208c browser run as a fresh run on 0c71673. The last application-code verification recorded by Cursor is 5bde204. Vercel READY proves deployment completion, not application acceptance.
+The current PR head and the browser-audit target are different revisions. The current head's latest commit is documentation reconciliation; do not describe the 9f9208c browser run as a fresh run on dd4a741. The last application-code verification recorded by Cursor is 5bde204. Vercel READY proves deployment completion, not application acceptance.
 
 ## Product scope and demo honesty
 
@@ -40,7 +40,7 @@ Cursor's recorded checks on 5bde204: focused locator/sitemap tests **25/25**; fu
 
 Cursor reports 28 fresh PNG captures after dismissing the age dialog at 390, 768, 1440 and 1920 px, covering home, search, categories, category detail, video detail, Watch 4 and admin login. Reported results: 0 console errors, 0 broken images, 0 horizontal overflow; demo duration consistent at 4 seconds / `0:04` / JSON-LD `PT0M4S`; Watch 4 Space/Enter loop control worked; Playwright smoke **17/17**.
 
-Evidence directory on Cursor machine: `/cursor/stores/self/media/mvp-finish/acceptance/browser-ui-audit/`. Screenshots were not accessible for independent visual inspection in this session. These results are not represented as a fresh run on current PR head 0c71673.
+Evidence directory on Cursor machine: `/cursor/stores/self/media/mvp-finish/acceptance/browser-ui-audit/`. Screenshots were not accessible for independent visual inspection in this session. These results are not represented as a fresh run on current PR head dd4a741.
 
 ## Neon and admin release-gate audit — STOPPED_BEFORE_PUBLISH
 
@@ -82,4 +82,4 @@ Large-scale licensed content ingestion, richer third-party partner integrations,
 
 ## Release protection
 
-PR #9 stays open and unmerged; issue #13 stays open with no boxes checked in this session. No explicit media was uploaded, no paid service purchased, no production merge/domain change performed, and no Neon record was published. Preview remains noindex.
+PR #9 stays open and unmerged at head dd4a741; issue #13 stays open with no boxes checked in this session. No explicit media was uploaded, no paid service purchased, no production merge/domain change performed, and no Neon record was published. Preview remains noindex.
