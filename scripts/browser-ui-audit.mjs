@@ -49,6 +49,8 @@ const report = {
     imageFailures: 0,
     overflowFailures: 0,
     durationMismatches: 0,
+    durationFailures: 0,
+    httpFailures: 0,
     keyboardOk: null,
   },
 };
@@ -98,17 +100,25 @@ async function hasHorizontalOverflow(page) {
 async function checkDemoDuration(page) {
   const video = page.locator("article video").first();
   if (!(await video.count())) {
-    return { present: false };
+    throw new Error("expected demo video element is missing");
   }
   await video.evaluate((el) => {
     const media = el;
     return new Promise((resolve, reject) => {
-      if (media.readyState >= 1) return resolve();
-      media.addEventListener("loadedmetadata", () => resolve(), { once: true });
-      media.addEventListener("error", () => reject(new Error("media error")), {
-        once: true,
-      });
-      setTimeout(() => resolve(), 8000);
+      if (media.readyState >= 1 && Number.isFinite(media.duration)) return resolve();
+      const timeout = setTimeout(
+        () => reject(new Error("timed out waiting for playable media metadata")),
+        8000,
+      );
+      media.addEventListener("loadedmetadata", () => {
+        clearTimeout(timeout);
+        if (Number.isFinite(media.duration)) resolve();
+        else reject(new Error("loaded metadata has no finite media duration"));
+      }, { once: true });
+      media.addEventListener("error", () => {
+        clearTimeout(timeout);
+        reject(new Error("media error"));
+      }, { once: true });
     });
   });
   const mediaDuration = await video.evaluate((el) => el.duration);
@@ -225,8 +235,12 @@ async function main() {
 
           if (route.id === "video-amber") {
             entry.duration = await checkDemoDuration(page).catch((e) => ({
+              present: false,
               error: String(e.message || e).slice(0, 200),
             }));
+            if (!entry.duration.present || entry.duration.match !== true) {
+              report.summary.durationFailures += 1;
+            }
           }
 
           const file = `${vp.name}-${route.id}.png`;
@@ -234,6 +248,9 @@ async function main() {
           await page.screenshot({ path: full, fullPage: true });
           entry.screenshot = full;
 
+          if (entry.status == null || entry.status < 200 || entry.status >= 400) {
+            report.summary.httpFailures += 1;
+          }
           if (entry.overflow?.overflow) report.summary.overflowFailures += 1;
           if (entry.brokenImages.length) report.summary.imageFailures += 1;
           if (entry.consoleErrors.length) report.summary.consoleErrors += entry.consoleErrors.length;
@@ -242,6 +259,7 @@ async function main() {
           }
         } catch (e) {
           entry.error = String(e.message || e).slice(0, 400);
+          report.summary.httpFailures += 1;
         }
         report.results.push(entry);
         console.log(
@@ -289,6 +307,25 @@ async function main() {
       shotDir,
     }),
   );
+  const keyboardFailed =
+    !report.summary.keyboardOk ||
+    report.summary.keyboardOk.error ||
+    !report.summary.keyboardOk.toggledWithSpace ||
+    !report.summary.keyboardOk.toggledWithEnter;
+  const failed =
+    report.summary.consoleErrors > 0 ||
+    report.summary.imageFailures > 0 ||
+    report.summary.overflowFailures > 0 ||
+    report.summary.durationMismatches > 0 ||
+    report.summary.durationFailures > 0 ||
+    report.summary.httpFailures > 0 ||
+    keyboardFailed;
+  if (failed) {
+    console.error("FAIL acceptance audit: one or more required checks failed");
+    process.exitCode = 1;
+  } else {
+    console.log("PASS acceptance audit: all required checks passed");
+  }
 }
 
 main().catch((err) => {
