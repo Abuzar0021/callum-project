@@ -398,14 +398,24 @@ async function verifyHttpApis(prisma) {
     created: draft.json.created,
   });
 
-  // Media fields are required by the editor schema. Attach labeled demo fixture
-  // paths for draft persistence only — never treat as rights-cleared publish media.
+  const editorial = await prisma.category.findUnique({
+    where: { slug: "editorial" },
+    select: { id: true },
+  });
+  if (!editorial?.id) {
+    await cleanupQa(prisma, { videoId, keywordId, csvKeywordId: persisted.id });
+    fail("edit-draft-metadata", 0, { error: "editorial category missing" });
+  }
+
+  // Media + category fields are required by the editor schema. Attach labeled
+  // demo fixture paths for draft persistence only — never rights-cleared.
   const patch = await api("PATCH", `/api/admin/video/${videoId}`, {
     title: draftLabel,
     description:
       "Unpublished QA draft for Neon release-gate audit. No rights/consent claims. Not for publish.",
     seoTitle: `QA gate draft ${stamp}`.slice(0, 70),
     seoDescription: "Unpublished QA draft only.",
+    categoryId: editorial.id,
     thumbnailUrl: "/media/demo/amber-room.svg",
     posterUrl: "/media/demo/amber-room.svg",
     streamUrl: "/media/demo/clips/amber-room.mp4",
@@ -454,6 +464,7 @@ async function verifyHttpApis(prisma) {
 async function cleanupQa(prisma, { videoId, keywordId, csvKeywordId }) {
   if (videoId) {
     await prisma.videoKeyword.deleteMany({ where: { videoId } }).catch(() => {});
+    await prisma.videoCategory.deleteMany({ where: { videoId } }).catch(() => {});
     await prisma.publishQueueItem.deleteMany({ where: { videoId } }).catch(() => {});
     await prisma.video.delete({ where: { id: videoId } }).catch(() => null);
   }
