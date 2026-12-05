@@ -1,6 +1,6 @@
 # Callum MVP — client handover (authoritative)
 
-**Last reconciled:** 2026-12-05 16:24 PKT (latest live PR state at reconciliation)  
+**Last reconciled:** 2026-12-05 17:24 PKT (live GitHub and Vercel state checked)  
 **Repository:** [Abuzar0021/callum-project](https://github.com/Abuzar0021/callum-project)  
 **Release gate:** [Issue #13](https://github.com/Abuzar0021/callum-project/issues/13) — OPEN; all acceptance boxes remain unchecked  
 **Implementation PR:** [PR #9](https://github.com/Abuzar0021/callum-project/pull/9) — OPEN, unmerged; do not merge without owner approval  
@@ -10,12 +10,12 @@
 
 | Role | Commit / deployment | State | URL |
 |---|---|---|---|
-| **PR head at reconciliation** | `7252ab4b0b5cacfc845fdb697ee5c65a1bbfc80a` / `dpl_HwubegG74ivGP1NZrdULaW594EpE` | Vercel **BUILDING** at check | https://callum-project-aur9dozzu-personalstock12-gmailcoms-projects.vercel.app |
+| **Current PR head** | `386467f1363d8a9405e29c9b80a84834bd21f943` / `dpl_AYk2Chtim2m6SNPx7W3Zjoi7W4SH` | Vercel **READY** | https://callum-project-ewo5fyl2h-personalstock12-gmailcoms-projects.vercel.app |
 | Previous READY PR-head deployment | `dd4a741bf1083c15094b78dd8b6f8f3eeec6d073` / `dpl_EX7x764jNQVpQDuRywi8LWUeAYr8` | Vercel **READY** | https://callum-project-ct52mx0e9-personalstock12-gmailcoms-projects.vercel.app |
 | Last independently identified application implementation | `5bde2046b3bf0c205268c55b904a2b636d11fcae` / `dpl_62crcP4cZvkGoiLKbXS4aKwmUjqL` | Vercel **READY** | https://callum-project-8x58fnivt-personalstock12-gmailcoms-projects.vercel.app |
 | Fresh browser-audit target | `9f9208cfa8b8563794472b43c1d90b4b69c1701a` / `dpl_FfPXnKN8smgjc2xVj4g8BDRC4a9T` | Vercel **READY** | https://callum-project-r1c8fszt0-personalstock12-gmailcoms-projects.vercel.app |
 
-The PR head at reconciliation and the browser-audit target are different revisions. The latest commit is documentation-only; do not describe the 9f9208c browser run as a fresh run on 7252ab4. This handover update itself is a subsequent documentation-only commit; consult the live PR head and Vercel deployment list for any later tip. The last application-code verification recorded by Cursor is 5bde204. Vercel READY proves deployment completion, not application acceptance.
+The current PR head and browser-audit target are different revisions. A GitHub compare from application verification SHA `5bde204` to current head `386467f` shows 16 commits ahead, with changes limited to `docs/MVP-CLIENT-HANDOVER.md`, `scripts/browser-ui-audit.mjs`, and `scripts/neon-release-gate-audit.mjs`; no application source changed in that range. Therefore the application test evidence at `5bde204` remains relevant to the unchanged app source, but the 28-screenshot audit at `9f9208c` is still not a fresh run on the current PR head. Vercel READY proves deployment completion, not application acceptance.
 
 ## Product scope and demo honesty
 
@@ -41,7 +41,7 @@ Cursor's recorded checks on 5bde204: focused locator/sitemap tests **25/25**; fu
 
 Cursor reports 28 fresh PNG captures after dismissing the age dialog at 390, 768, 1440 and 1920 px, covering home, search, categories, category detail, video detail, Watch 4 and admin login. Reported results: 0 console errors, 0 broken images, 0 horizontal overflow; demo duration consistent at 4 seconds / `0:04` / JSON-LD `PT0M4S`; Watch 4 Space/Enter loop control worked; Playwright smoke **17/17**.
 
-Evidence directory on Cursor machine: `/cursor/stores/self/media/mvp-finish/acceptance/browser-ui-audit/`. Screenshots were not accessible for independent visual inspection in this session. These results are not represented as a fresh run on PR head 7252ab4 or this subsequent documentation-only commit.
+Evidence directory on Cursor machine: `/cursor/stores/self/media/mvp-finish/acceptance/browser-ui-audit/`. Screenshots were not accessible for independent visual inspection in this session. These results are not represented as a fresh run on current PR head 386467f.
 
 ## Neon and admin release-gate audit — STOPPED_BEFORE_PUBLISH
 
@@ -59,7 +59,7 @@ Reported Preview database findings (secret values were not retrieved or logged):
 
 ## SEO, crawl controls and hosting
 
-Source inspection of `src/app/robots.ts` confirms non-production Vercel deployments disallow `/`; production permits crawling but disallows admin/API and advertises the sitemap. Prior Cursor HTTP evidence on 5bde204 reports Preview `/robots.txt` with `Disallow: /` and `X-Robots-Tag: noindex`, sitemap URLs on the Preview host, and a successful empty video sitemap. In this session, direct browser retrieval of the current Vercel deployment was inaccessible; no new HTTP response is claimed.
+Source inspection of `src/app/robots.ts` confirms non-production Vercel deployments disallow `/`; production permits crawling but disallows admin/API and advertises the sitemap. Prior Cursor HTTP evidence on 5bde204 reports Preview `/robots.txt` with `Disallow: /` and `X-Robots-Tag: noindex`, sitemap URLs on the Preview host, and a successful empty video sitemap. At the 2026-12-05 17:24 PKT reconciliation, Vercel API confirmed the current deployment `dpl_AYk2Chtim2m6SNPx7W3Zjoi7W4SH` is READY for commit `386467f`. Direct retrieval through the available browser and web services failed, and the local runtime had no DNS resolution; no new HTTP response or screenshot is claimed. Desktop Commander `DESKTOP-1VQGLIP` was reported OFFLINE (last seen 84 hours earlier).
 
 Production indexing must wait for approved content and compliance. Google explicit-content guidance: https://developers.google.com/search/docs/specialty/explicit/guidelines . Vercel's Acceptable Use Policy must be reviewed for the intended content and service model: https://vercel.com/legal/acceptable-use-policy . Do not assume Vercel is approved to host explicit media; use a separately approved adult-compatible media host if required. Keep Preview noindex.
 
