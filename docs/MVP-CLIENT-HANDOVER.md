@@ -1,6 +1,6 @@
 # Callum MVP — client handover (authoritative)
 
-**Last reconciled:** 2026-12-05 (latest PR tip `efafaa2`; browser-audit duration assertion hardened; rerun pending)  
+**Last reconciled:** 2026-12-05 (exact app SHA `dac7d0a` suite + hardened browser audit + HTTP on READY `dpl_7vpspe…`)  
 **Repository:** [Abuzar0021/callum-project](https://github.com/Abuzar0021/callum-project)  
 **Release gate:** [Issue #13](https://github.com/Abuzar0021/callum-project/issues/13) — OPEN; all acceptance boxes remain unchecked  
 **Implementation PR:** [PR #9](https://github.com/Abuzar0021/callum-project/pull/9) — OPEN, unmerged; do not merge without owner approval  
@@ -10,13 +10,14 @@
 
 | Role | Commit / deployment | State | URL |
 |---|---|---|---|
-| **Current PR head** (browser-audit hardening) | `efafaa27bf51e62c4ca880c0e3d1027202a28552` / deployment pending lookup | Not yet verified | deployment URL pending |
+| **Current PR head** (docs stamp after this update) | `53dd94058767119ddfc9cfe7255118489d581f84` then this stamp | docs tip | see push |
+| **Application SHA under acceptance** (hardened browser gate) | `dac7d0a13b2e9e77122e539a87796cb995a9d2dc` / `dpl_7vpspeWynUNkvLUNRY3n73YyLGSF` | Vercel **READY** | https://callum-project-1cu2we868-personalstock12-gmailcoms-projects.vercel.app |
+| Duration-assert precursor | `efafaa27bf51e62c4ca880c0e3d1027202a28552` | app ancestor | — |
 | Owner reconciliation handover | `33a1b92aac8772cfbf980651c0c5603c63d97bc9` / `dpl_GYinuLJe755ZLSNxEJwJW8oBs9ZY` | Vercel **READY** | https://callum-project-n7gbswsqv-personalstock12-gmailcoms-projects.vercel.app |
-| **HTTP-check READY preview** (owner-named) | `0ea438c0d224eec68e906c87858eb78b380f21e8` / `dpl_BAEUNoyRiBbbGHAgGQUrdorcWoRN` | Vercel **READY** | https://callum-project-dp44j9koo-personalstock12-gmailcoms-projects.vercel.app |
-| **Application-source revision under acceptance** | `8c55ef9f9bde3fcea827e3d5ae8f56ede33d89b6` / `dpl_Hr63YPcSGWTmBjTTEBPRcyLaLndT` | Vercel **READY** | https://callum-project-hh0onr660-personalstock12-gmailcoms-projects.vercel.app |
-| Previous READY PR-head deployment | `dd4a741bf1083c15094b78dd8b6f8f3eeec6d073` / `dpl_EX7x764jNQVpQDuRywi8LWUeAYr8` | Vercel **READY** | https://callum-project-ct52mx0e9-personalstock12-gmailcoms-projects.vercel.app |
+| Prior HTTP-check READY preview | `0ea438c0d224eec68e906c87858eb78b380f21e8` / `dpl_BAEUNoyRiBbbGHAgGQUrdorcWoRN` | Vercel **READY** | https://callum-project-dp44j9koo-personalstock12-gmailcoms-projects.vercel.app |
+| Prior fixture-fix acceptance | `8c55ef9f9bde3fcea827e3d5ae8f56ede33d89b6` / `dpl_Hr63YPcSGWTmBjTTEBPRcyLaLndT` | Vercel **READY** | https://callum-project-hh0onr660-personalstock12-gmailcoms-projects.vercel.app |
 | Prior application verification | `5bde2046b3bf0c205268c55b904a2b636d11fcae` / `dpl_62crcP4cZvkGoiLKbXS4aKwmUjqL` | Vercel **READY** | https://callum-project-8x58fnivt-personalstock12-gmailcoms-projects.vercel.app |
-| Fresh browser-audit target | `9f9208cfa8b8563794472b43c1d90b4b69c1701a` / `dpl_FfPXnKN8smgjc2xVj4g8BDRC4a9T` | Vercel **READY** | https://callum-project-r1c8fszt0-personalstock12-gmailcoms-projects.vercel.app |
+| Historical browser-audit target | `9f9208cfa8b8563794472b43c1d90b4b69c1701a` / `dpl_FfPXnKN8smgjc2xVj4g8BDRC4a9T` | Vercel **READY** | https://callum-project-r1c8fszt0-personalstock12-gmailcoms-projects.vercel.app |
 
 Commit `8c55ef9` fixes a contradictory regression fixture discovered during independent source inspection: the YouTube `player_loc` success case omitted the thumbnail now required by `buildVideoSitemapEntry`, so it would be filtered to null. The fixture now includes a safe HTTPS thumbnail and asserts it; the XML page-URL assertion also expects escaped quotes.
 
@@ -94,7 +95,7 @@ Large-scale licensed content ingestion, richer third-party partner integrations,
 
 ## Release protection
 
-PR #9 stays open and unmerged; issue #13 stays open with no boxes checked in this session. No explicit media was uploaded, no paid service purchased, no production merge/domain change performed, and no Neon record was published. Latest application source correction `8c55ef9` is deployed in the current READY Preview (via docs-only descendant `0ea438c`); exact-head CI workflow runs were not returned, so source-level test execution remains unproven. Preview remains noindex. Preview remains noindex.
+PR #9 stays open and unmerged; issue #13 stays open with no boxes checked in this session. No explicit media was uploaded, no paid service purchased, no production merge/domain change performed, and no Neon record was published. Latest application acceptance SHA is `dac7d0a` on READY `dpl_7vpspe…` with fresh exact-SHA suite + hardened browser audit evidence. Preview remains noindex.
 
 
 ## Latest acceptance-tooling change — 2026-12-05
@@ -103,9 +104,41 @@ Application QA commit `dac7d0a13b2e9e77122e539a87796cb995a9d2dc` hardens `script
 
 **Deployment:** Vercel Preview `dpl_7vpspeWynUNkvLUNRY3n73YyLGSF` is READY for exact application commit `dac7d0a`: https://callum-project-1cu2we868-personalstock12-gmailcoms-projects.vercel.app
 
-**Not yet verified on this exact commit:** no exact-SHA test result or fresh browser screenshot artifact was found in the latest Cursor/PR progress. The earlier 15/15 focused, 92/92 Vitest, TypeScript/ESLint/build and HTTP 200 results belong to `8c55ef9` and its docs-only descendant, not `dac7d0a`. The prior 28-screenshot / 17/17 report belongs to `9f9208c`; it is not current-head acceptance. A direct preview open from this session was inaccessible, so no new HTTP result or visual inspection is claimed.
+### Exact-SHA verification on `dac7d0a` (fresh; not reused)
 
-Required next verification: run `node --check scripts/browser-ui-audit.mjs`, ESLint, focused and full tests, typecheck and production build on exact `dac7d0a`; deploy/target its READY preview; run the hardened audit with the authorized Vercel share URL; attach raw JSON and PNG screenshots; separately report loaded media duration, displayed seconds and JSON-LD seconds. Any unavailable/failed media must remain a failed acceptance result, not a pass.
+Clean detached worktree + `npm ci`:
+
+| Check | Result |
+| --- | --- |
+| `node --check scripts/browser-ui-audit.mjs` | **PASS** |
+| `npx eslint scripts/browser-ui-audit.mjs` | **PASS** (0 problems) |
+| focused `video-sitemap-media.test.ts` | **15/15** |
+| full `npm test` | **92/92** |
+| `npx tsc --noEmit` | **PASS** |
+| `npm run build` | **PASS** |
+
+### Hardened browser audit vs READY `dpl_7vpspe…` (share-auth; not blocked)
+
+Exit **0** — `PASS acceptance audit`. Fresh JSON + **28** PNGs under `/cursor/stores/self/media/mvp-finish/acceptance/browser-ui-audit-dac7d0a/`. Raw log: `app-verify-dac7d0a/browser-ui-audit-raw.txt`.
+
+| Viewport | Routes | Console | Images | Overflow | video-amber duration |
+| --- | --- | --- | --- | --- | --- |
+| 390 / 768 / 1440 / 1920 | all 7 routes **200** each | **0** | **0** | **0** | media **4s** / visible **4** (`0:04`) / JSON-LD **4** (`PT0M4S`) — match |
+
+Watch 4 keyboard: Space/Enter toggles Loop `aria-pressed` (**PASS**). Demo media loaded successfully — **no fixture fix required**.
+
+**Failure-path proof:** blocking demo media on `/video/amber-room-study` → metadata/media error → **exit 1** (`prove-media-timeout-fail.txt`).
+
+### Fresh HTTP on same READY preview
+
+| Path | Status | Notes |
+| --- | --- | --- |
+| `/` | 200 | `x-robots-tag: noindex`; meta `noindex, nofollow` |
+| `/robots.txt` | 200 | `Disallow: /` + noindex |
+| `/sitemap.xml` | 200 | 13 preview-host locs; no `/media/demo`; no amber video locs |
+| `/video-sitemap.xml` | 200 | successful empty urlset; `Cache-Control: public, max-age=3600`; noindex |
+
+Evidence: `/cursor/stores/self/media/mvp-finish/acceptance/app-verify-dac7d0a/` (`acceptance-summary-dac7d0a.json`, `http-dac7d0a-dpl_7vpspe.json`, duration/route matrices).
 
 Preview remains noindex; issue #13 remains unchecked; PR #9 remains open and unmerged. Neon publishing remains STOPPED_BEFORE_PUBLISH pending owner-authorized non-explicit media, verifiable rights/license provenance, performer consent and appropriate age evidence, plus explicit reversible Preview publish/unpublish authorization. No production or domain change, paid purchase, explicit media upload or publishing is authorized.
 
