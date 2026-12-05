@@ -193,3 +193,25 @@ This section supersedes older PR-head and deployment pointers above where they c
 ### Next action / owner dependencies
 
 The engineering acceptance evidence on application SHA `dac7d0a` is substantially complete. The highest-impact remaining workflow is the real Neon rights-review → publish → search/canonical/video-sitemap → unpublish journey, but it must not be attempted until the owner supplies an authorized non-explicit test asset and thumbnail, verifiable rights/license provenance, performer consent/release and appropriate age-verification evidence, plus explicit authorization for one reversible Preview publish/unpublish test. Separately obtain written adult-compatible hosting approval (review Vercel AUP before any explicit hosting), final VELAFOUR brand/trademark/domain clearance, and partner advertising permission if that feature is to be enabled. No production merge, domain change, paid purchase, explicit upload or publishing is authorized.
+
+---
+
+## Live deployment reconciliation — 2026-12-06 01:41 PKT
+
+This section supersedes earlier deployment pointers above where they conflict. GitHub and Vercel records were queried in this run.
+
+- **PR #9:** OPEN, unmerged; branch `cursor/velafour-design-implementation-8094`; current head `820ef3fb7e291c1592b3aa175ef7be1791bba1e4`.
+- **Latest exact-head Preview:** Vercel deployment `dpl_8H7StgUgMRdJouqP34BzasGUbkJh`, state **READY**, URL https://callum-project-ijg27z321-personalstock12-gmailcoms-projects.vercel.app . It was created from exact GitHub SHA `820ef3f`.
+- **Application code delta since the tested application SHA:** GitHub compare `dac7d0a...820ef3f` reports 4 commits ahead, 0 behind, and exactly one changed file: `docs/MVP-CLIENT-HANDOVER.md` (99 additions, 13 deletions). Thus the application source remains byte-for-byte unchanged from tested application SHA `dac7d0a13b2e9e77122e539a87796cb995a9d2dc`; its READY Preview is `dpl_7vpspeWynUNkvLUNRY3n73YyLGSF` at https://callum-project-1cu2we868-personalstock12-gmailcoms-projects.vercel.app .
+- **Current PR reviews:** four submissions, all `COMMENTED`; no formal `APPROVED` review. PR remains unmerged.
+- **Issue #13:** OPEN; all release checkboxes remain unchecked. The current issue body still requires the full rights-reviewed publish journey and visual evidence; no checklist state was changed.
+- **Cursor progress:** the latest exact application acceptance report remains the 2026-12-05 report on `dac7d0a` recorded above. No newer Cursor completion report was present in the PR timeline at this reconciliation.
+- **Vercel project configuration:** project `callum-project` reports `live: false`; no production deployment is identified by the project record. Password protection and SSO protection are disabled. Treat every Preview as publicly reachable: keep it synthetic/non-explicit, noindex, and never place credentials, identity documents, or rights evidence there.
+- **Desktop Commander:** `DESKTOP-1VQGLIP` remains OFFLINE (last seen approximately 92 hours earlier). The connected browser extension could not be used because this session lacked its originating browser context; no new independent visual or HTTP pass is claimed.
+- **Neon:** no new authorization or publish audit evidence was available. Latest evidence remains `STOPPED_BEFORE_PUBLISH`; connectivity/admin/CSV/draft checks are historical reported passes, not proof of publish/unpublish.
+
+### Current safe next action
+
+No application-code change is justified solely to create activity: the tested app is unchanged since `dac7d0a`, and the latest PR commits are documentation-only. The next high-value technical test is still the real Neon rights-review → publish → search/canonical/video-sitemap → unpublish flow, but it must remain blocked until the owner supplies a rights-cleared non-explicit HTTPS test asset and thumbnail, securely verifiable rights/license + performer consent + appropriate age evidence, and explicit permission for one reversible Preview publish/unpublish test. Do not invent these records or use demo artwork as video rights evidence.
+
+The latest PR-head Preview is READY but has no password/SSO protection. No production merge, domain change, paid purchase, explicit media upload or publish was performed. Preview remains noindex.
