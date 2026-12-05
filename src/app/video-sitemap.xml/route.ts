@@ -1,16 +1,12 @@
 import { absoluteUrl } from "@/lib/site";
+import {
+  buildVideoSitemapEntry,
+  parseContentHostAllowlist,
+  renderVideoSitemapXml,
+} from "@/lib/video-sitemap-media";
 import { listIndexableVideosResult } from "@/lib/videos";
 
 export const dynamic = "force-dynamic";
-
-function escapeXml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
 
 export async function GET() {
   // Never turn a database outage or missing configuration into a valid but
@@ -29,31 +25,14 @@ export async function GET() {
     });
   }
 
-  const videos = result.data;
-  const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-${videos
-  .map((video) => {
-    const loc = absoluteUrl(`/video/${video.slug}`);
-    const thumb = video.thumbnailUrl ? absoluteUrl(video.thumbnailUrl) : "";
-    const desc = escapeXml(video.description || video.title);
-    const title = escapeXml(video.title);
-    return `  <url>
-    <loc>${loc}</loc>
-    <video:video>
-      <video:thumbnail_loc>${thumb}</video:thumbnail_loc>
-      <video:title>${title}</video:title>
-      <video:description>${desc}</video:description>
-      ${video.durationSeconds ? `<video:duration>${video.durationSeconds}</video:duration>` : ""}
-      ${video.publishedAt ? `<video:publication_date>${video.publishedAt.toISOString()}</video:publication_date>` : ""}
-      <video:family_friendly>no</video:family_friendly>
-      <video:live>no</video:live>
-    </video:video>
-  </url>`;
-  })
-  .join("\n")}
-</urlset>`;
+  const allowlist = parseContentHostAllowlist();
+  const entries = result.data
+    .map((video) => buildVideoSitemapEntry(video, absoluteUrl, allowlist))
+    .filter((entry): entry is NonNullable<typeof entry> => entry != null);
+
+  // Successful empty XML is intentional when the catalog is demo-only or no
+  // row has an allowlisted content_loc / proven embed player_loc.
+  const body = renderVideoSitemapXml(entries);
 
   return new Response(body, {
     headers: {

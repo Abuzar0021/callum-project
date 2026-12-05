@@ -16,6 +16,7 @@ afterEach(() => {
   vi.resetModules();
   listCategoriesResult.mockReset();
   listIndexableVideosResult.mockReset();
+  delete process.env.VIDEO_SITEMAP_CONTENT_HOSTS;
 });
 
 describe("sitemap.ts failure vs empty success", () => {
@@ -97,7 +98,8 @@ describe("video-sitemap.xml failure vs empty success", () => {
     expect(body).not.toMatch(/Prisma|P1001|SQL/i);
   });
 
-  it("includes approved published non-demo videos and uses preview absolute URLs", async () => {
+  it("includes content_loc for allowlisted HTTPS MP4 and normalizes relative thumbnails", async () => {
+    process.env.VIDEO_SITEMAP_CONTENT_HOSTS = "cdn.example";
     listIndexableVideosResult.mockResolvedValue({
       status: "ok",
       data: [
@@ -119,7 +121,66 @@ describe("video-sitemap.xml failure vs empty success", () => {
     const body = await res.text();
     expect(body).toContain("https://preview-host.example/video/licensed-title");
     expect(body).toContain("<video:title>Licensed Title</video:title>");
+    expect(body).toContain(
+      "<video:content_loc>https://cdn.example/licensed.mp4</video:content_loc>",
+    );
+    expect(body).not.toContain("<video:player_loc>");
+    expect(body).toContain(
+      "<video:thumbnail_loc>https://preview-host.example/media/licensed/thumb.jpg</video:thumbnail_loc>",
+    );
     expect(body).not.toMatch(/lemon\.vercel\.app|media\/demo|amber-room/i);
+  });
+
+  it("filters rows lacking a locator when content-host allowlist is absent (fail closed)", async () => {
+    delete process.env.VIDEO_SITEMAP_CONTENT_HOSTS;
+    listIndexableVideosResult.mockResolvedValue({
+      status: "ok",
+      data: [
+        {
+          slug: "licensed-title",
+          title: "Licensed Title",
+          description: "Approved non-demo",
+          thumbnailUrl: "/media/licensed/thumb.jpg",
+          durationSeconds: 12,
+          publishedAt: new Date("2026-01-01T00:00:00.000Z"),
+          updatedAt: new Date("2026-01-02T00:00:00.000Z"),
+          streamUrl: "https://cdn.example/licensed.mp4",
+        },
+      ],
+    });
+    const { GET } = await import("@/app/video-sitemap.xml/route");
+    const res = await GET();
+    expect(res.status).toBe(200);
+    const body = await res.text();
+    expect(body).toContain("<urlset");
+    expect(body).not.toContain("<url>");
+    expect(body).not.toContain("content_loc");
+  });
+
+  it("emits player_loc for proven YouTube embeds without inventing content_loc", async () => {
+    process.env.VIDEO_SITEMAP_CONTENT_HOSTS = "cdn.example";
+    listIndexableVideosResult.mockResolvedValue({
+      status: "ok",
+      data: [
+        {
+          slug: "yt-title",
+          title: "YT Title",
+          description: "Supported embed",
+          thumbnailUrl: "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
+          durationSeconds: 8,
+          publishedAt: new Date("2026-01-01T00:00:00.000Z"),
+          updatedAt: new Date("2026-01-02T00:00:00.000Z"),
+          streamUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        },
+      ],
+    });
+    const { GET } = await import("@/app/video-sitemap.xml/route");
+    const res = await GET();
+    expect(res.status).toBe(200);
+    const body = await res.text();
+    expect(body).toContain("<video:player_loc>");
+    expect(body).toContain("youtube.com/embed/dQw4w9WgXcQ");
+    expect(body).not.toContain("<video:content_loc>");
   });
 
   it("returns sanitized 503 + no-store + noindex on configured DB error", async () => {
