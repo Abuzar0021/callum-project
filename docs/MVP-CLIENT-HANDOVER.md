@@ -283,3 +283,12 @@ These test and HTTP results are **Cursor-reported evidence**; this run independe
 - Adult-compatible hosting/Vercel AUP determination, legally sufficient age verification, performer rights/consent, brand/domain clearance, and partner/Search Console/Semrush credentials require external approval or access.
 
 Issue #13 remains open and unchecked; PR #9 remains open and unmerged. Staging remains noindex. No production merge, domain/environment changes, paid services, explicit uploads, or database writes were made.
+
+
+### Environment configuration audit — 2026-12-05 11:22 PKT
+
+Vercel project environment-variable **metadata only** was inspected with decryption disabled. The Neon integration provisions `DATABASE_URL`, `POSTGRES_PRISMA_URL`, `POSTGRES_URL`, `POSTGRES_URL_NON_POOLING`, and `NEON_PROJECT_ID` for Preview and Production. Admin bootstrap keys are present as secret/encrypted entries. No secret values were requested or exposed.
+
+The `VIDEO_SITEMAP_CONTENT_HOSTS` key is **not present** in the listed project variables. This is safe/fail-closed today: the demo-only video sitemap remains empty. Before adding real indexable videos, configure only a media hostname that has been approved for the project and verified to serve licensed media over HTTPS; do not add an arbitrary CDN host merely to make the sitemap non-empty.
+
+Neon environment provisioning confirms integration configuration exists; it does **not** by itself prove the release-gate create/review/publish/search/unpublish workflow. No database reads/writes were executed directly in this audit.
