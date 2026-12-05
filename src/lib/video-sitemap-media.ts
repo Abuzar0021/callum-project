@@ -124,7 +124,7 @@ export type VideoSitemapMediaInput = {
 
 export type VideoSitemapEntry = {
   pageUrl: string;
-  thumbnailLoc: string | null;
+  thumbnailLoc: string;
   title: string;
   description: string;
   contentLoc: string | null;
@@ -144,11 +144,15 @@ export function buildVideoSitemapEntry(
 ): VideoSitemapEntry | null {
   const contentLoc = resolveContentLoc(video.streamUrl, allowlist);
   const playerLoc = resolvePlayerLoc(video.streamUrl);
+  const thumbnailLoc = resolveThumbnailLoc(video.thumbnailUrl, absoluteUrl);
+  // Google requires a fetchable video thumbnail for every video-sitemap entry.
+  // Fail closed rather than emit a technically incomplete <video:video> block.
   if (!contentLoc && !playerLoc) return null;
+  if (!thumbnailLoc) return null;
 
   return {
     pageUrl: absoluteUrl(`/video/${video.slug}`),
-    thumbnailLoc: resolveThumbnailLoc(video.thumbnailUrl, absoluteUrl),
+    thumbnailLoc,
     title: video.title,
     description: video.description || video.title,
     contentLoc,
