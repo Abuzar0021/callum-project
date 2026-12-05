@@ -1,5 +1,8 @@
 # Callum MVP — client handover (authoritative)
 
+> **Live reconciliation — 2026-12-05 13:13 PKT:** PR #9 head is `63347f18d081c49ee8a4cee56fa258e00c183e43` (documentation/audit commit). The latest Vercel Preview for that exact head is READY: [open preview](https://callum-project-l6bhylmgz-personalstock12-gmailcoms-projects.vercel.app), deployment `dpl_GfApBXPFVL2jGL2FxTGUi9qC43pr`. This is a documentation/audit deployment; the latest verified application-code revision remains `5bde2046b3bf0c205268c55b904a2b636d11fcae` at `dpl_62crcP4cZvkGoiLKbXS4aKwmUjqL`. Do not describe the older `06ee726` audit script as the current PR head. Issue #13 remains open and unchecked; PR #9 remains unmerged. Neon audit stopped before publish because owner-cleared test media and rights/consent/age evidence were not supplied. Desktop Commander is offline; no new screenshots were captured in this run.
+
+
 **Date:** 2026-12-04  
 **Issue:** [#13](https://github.com/Abuzar0021/callum-project/issues/13) release gate — **keep open**; agent cannot mark checkboxes (`issues:write` 403)  
 **PR:** [#9](https://github.com/Abuzar0021/callum-project/pull/9) only — **do not merge** to main without owner approval  
