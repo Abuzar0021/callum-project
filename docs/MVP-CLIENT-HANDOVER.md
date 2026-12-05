@@ -142,3 +142,34 @@ Evidence: `/cursor/stores/self/media/mvp-finish/acceptance/app-verify-dac7d0a/` 
 
 Preview remains noindex; issue #13 remains unchecked; PR #9 remains open and unmerged. Neon publishing remains STOPPED_BEFORE_PUBLISH pending owner-authorized non-explicit media, verifiable rights/license provenance, performer consent and appropriate age evidence, plus explicit reversible Preview publish/unpublish authorization. No production or domain change, paid purchase, explicit media upload or publishing is authorized.
 
+
+
+---
+
+## Authoritative reconciliation — 2026-12-05 23:16 PKT
+
+This section supersedes any older deployment/evidence statements above where they conflict. Live GitHub/Vercel API state was re-read for this reconciliation.
+
+- **Current PR #9 head:** `55062ecd8c239c430459c47f213ed12decc845bd` (docs-only evidence stamp); PR remains OPEN and unmerged.
+- **Current READY deployment for that exact PR head:** `dpl_8vW6MQA5P2RtaQ4XAGno4jR7y43Z`; URL https://callum-project-q42iu5bl1-personalstock12-gmailcoms-projects.vercel.app
+- **Application SHA under latest completed acceptance:** `dac7d0a13b2e9e77122e539a87796cb995a9d2dc`; READY deployment `dpl_7vpspeWynUNkvLUNRY3n73YyLGSF`; URL https://callum-project-1cu2we868-personalstock12-gmailcoms-projects.vercel.app. The current PR head adds handover evidence; application source is unchanged from the tested application SHA.
+- **Fresh Cursor report on exact `dac7d0a`:** clean detached worktree + `npm ci`; node syntax check PASS; ESLint PASS (0 problems); focused video-sitemap tests 15/15; full Vitest 92/92; TypeScript PASS; production build PASS.
+- **Hardened browser audit:** exit 0; 28 new screenshots across 390/768/1440/1920, seven routes each 200; zero console errors, broken images or horizontal overflow. Actual media duration 4 seconds, visible label 0:04 (4 seconds), VideoObject JSON-LD PT0M4S (4 seconds), matching at all four viewport sizes. Watch 4 Space/Enter Loop control passed. Deliberately blocked media path exited 1 as required. Cursor evidence paths: `/cursor/stores/self/media/mvp-finish/acceptance/browser-ui-audit-dac7d0a/` and `/cursor/stores/self/media/mvp-finish/acceptance/app-verify-dac7d0a/`; these paths are on the Cursor machine and were not independently mounted/visually inspected in this session.
+- **HTTP report from Cursor on the same READY application deployment:** GET `/`, `/robots.txt`, `/sitemap.xml`, `/video-sitemap.xml` each returned 200. Homepage and all preview routes remain noindex; robots disallows crawling; sitemap uses preview host and excludes demo media; video sitemap returns a valid empty urlset. This is Cursor-reported evidence, not an independent request from this session.
+- **GitHub Actions:** no workflow runs returned for current docs head `55062ecd`; local exact-SHA checks above are the recorded test evidence.
+- **Release gate:** issue #13 remains OPEN with every checkbox unchecked. PR #9 remains OPEN/unmerged. No approval review has been established.
+- **Neon:** latest recorded audit is still STOPPED_BEFORE_PUBLISH. Connectivity, safe repeat admin bootstrap, unauthenticated 401, keyword CSV validation/persistence and unpublished draft create/edit/delete were reported passing. The actual rights-review → publish → search/canonical/sitemap → unpublish journey has not been run.
+- **Current Preview deployment protection:** Vercel project has no password/SSO protection enabled. Do not place real adult content or sensitive evidence on this Preview; keep it synthetic/non-explicit and noindex.
+- **Desktop Commander:** `DESKTOP-1VQGLIP` is OFFLINE (last seen 90 hours ago). Browser extension context is unavailable in this session, so no independent visual screenshot inspection or live HTTP request is claimed.
+
+### Remaining release blockers
+
+1. Owner-authorized non-explicit HTTPS video and thumbnail for the reversible Preview publish test.
+2. Verifiable rights/license provenance, performer release/consent and appropriate age-verification evidence, provided securely (never commit identity documents or secrets).
+3. Explicit owner authorization for one reversible Preview publish/unpublish test.
+4. Written confirmation of adult-compatible hosting and media delivery; review Vercel AUP before any explicit material is hosted. Do not configure video-sitemap host allowlists until the media host is approved.
+5. Owner approval of VELAFOUR brand/trademark/domain and any partner advertising creative/placement.
+6. Independent visual review of the 28 screenshots and independent HTTP checks when a usable browser/desktop context is available.
+7. Separate owner/reviewer approval before production merge, domain change or public indexing.
+
+No issue #13 checkbox is checked by this reconciliation. No media was published, no production merge/domain change or paid purchase occurred. Preview remains noindex.
