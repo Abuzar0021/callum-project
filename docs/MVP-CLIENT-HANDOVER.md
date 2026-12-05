@@ -186,3 +186,28 @@ PR description labels the journey at `5523d1f` inherited PASS, but the formal ow
 PR #9 body also states the owner merged PR #14 at `44aa3b6`; confirm the base branch ancestry before duplicating its work. Do not re-merge #14 or change the production base/domain.
 
 **Release posture:** issue #13 remains open and all checkboxes remain unchanged; PR #9 remains open/unmerged; staging remains noindex. No production changes, domain changes, paid services, or explicit media uploads were made.
+
+
+---
+
+## Current automation audit — 2026-12-05 09:42 PKT
+
+**PR #9 head:** `f343bbcb3a7abc0308a83b94ab0cd564fd5d71a1` (documentation-only audit commit)  
+**Latest Vercel deployment:** `dpl_D7MprbCtLuxVmckx3nvRMWy1L6bV` — READY  
+**Exact preview:** https://callum-project-jai5t4g7m-personalstock12-gmailcoms-projects.vercel.app
+
+### Current source re-check
+
+Re-fetched `src/app/video-sitemap.xml/route.ts`, `src/lib/videos.ts`, `src/lib/sitemap-surfaces.test.ts`, and `prisma/schema.prisma` at the current PR branch. The latest PR head since the prior application revision is documentation-only; the video-sitemap implementation remains unchanged. The route still renders video title/description/thumbnail/duration/publication date but no `video:content_loc` or `video:player_loc`. The positive test fixture includes a stream URL but asserts no locator tag. Schema has only a generic `Video.streamUrl` field and no typed provider/media-kind field, so a generic stream URL cannot safely be classified as a direct file or embed.
+
+**Required application change remains outstanding:** add an explicit trusted-host + direct-file format policy (or a typed, verified provider/media-kind model) before emitting a locator; emit only `video:content_loc` for a validated direct file or `video:player_loc` for a specifically supported player. Omit rows with no valid locator. Normalize/validate thumbnail URLs and XML-escape every URL/text value, including page `loc`. Add tests that assert exactly one valid locator, rejection of unknown hosts/schemes/credentials/formats, and escaping. Preserve the currently correct successful empty video sitemap while only demos are published.
+
+### Deployment and access evidence
+
+Vercel API reports the current documentation commit deployment READY. This does not imply the unchanged application route has been corrected. Direct retrieval of the exact preview's `/robots.txt` and `/video-sitemap.xml` failed in this run; no live HTTP status/header/body assertion is claimed. Desktop Commander `DESKTOP-1VQGLIP` remains Offline (last seen 76 hours ago); no new responsive screenshots were captured. Existing screenshots and test counts for ancestor `bd2357f` remain historical, not current-head proof.
+
+### Release gate and review
+
+Issue #13 remains open with all checkboxes unchecked. PR #9 remains open/unmerged. The latest review submissions are historical COMMENTED reviews from 2026-11-30; no approval was found. PR body still describes a Neon journey at `5523d1f` as inherited PASS, but issue #13 and prior handover evidence require the actual credentials-backed Neon create → genuine moderation/rights review → publish → search/canonical/sitemap → unpublish audit. No Neon database connector/credentials were available in this run, so no database writes or legal-clearance claims were made.
+
+**Protection:** staging remains noindex; no production merge, domain/environment changes, explicit media uploads, or paid services were performed. External blockers remain licensed media/performer consent, lawful age verification, adult-compatible hosting approval, brand/domain clearance, and partner permissions.
