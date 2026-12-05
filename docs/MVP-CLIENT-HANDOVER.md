@@ -1,6 +1,6 @@
 # Callum MVP — client handover (authoritative)
 
-> **Live reconciliation — 2026-12-05:** PR #9 head is `9f9208cfa8b8563794472b43c1d90b4b69c1701a` (docs). READY preview: https://callum-project-r1c8fszt0-personalstock12-gmailcoms-projects.vercel.app (`dpl_FfPXnKN8smgjc2xVj4g8BDRC4a9T`). Latest verified application-code revision remains `5bde2046b3bf0c205268c55b904a2b636d11fcae` / `dpl_62crcP4…`. Neon publish half still blocked (no owner-cleared asset). Issue #13 unchecked; PR unmerged.
+> **Live reconciliation — 2026-12-05:** PR #9 head is `cddc802c26a63f099239352c27c7bace7bfcf2aa` (docs + browser-audit script). Browser UI audit ran against READY `dpl_FfPXnKN8smgjc2xVj4g8BDRC4a9T` / https://callum-project-r1c8fszt0-personalstock12-gmailcoms-projects.vercel.app (`9f9208c` tip). Latest verified application-code revision remains `5bde2046b3bf0c205268c55b904a2b636d11fcae` / `dpl_62crcP4…`. Neon publish half still blocked (no owner-cleared asset). Issue #13 unchecked; PR unmerged.
 
 **Date:** 2026-12-04  
 **Issue:** [#13](https://github.com/Abuzar0021/callum-project/issues/13) release gate — **keep open**; agent cannot mark checkboxes (`issues:write` 403)  
@@ -11,7 +11,8 @@
 
 | Role | SHA | Deployment | Preview URL |
 | --- | --- | --- | --- |
-| **Current PR head** (docs + browser-audit evidence stamp follows) | `9f9208cfa8b8563794472b43c1d90b4b69c1701a` | `dpl_FfPXnKN8smgjc2xVj4g8BDRC4a9T` READY | https://callum-project-r1c8fszt0-personalstock12-gmailcoms-projects.vercel.app |
+| **Current PR head** (browser-audit script + handover stamp) | `cddc802c26a63f099239352c27c7bace7bfcf2aa` | follows READY below | — |
+| Browser-audit target (docs tip audited) | `9f9208cfa8b8563794472b43c1d90b4b69c1701a` | `dpl_FfPXnKN8smgjc2xVj4g8BDRC4a9T` READY | https://callum-project-r1c8fszt0-personalstock12-gmailcoms-projects.vercel.app |
 | Prior docs head | `63347f18d081c49ee8a4cee56fa258e00c183e43` | `dpl_GfApBXPFVL2jGL2FxTGUi9qC43pr` READY | https://callum-project-l6bhylmgz-personalstock12-gmailcoms-projects.vercel.app |
 | Neon release-gate audit script | `06ee726c2e83c8360d7f3640ef7f855e195eb495` | oneshot `dpl_Fy2gAnSQbco2RaxVZg8oEV6rEu4r` | against `5bde204` preview |
 | **Verified application commit** (video-sitemap `content_loc` / `player_loc` allowlist policy) | `5bde2046b3bf0c205268c55b904a2b636d11fcae` | `dpl_62crcP4cZvkGoiLKbXS4aKwmUjqL` READY | https://callum-project-8x58fnivt-personalstock12-gmailcoms-projects.vercel.app |
