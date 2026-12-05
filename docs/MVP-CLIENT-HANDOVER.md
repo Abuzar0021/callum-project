@@ -9,7 +9,8 @@
 
 | Role | SHA | Deployment | Preview URL |
 | --- | --- | --- | --- |
-| **Current PR head (doc + e2e focus assertion stamp)** | `7c363d69524f4b451dbd9e6a875009224b0f304d` | (follows `bd2357f` READY) | — |
+| **Verified application commit** (video-sitemap `content_loc` / `player_loc` allowlist policy) | `5bde2046b3bf0c205268c55b904a2b636d11fcae` | `dpl_62crcP4cZvkGoiLKbXS4aKwmUjqL` READY | https://callum-project-8x58fnivt-personalstock12-gmailcoms-projects.vercel.app |
+| Prior doc tip (pre-locator fix) | `78bec85480e463d1b988eb714d2dd6c090ba606b` | `dpl_5pEbcb…` READY | docs-only ancestor |
 | **Verified application commit** (preview-origin + sitemap tests + empty SITE_URL fallback) | `bd2357f6acc056b60274431da2f7d30105bfb077` | `dpl_Bj7f4PzpbMYnQoyUgKejxBt3u5nW` READY | https://callum-project-j5aocnfhe-personalstock12-gmailcoms-projects.vercel.app |
 | Owner preview-origin source | `4641802c297952669417bf12a9a457db90e387d8` | (build failed: regex typo; fixed downstream) | — |
 | Owner preview-origin tests | `981bb69b2e431fc1baec52ddcbe7d2eddc44fe58` | — | — |
@@ -24,7 +25,35 @@
 
 Preview stays **noindex** / robots `Disallow: /`.
 
-## VERIFIED on application commit `bd2357f` / `dpl_Bj7f4Pz…` (2026-12-04)
+## VERIFIED on application commit `5bde204` / `dpl_62crcP4…` (2026-12-05)
+
+### Video sitemap locator policy (application change)
+
+- Env: `VIDEO_SITEMAP_CONTENT_HOSTS` (hostname-only, comma-separated). Documented in `.env.example`. **Fail closed** when unset/empty — no `content_loc`.
+- `content_loc`: HTTPS only, exact allowlisted hostname, pathname ends in `.mp4` / `.webm`; rejects HTTP, credentials, non-default ports, unknown hosts, unsupported extensions, relative paths.
+- `player_loc`: only when existing `parseExternalSource` proves YouTube/Vimeo; never inferred from a generic MP4 `streamUrl`.
+- Thumbnail: HTTPS absolute or safe relative path resolved against canonical origin.
+- XML-escape page `loc`, thumbnail, locator, title, description.
+- Rows without either locator are omitted; demo-only catalog still yields **successful empty** `<urlset>` (not 503).
+
+### Tests / build on this application commit
+
+| Check | Result |
+| --- | --- |
+| Focused locator + sitemap surface Vitest | **25/25** |
+| Full Vitest | **91/91** |
+| tsc / eslint (touched) / `npm run build` | **PASS** |
+| Playwright vs READY preview | **17/17** |
+| HTTP `/`, `/robots.txt`, `/sitemap.xml`, `/video-sitemap.xml` | `http-5bde204.json` — 200, noindex; robots `Disallow: /`; sitemap locs on preview host; video-sitemap empty urlset |
+
+### Live HTTP highlights (`dpl_62crcP4…`)
+
+- `/robots.txt` = `User-Agent: * Disallow: /` + `X-Robots-Tag: noindex`
+- `/sitemap.xml` = preview-host locs only (no production lemon / no `/media/demo` video locs)
+- `/video-sitemap.xml` = successful empty video set (demo catalog + absent content-host allowlist) — **not** a 503
+- Neon create→rights-review→publish→search/sitemap→unpublish remains **separately pending** (not re-run)
+
+## Historical VERIFIED on application commit `bd2357f` / `dpl_Bj7f4Pz…` (2026-12-04)
 
 ### Preview origin isolation
 
