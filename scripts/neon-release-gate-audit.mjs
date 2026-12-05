@@ -141,11 +141,44 @@ async function api(method, path, body) {
   return { status: res.status, json };
 }
 
+async function sweepStaleQa(prisma) {
+  // Best-effort cleanup of prior aborted QA Gate rows (exact label/slug prefixes only).
+  const staleVideos = await prisma.video.findMany({
+    where: {
+      OR: [
+        { slug: { startsWith: "keyword-draft-qa-gate-draft-" } },
+        { title: { startsWith: "QA Gate Draft " } },
+      ],
+    },
+    select: { id: true, slug: true },
+    take: 20,
+  });
+  for (const v of staleVideos) {
+    await prisma.videoKeyword.deleteMany({ where: { videoId: v.id } }).catch(() => {});
+    await prisma.publishQueueItem.deleteMany({ where: { videoId: v.id } }).catch(() => {});
+    await prisma.video.delete({ where: { id: v.id } }).catch(() => null);
+  }
+  const staleKeywords = await prisma.keyword.deleteMany({
+    where: {
+      OR: [
+        { label: { startsWith: "QA Gate CSV " } },
+        { label: { startsWith: "QA Gate Draft " } },
+      ],
+    },
+  });
+  step("sweep-stale-qa", {
+    videosRemoved: staleVideos.length,
+    keywordsRemoved: staleKeywords.count,
+    videoIds: staleVideos.map((v) => v.id),
+  });
+}
+
 async function inspectDb(prisma) {
   if (!process.env.DATABASE_URL?.trim()) {
     fail("db-configured", 0, { configured: false });
   }
   await prisma.$queryRaw`SELECT 1 AS ok`;
+  await sweepStaleQa(prisma);
 
   const [
     users,
@@ -365,19 +398,26 @@ async function verifyHttpApis(prisma) {
     created: draft.json.created,
   });
 
+  // Media fields are required by the editor schema. Attach labeled demo fixture
+  // paths for draft persistence only — never treat as rights-cleared publish media.
   const patch = await api("PATCH", `/api/admin/video/${videoId}`, {
     title: draftLabel,
     description:
       "Unpublished QA draft for Neon release-gate audit. No rights/consent claims. Not for publish.",
     seoTitle: `QA gate draft ${stamp}`.slice(0, 70),
     seoDescription: "Unpublished QA draft only.",
+    thumbnailUrl: "/media/demo/amber-room.svg",
+    posterUrl: "/media/demo/amber-room.svg",
+    streamUrl: "/media/demo/clips/amber-room.mp4",
   });
   if (patch.status !== 200 || !patch.json?.ok) {
+    await cleanupQa(prisma, { videoId, keywordId, csvKeywordId: persisted.id });
     fail("edit-draft-metadata", patch.status, patch.json);
   }
   step("edit-draft-metadata", {
     status: patch.status,
     moderationStatus: patch.json.video?.moderationStatus,
+    mediaNote: "demo fixture paths for draft schema only; not rights-cleared",
   });
 
   const allowPublish =
@@ -401,23 +441,36 @@ async function verifyHttpApis(prisma) {
     });
   } else {
     evidence.publishAttempted = true;
+    await cleanupQa(prisma, { videoId, keywordId, csvKeywordId: persisted.id });
     fail("publish-gate", 0, {
       error:
         "GATE flags set but automated publish still requires human-attached rights evidence path.",
     });
   }
 
-  await prisma.videoKeyword.deleteMany({ where: { videoId } }).catch(() => {});
-  await prisma.publishQueueItem.deleteMany({ where: { videoId } }).catch(() => {});
-  await prisma.video.delete({ where: { id: videoId } }).catch(() => null);
-  await prisma.keyword.delete({ where: { id: keywordId } }).catch(() => null);
-  await prisma.keyword.delete({ where: { id: persisted.id } }).catch(() => null);
-  const gone = await prisma.video.findUnique({ where: { id: videoId } });
+  await cleanupQa(prisma, { videoId, keywordId, csvKeywordId: persisted.id });
+}
+
+async function cleanupQa(prisma, { videoId, keywordId, csvKeywordId }) {
+  if (videoId) {
+    await prisma.videoKeyword.deleteMany({ where: { videoId } }).catch(() => {});
+    await prisma.publishQueueItem.deleteMany({ where: { videoId } }).catch(() => {});
+    await prisma.video.delete({ where: { id: videoId } }).catch(() => null);
+  }
+  if (keywordId) {
+    await prisma.keyword.delete({ where: { id: keywordId } }).catch(() => null);
+  }
+  if (csvKeywordId) {
+    await prisma.keyword.delete({ where: { id: csvKeywordId } }).catch(() => null);
+  }
+  const gone = videoId
+    ? await prisma.video.findUnique({ where: { id: videoId } })
+    : null;
   step("cleanup-qa-records", {
-    videoDeleted: !gone,
-    videoId,
-    keywordId,
-    csvKeywordId: persisted.id,
+    videoDeleted: videoId ? !gone : true,
+    videoId: videoId || null,
+    keywordId: keywordId || null,
+    csvKeywordId: csvKeywordId || null,
   });
 }
 
