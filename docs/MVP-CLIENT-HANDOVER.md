@@ -323,3 +323,60 @@ Vercel project environment-variable **metadata only** was inspected with decrypt
 The `VIDEO_SITEMAP_CONTENT_HOSTS` key is **not present** in the listed project variables. This is safe/fail-closed today: the demo-only video sitemap remains empty. Before adding real indexable videos, configure only a media hostname that has been approved for the project and verified to serve licensed media over HTTPS; do not add an arbitrary CDN host merely to make the sitemap non-empty.
 
 Neon environment provisioning confirms integration configuration exists; it does **not** by itself prove the release-gate create/review/publish/search/unpublish workflow. No database reads/writes were executed directly in this audit.
+
+---
+
+## Superseding release-gate update — 2026-12-05 12:10 PKT
+
+This update supersedes prior Neon-pending notes where they imply no Neon-backed QA was performed. Cursor completed a **Preview Neon integration audit** and stopped before rights clearance/publishing.
+
+### Current branch and preview
+
+- PR #9 remains open and unmerged; release issue #13 remains open and unchecked.
+- Latest PR-head documentation commit: `19e91ce62fc48d5273c9d6bdbd54d1a9941c9e5b`.
+- Latest Vercel Preview deployment for that head: `dpl_GRoeY7FDpheBFSHhUErbnJHUR1Tf` — **READY**.
+- Preview URL: https://callum-project-hk1b7uwzw-personalstock12-gmailcoms-projects.vercel.app
+- Video-sitemap application implementation remains `5bde2046b3bf0c205268c55b904a2b636d11fcae`, deployed READY as `dpl_62crcP4cZvkGoiLKbXS4aKwmUjqL`. The latest head adds documentation after that application SHA.
+
+### Video sitemap implementation and tests
+
+The application now uses `VIDEO_SITEMAP_CONTENT_HOSTS` as an exact HTTPS hostname allowlist for direct MP4/WebM `content_loc`; only parsed YouTube/Vimeo embeds may produce `player_loc`. Unsafe/unsupported/missing locators are omitted. Thumbnails are normalized and XML values escaped. The demo-only catalog correctly yields a successful empty video sitemap. Cursor reports 25/25 focused locator tests, 91/91 Vitest, TypeScript/ESLint/build PASS, Playwright 17/17 and an HTTP noindex smoke on application SHA `5bde204`. These are Cursor-reported results, not independent execution by this audit.
+
+### Preview Neon audit — STOPPED BEFORE PUBLISH
+
+Cursor reports the following against the Preview Neon integration, with secret values not retrieved or logged:
+
+- Database connection succeeded; seed state: **8 demo-published / 0 indexable non-demo**.
+- Admin repeat-seed preserved existing password hash and role (no reset).
+- Unauthenticated admin API request returned **401**.
+- Keyword CSV validation/import returned **400 / 200**, with database persistence verified.
+- A uniquely tagged unpublished QA draft was created, edited, and then the exact record was cleaned up.
+- Robots remained `Disallow: /` on staging.
+- Evidence file reported by Cursor: `/cursor/stores/self/media/mvp-finish/acceptance/neon-release-gate-audit-06ee726.json`.
+- Cursor notes: `/cursor/stores/self/internal/neon-release-gate-stopped-06ee726.md`.
+
+**The workflow deliberately stopped before rights review and publish.** The only seeded media is under `/media/demo`; it is not owner-cleared production/test media and cannot substantiate performer rights, consent or age verification. The separate `neon-publish-journey.mjs` script contains synthetic QA claim values and must not be treated as legal evidence or run as a real clearance test.
+
+### Exact owner-supplied artifact needed to complete publishing acceptance
+
+Provide all of the following through an authorized private project channel before a further Preview publish test:
+
+1. An HTTPS, non-explicit test video asset and thumbnail whose owner has explicitly authorized use for this Callum Preview acceptance.
+2. A rights/license provenance packet identifying the actual rights holder and permitted use.
+3. Performer/model release and consent documentation, with age verification evidence handled securely by the owner; do not put sensitive documents or personal data in GitHub comments or test logs.
+4. Explicit owner authorization to create, publish, search/index-test, unpublish and then delete one uniquely tagged Preview QA record.
+
+Until those materials exist, do not fabricate rights/consent/age fields, do not publish the demo seed, do not configure an arbitrary media CDN allowlist, and do not tick the publishing gate.
+
+### Independent verification limitations in this run
+
+- Vercel API confirms the latest PR-head deployment is READY; this is deployment status, not functional acceptance.
+- Attempts to retrieve the latest preview's `/robots.txt`, `/sitemap.xml`, and `/video-sitemap.xml` through the available browser retrieval service were inaccessible. No independent live HTTP status/header/body assertion is claimed here.
+- Desktop Commander `DESKTOP-1VQGLIP` is Offline (last seen about 79 hours ago); no fresh 390/768/1440/1920 screenshots were captured.
+- No production deployment, production environment/domain change, paid service, explicit media upload, or issue checkbox update was performed.
+
+### Remaining external business/legal approvals
+
+Licensed media and performer consent; legally adequate age verification and jurisdiction-specific review; written adult-compatible hosting approval (including Vercel AUP determination or alternative host); brand/trademark/domain clearance; any partner advertising/placement permissions; and Search Console/Semrush credentials where applicable.
+
+**Release posture:** Preview remains noindex; PR #9 remains unmerged; issue #13 remains open and unchecked. The technical Neon connectivity/admin/CSV/draft-cleanup subchecks are now evidenced by Cursor's Preview audit, but the rights-reviewed publish→search/canonical/sitemap→unpublish gate remains STOPPED BEFORE PUBLISH.
