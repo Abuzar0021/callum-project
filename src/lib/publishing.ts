@@ -9,6 +9,7 @@ import {
 } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { screenKeywordPhrase, slugifyKeyword } from "@/lib/prohibited-terms";
+import { isAllowedMediaReference } from "@/lib/admin-video-edit";
 
 export type ImportRow = {
   title: string;
@@ -156,6 +157,19 @@ export async function writeJobLog(opts: {
   });
 }
 
+/** Synthetic/demo fixture paths must never become publicly indexable. */
+export function isDemoFixtureMedia(url?: string | null): boolean {
+  if (!url) return false;
+  try {
+    const path = url.startsWith("http://") || url.startsWith("https://")
+      ? new URL(url).pathname
+      : url.split(/[?#]/, 1)[0];
+    return path === "/media/demo" || path.startsWith("/media/demo/");
+  } catch {
+    return /\/media\/demo(?:\/|$)/.test(url);
+  }
+}
+
 export function evaluatePublishEligibility(video: {
   title: string;
   moderationStatus: ModerationStatus;
@@ -164,6 +178,7 @@ export function evaluatePublishEligibility(video: {
   consentDocumented: boolean;
   seoTitle?: string | null;
   seoDescription?: string | null;
+  streamUrl?: string | null;
   source?: { isTrusted: boolean; authStatus: string; requiresCommercialAuth: boolean } | null;
 }) {
   const reasons: string[] = [];
@@ -183,6 +198,9 @@ export function evaluatePublishEligibility(video: {
   if (!video.seoTitle || !video.seoDescription) {
     reasons.push("SEO title and description are required.");
   }
+  if (!video.streamUrl || !isAllowedMediaReference(video.streamUrl)) {
+    reasons.push("A safe, playable media URL is required for video publication.");
+  }
   if (video.source?.requiresCommercialAuth && video.source.authStatus !== "AUTHORIZED") {
     reasons.push("Source connector requires commercial authorization before live publish.");
   }
@@ -191,6 +209,128 @@ export function evaluatePublishEligibility(video: {
   }
 
   return { ok: reasons.length === 0, reasons } satisfies EligibilityResult;
+}
+
+/**
+ * Clear isDemo only after explicit admin attestation + full rights/consent gates.
+ * CSV/keyword imports always create isDemo=true; this is the only safe promotion path.
+ * Demo fixture media can never be promoted (stays noindex / out of sitemaps).
+ */
+export function evaluateDemoPromotion(
+  video: {
+    isDemo: boolean;
+    title: string;
+    moderationStatus: ModerationStatus;
+    rightsStatus: RightsStatus;
+    ageVerifiedClaim: boolean;
+    consentDocumented: boolean;
+    seoTitle?: string | null;
+    seoDescription?: string | null;
+    streamUrl?: string | null;
+    thumbnailUrl?: string | null;
+    posterUrl?: string | null;
+    rightsNotes?: string | null;
+    source?: {
+      isTrusted: boolean;
+      isDemo: boolean;
+      authStatus: string;
+      requiresCommercialAuth: boolean;
+    } | null;
+  },
+  attestation: {
+    sourceReviewed: boolean;
+    licenseReviewed: boolean;
+    consentReviewed: boolean;
+    notes?: string;
+  },
+): EligibilityResult {
+  const reasons: string[] = [];
+
+  if (!video.isDemo) {
+    reasons.push("Title is already marked non-demo.");
+    return { ok: false, reasons };
+  }
+
+  const eligibility = evaluatePublishEligibility(video);
+  reasons.push(...eligibility.reasons);
+
+  if (!attestation.sourceReviewed) {
+    reasons.push("Admin must attest that the source was reviewed.");
+  }
+  if (!attestation.licenseReviewed) {
+    reasons.push("Admin must attest that license/rights were reviewed.");
+  }
+  if (!attestation.consentReviewed) {
+    reasons.push("Admin must attest that consent records were reviewed.");
+  }
+  if (!attestation.notes || attestation.notes.trim().length < 12) {
+    reasons.push("Promotion notes are required (explicit review rationale).");
+  }
+  if (!video.rightsNotes || video.rightsNotes.trim().length < 8) {
+    reasons.push("Rights notes must be recorded on the title before promotion.");
+  }
+  if (!video.source) {
+    reasons.push("A source record is required before clearing the demo flag.");
+  } else if (video.source.authStatus !== "AUTHORIZED" && video.source.requiresCommercialAuth) {
+    reasons.push("Source connector is not authorized.");
+  }
+  if (
+    isDemoFixtureMedia(video.streamUrl) ||
+    isDemoFixtureMedia(video.thumbnailUrl) ||
+    isDemoFixtureMedia(video.posterUrl)
+  ) {
+    reasons.push(
+      "Demo fixture media (/media/demo) cannot be promoted to indexable/public catalog media.",
+    );
+  }
+
+  return { ok: reasons.length === 0, reasons } satisfies EligibilityResult;
+}
+
+export async function promoteFromDemo(opts: {
+  videoId: string;
+  sourceReviewed: boolean;
+  licenseReviewed: boolean;
+  consentReviewed: boolean;
+  notes: string;
+  actor?: string;
+}) {
+  const video = await prisma.video.findUnique({
+    where: { id: opts.videoId },
+    include: { source: true },
+  });
+  if (!video) throw new Error("Video not found");
+
+  const decision = evaluateDemoPromotion(video, {
+    sourceReviewed: opts.sourceReviewed,
+    licenseReviewed: opts.licenseReviewed,
+    consentReviewed: opts.consentReviewed,
+    notes: opts.notes,
+  });
+  if (!decision.ok) {
+    await writeJobLog({
+      jobType: "demo.promote.blocked",
+      message: `Blocked demo promotion for ${video.slug}: ${decision.reasons.join(" ")}`,
+      meta: { videoId: video.id, reasons: decision.reasons },
+    });
+    throw new Error(`Promotion blocked: ${decision.reasons.join(" ")}`);
+  }
+
+  const updated = await prisma.video.update({
+    where: { id: video.id },
+    data: {
+      isDemo: false,
+      rightsNotes: `${video.rightsNotes || ""}\nPromoted from demo by ${opts.actor || "admin"}: ${opts.notes.trim()}`.trim(),
+    },
+  });
+
+  await writeJobLog({
+    jobType: "demo.promote",
+    message: `Cleared isDemo for ${video.slug} after source/license/consent review.`,
+    meta: { videoId: video.id, actor: opts.actor || "admin" },
+  });
+
+  return { video: updated, decision };
 }
 
 async function ensureUniqueSlug(base: string) {
@@ -536,6 +676,46 @@ export async function publishQueueItem(queueItemId: string, actor = "admin") {
   });
 
   return { already: false, item };
+}
+
+export async function unpublishVideo(videoId: string, actor = "admin") {
+  const video = await prisma.video.findUnique({ where: { id: videoId } });
+  if (!video) throw new Error("Video not found");
+  if (video.publishStatus !== "PUBLISHED") {
+    return { already: true as const, video };
+  }
+
+  await prisma.$transaction([
+    prisma.video.update({
+      where: { id: videoId },
+      data: {
+        publishStatus: "UNPUBLISHED",
+      },
+    }),
+    prisma.publishQueueItem.updateMany({
+      where: { videoId, status: "PUBLISHED" },
+      data: {
+        status: "UNPUBLISHED",
+        eligibilityNotes: `Unpublished by ${actor}`,
+      },
+    }),
+  ]);
+
+  const publishedCount = await prisma.video.count({ where: { publishStatus: "PUBLISHED" } });
+  await prisma.sitemapRefresh.create({
+    data: {
+      triggeredBy: actor,
+      videoCount: publishedCount,
+      note: `Sitemap refresh after unpublishing ${video.slug}`,
+    },
+  });
+
+  await writeJobLog({
+    jobType: "publish.unpublish",
+    message: `Unpublished ${video.slug}. Public catalog and sitemap eligibility removed.`,
+  });
+
+  return { already: false as const, video };
 }
 
 export async function runDueScheduledPublishes(actor = "scheduler") {

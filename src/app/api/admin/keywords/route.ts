@@ -12,6 +12,7 @@ import {
   upsertKeywordFromPhrase,
 } from "@/lib/keywords";
 import { lookupKeywordMetrics, getSemrushMode } from "@/lib/semrush";
+import { keywordDraftFields } from "@/lib/keyword-drafts";
 
 export async function GET(request: Request) {
   const session = await requireAdmin();
@@ -126,6 +127,50 @@ export async function POST(request: Request) {
       });
       await detectDuplicates(parsed.data.countryCode || "us");
       return NextResponse.json({ ok: true, keyword: result.keyword, message: result.metricsMessage });
+    }
+
+    if (action === "create-draft") {
+      const parsed = z.object({ id: z.string().min(1) }).safeParse(body);
+      if (!parsed.success) {
+        return NextResponse.json({ error: "Keyword ID required" }, { status: 400 });
+      }
+      const keyword = await prisma.keyword.findUnique({ where: { id: parsed.data.id } });
+      if (!keyword) return NextResponse.json({ error: "Keyword not found" }, { status: 404 });
+      let fields;
+      try {
+        fields = keywordDraftFields(keyword);
+      } catch (error) {
+        return NextResponse.json({
+          error: error instanceof Error ? error.message : "Keyword is not eligible"
+        }, { status: 409 });
+      }
+      const existing = await prisma.video.findUnique({
+        where: { slug: fields.slug },
+        include: { keywords: true },
+      });
+      if (existing && !existing.keywords.some((v) => v.keywordId === keyword.id)) {
+        return NextResponse.json(
+          { error: "Another record already uses this content slug" },
+          { status: 409 },
+        );
+      }
+      // Idempotent: never overwrite a draft that has already been edited.
+      const video = await prisma.video.upsert({
+        where: { slug: fields.slug },
+        create: fields,
+        update: {},
+      });
+      await prisma.videoKeyword.upsert({
+        where: { videoId_keywordId: { videoId: video.id, keywordId: keyword.id } },
+        create: { videoId: video.id, keywordId: keyword.id },
+        update: {},
+      });
+      return NextResponse.json({
+        ok: true,
+        created: !existing,
+        draft: { id: video.id, slug: video.slug, title: video.title },
+        message: existing ? "Existing editorial draft opened." : "Draft created for editorial review.",
+      });
     }
 
     if (action === "detect-duplicates") {

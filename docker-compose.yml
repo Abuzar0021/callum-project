@@ -25,8 +25,9 @@ services:
       DATABASE_URL: postgresql://callum:callum_dev@db:5432/callum_dev?schema=public
       AUTH_SECRET: ${AUTH_SECRET:-change-me-in-compose}
       SITE_URL: ${SITE_URL:-http://localhost:3000}
-      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@callum.local}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ChangeMeNow1!}
+      # Require explicit admin secrets — no insecure compose defaults.
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
     depends_on:
       db:
         condition: service_healthy

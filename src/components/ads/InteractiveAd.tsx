@@ -71,10 +71,16 @@ export function InteractiveAd({
       aria-label={ad.name}
     >
       <div className="interactive-ad-top">
-        <span className="demo-badge">Demo ad</span>
-        <span className="type-meta" style={{ textTransform: "none", letterSpacing: 0 }}>
-          {ad.partnerName || "Partner"}
-        </span>
+        <span className="demo-badge">Sponsored</span>
+        {ad.isDemo !== false ? (
+          <span className="type-meta" style={{ textTransform: "none", letterSpacing: 0 }}>
+            Demo placement — not a live partner buy
+          </span>
+        ) : (
+          <span className="type-meta" style={{ textTransform: "none", letterSpacing: 0 }}>
+            {ad.partnerName || "Partner"}
+          </span>
+        )}
       </div>
 
       <h3 className="interactive-ad-headline">{ad.headline || ad.name}</h3>

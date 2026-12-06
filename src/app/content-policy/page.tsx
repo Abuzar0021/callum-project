@@ -62,8 +62,7 @@ export default function ContentPolicyPage() {
       <p className="type-body">
         Callum does not scrape protected sources. Demo content is synthetic and labeled.
         CSV/manual connectors are demo-authorized. Reddit remains a stub pending commercial
-        authorization. Candy.ai creatives remain demo placeholders until approved assets
-        exist.
+        authorization. Partner creatives remain labeled demos until approved assets exist.
       </p>
     </div>
   );

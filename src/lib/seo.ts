@@ -6,13 +6,23 @@ export function pageMetadata(opts: {
   description: string;
   path: string;
   noIndex?: boolean;
+  /** Skip the root layout `%s | Callum` template (use when title already includes the brand). */
+  absoluteTitle?: boolean;
 }): Metadata {
   const url = absoluteUrl(opts.path);
+  const previewEnv = process.env.VERCEL_ENV !== "production";
+  // Preview defaults to noindex unless a caller explicitly passes noIndex: false.
+  const noIndex = opts.noIndex ?? previewEnv;
+  const titleAlreadyBranded =
+    opts.absoluteTitle ||
+    opts.title === siteConfig.name ||
+    opts.title.includes(`| ${siteConfig.name}`) ||
+    opts.title.startsWith(`${siteConfig.name} |`);
   return {
-    title: opts.title,
+    title: titleAlreadyBranded ? { absolute: opts.title } : opts.title,
     description: opts.description,
     alternates: { canonical: url },
-    robots: opts.noIndex
+    robots: noIndex
       ? { index: false, follow: false }
       : { index: true, follow: true },
     openGraph: {
@@ -43,12 +53,20 @@ export function videoJsonLd(video: {
   description?: string | null;
   slug: string;
   thumbnailUrl?: string | null;
+  streamUrl?: string | null;
   publishedAt?: Date | null;
   durationSeconds?: number | null;
 }) {
   const duration =
     video.durationSeconds && video.durationSeconds > 0
       ? `PT${Math.floor(video.durationSeconds / 60)}M${video.durationSeconds % 60}S`
+      : undefined;
+
+  const stream = video.streamUrl?.trim();
+  const directMedia =
+    stream && (stream.startsWith("/") || stream.startsWith("https://"))
+      && /\.(mp4|webm|ogv)(?:[?#]|$)/i.test(stream)
+      ? (stream.startsWith("/") ? absoluteUrl(stream) : stream)
       : undefined;
 
   return {
@@ -61,8 +79,8 @@ export function videoJsonLd(video: {
       : undefined,
     uploadDate: video.publishedAt?.toISOString(),
     duration,
-    contentUrl: absoluteUrl(`/video/${video.slug}`),
-    embedUrl: absoluteUrl(`/video/${video.slug}`),
+    contentUrl: directMedia,
+    // No embedUrl: a normal video-detail page is not an iframe player.
     isFamilyFriendly: false,
   };
 }

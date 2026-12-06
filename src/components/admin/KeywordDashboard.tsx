@@ -393,6 +393,20 @@ export function KeywordDashboard({
                     >
                       Enrich
                     </button>
+                    <button
+                      type="button"
+                      className="grid-ctrl pressable"
+                      disabled={busy || kw.reviewStatus !== "APPROVED" || kw.prohibitedHit || kw.isDuplicate}
+                      title="Create an unpublished draft requiring independent rights and moderation review"
+                      onClick={async () => {
+                        const result = await api({ action: "create-draft", id: kw.id });
+                        if (result?.draft?.id) {
+                          router.push("/admin/video/" + encodeURIComponent(result.draft.id) + "/edit");
+                        }
+                      }}
+                    >
+                      Create / edit draft
+                    </button>
                     <label className="kw-link-label">
                       Link video
                       <select

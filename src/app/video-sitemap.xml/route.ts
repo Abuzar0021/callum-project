@@ -1,54 +1,44 @@
 import { absoluteUrl } from "@/lib/site";
-import { listPublishedVideos } from "@/lib/videos";
+import {
+  buildVideoSitemapEntry,
+  parseContentHostAllowlist,
+  renderVideoSitemapXml,
+} from "@/lib/video-sitemap-media";
+import { listIndexableVideosResult } from "@/lib/videos";
 
 export const dynamic = "force-dynamic";
 
-function escapeXml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
-
 export async function GET() {
-  let videos: Awaited<ReturnType<typeof listPublishedVideos>> = [];
-  try {
-    videos = await listPublishedVideos({ take: 500 });
-  } catch {
-    videos = [];
+  // Never turn a database outage or missing configuration into a valid but
+  // misleading empty video sitemap. Demo/draft/unapproved media is excluded
+  // in the database query itself.
+  const result = await listIndexableVideosResult({ take: 500 });
+
+  if (result.status !== "ok") {
+    return new Response("Video sitemap temporarily unavailable", {
+      status: 503,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, nofollow",
+      },
+    });
   }
 
-  const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-${videos
-  .map((v) => {
-    const loc = absoluteUrl(`/video/${v.slug}`);
-    const thumb = v.thumbnailUrl ? absoluteUrl(v.thumbnailUrl) : "";
-    const desc = escapeXml(v.description || v.title);
-    const title = escapeXml(v.title);
-    return `  <url>
-    <loc>${loc}</loc>
-    <video:video>
-      <video:thumbnail_loc>${thumb}</video:thumbnail_loc>
-      <video:title>${title}</video:title>
-      <video:description>${desc}</video:description>
-      ${v.durationSeconds ? `<video:duration>${v.durationSeconds}</video:duration>` : ""}
-      ${v.publishedAt ? `<video:publication_date>${v.publishedAt.toISOString()}</video:publication_date>` : ""}
-      <video:family_friendly>no</video:family_friendly>
-      <video:live>no</video:live>
-    </video:video>
-  </url>`;
-  })
-  .join("\n")}
-</urlset>`;
+  const allowlist = parseContentHostAllowlist();
+  const entries = result.data
+    .map((video) => buildVideoSitemapEntry(video, absoluteUrl, allowlist))
+    .filter((entry): entry is NonNullable<typeof entry> => entry != null);
+
+  // Successful empty XML is intentional when the catalog is demo-only or no
+  // row has an allowlisted content_loc / proven embed player_loc.
+  const body = renderVideoSitemapXml(entries);
 
   return new Response(body, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
       "Cache-Control": "public, max-age=3600",
+      "X-Robots-Tag": "noindex, nofollow",
     },
   });
 }

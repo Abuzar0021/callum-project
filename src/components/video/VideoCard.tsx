@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { shouldUnoptimizeImage } from "@/lib/media";
 import { formatDuration } from "@/lib/site";
+import { resolveDemoThumbnail } from "@/lib/demo-media";
 
 export type VideoCardData = {
   slug: string;
@@ -15,17 +16,21 @@ export type VideoCardData = {
 export function VideoCard({ video }: { video: VideoCardData }) {
   const duration = formatDuration(video.durationSeconds);
   const category = video.categories?.[0]?.category;
+  const thumb =
+    video.isDemo !== false
+      ? resolveDemoThumbnail(video.slug, video.thumbnailUrl)
+      : video.thumbnailUrl;
 
   return (
     <Link href={`/video/${video.slug}`} className="video-card">
       <div className="video-card-media">
-        {video.thumbnailUrl ? (
+        {thumb ? (
           <Image
-            src={video.thumbnailUrl}
+            src={thumb}
             alt={`${video.title} poster`}
             fill
-            sizes="(max-width: 768px) 100vw, 280px"
-            unoptimized={shouldUnoptimizeImage(video.thumbnailUrl)}
+            sizes="(max-width: 768px) 50vw, 280px"
+            unoptimized={shouldUnoptimizeImage(thumb)}
             style={{ objectFit: "cover" }}
           />
         ) : (
