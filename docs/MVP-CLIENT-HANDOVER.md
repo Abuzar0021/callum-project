@@ -289,3 +289,30 @@ Cursor: on exact current PR head `1bbb9e29b01384dcb6cbb9724901354f7834b357`, run
 The real rights-review → publish → search/canonical/video-sitemap → unpublish journey remains blocked pending owner-authorized non-explicit HTTPS video and thumbnail, verifiable licensing/rights provenance, performer consent/release and appropriate age evidence supplied securely, plus explicit authorization for one reversible Preview publish/unpublish test. Written adult-compatible hosting approval, VELAFOUR brand/trademark/domain clearance and any partner-advertising permission remain external approvals.
 
 No issue checkbox changed; no media upload or publishing, production merge, domain change, paid purchase or indexing enablement occurred. Preview remains noindex.
+
+
+---
+
+## Live automation reconciliation — 2026-12-06 06:09 PKT
+
+This entry supersedes older PR-head/deployment pointers above where they conflict.
+
+- **Issue #13:** OPEN; all release-gate checkboxes remain unchecked.
+- **PR #9:** OPEN, unmerged and mergeable; current head `1e3015ea0ab9d5d0e898df622426bdc54010cf76` on `cursor/velafour-design-implementation-8094`.
+- **Latest Vercel deployment:** `dpl_HgLBrfT1tVtwMHF8UaA6CCiodrfX`, READY, exact SHA `1e3015e`; URL https://callum-project-mhvcooxi4-personalstock12-gmailcoms-projects.vercel.app . Vercel project protection remains disabled (no password/SSO); assume Preview is publicly reachable.
+- **Application-code delta:** GitHub compare from last accepted app SHA `dac7d0a13b2e9e77122e539a87796cb995a9d2dc` to this head reports 9 commits ahead, 0 behind, and exactly one changed file: `docs/MVP-CLIENT-HANDOVER.md` (195 additions, 13 deletions). No application source changed in this interval; do not present prior app tests as a fresh run.
+- **Latest Cursor progress:** the last Cursor completion comment remains 2026-12-05 17:22:40Z on exact app SHA `dac7d0a`: 15/15 focused video-sitemap tests, 92/92 Vitest, TypeScript/ESLint/build pass; hardened browser audit reported 28 screenshots, seven routes across 390/768/1440/1920, zero console/image/overflow errors, matching media 4s / visible 0:04 / JSON-LD PT0M4S, and blocked-media negative path exit 1. These remain Cursor-reported historical results, not a run on the latest docs deployment.
+- **Current Cursor request:** previous request comment `7447989649` targets `1bbb9e2`, not this new head. A fresh exact-head request has been posted below for `1e3015e`.
+- **GitHub Actions:** no workflow runs were returned for current SHA `1e3015e` (push event).
+- **Independent live checks:** Vercel metadata confirms READY only. Browser connector failed because its originating browser context is unavailable; web retrieval also could not access the preview homepage, `/robots.txt`, `/sitemap.xml` or `/video-sitemap.xml`. No fresh HTTP response or screenshot is claimed.
+- **Reviews:** the latest PR timeline contains four COMMENTED submissions and no APPROVED review. PR remains unmerged.
+- **Desktop Commander:** `DESKTOP-1VQGLIP` is OFFLINE (last seen 97 hours ago).
+- **Neon:** no connected read-only Neon result is available in this run. Historical reports of connectivity, safe admin bootstrap, unauthenticated 401, CSV validation/persistence and unpublished draft operations are not fresh evidence. Rights-review → publish → search/canonical/video-sitemap → unpublish remains **STOPPED_BEFORE_PUBLISH**; no database mutation was attempted.
+
+### Exact next engineering action
+
+Cursor: on exact current head `1e3015ea0ab9d5d0e898df622426bdc54010cf76` and exact READY deployment `dpl_HgLBrfT1tVtwMHF8UaA6CCiodrfX`, run the hardened browser audit at 390/768/1440/1920 and save raw JSON/log plus screenshots for home, search/catalog, category overview/detail, video detail, Watch 4 and admin. Validate the actual media/visible/JSON-LD duration triplet and the blocked-media failure path. Run raw GET checks for `/`, `/robots.txt`, `/sitemap.xml`, `/video-sitemap.xml`; record status, headers, body, canonical host and noindex. Run a strictly read-only Neon audit of migration/schema status, bootstrap invariants, unauthenticated admin 401 and aggregate counts/status only. Do not seed, publish, mutate rights, upload evidence or expose secrets. Record exact artifacts and exit codes. If browser/Neon access is unavailable, report the exact blocker instead of reusing historical evidence.
+
+### Release protection and external approvals
+
+Keep Preview noindex and synthetic/non-explicit only. No issue checkbox changes, publish, production merge, domain change, paid purchase or indexing enablement. The real reversible publish journey still requires an owner-authorized non-explicit HTTPS test video/thumbnail, securely verifiable licensing/rights, performer consent/release and appropriate age evidence, plus explicit permission for one reversible Preview publish/unpublish test. Separately obtain written adult-compatible hosting approval (review Vercel AUP before any explicit media hosting), VELAFOUR brand/trademark/domain clearance and partner-advertising permission if applicable. Do not place credentials, identity documents or rights evidence on the publicly reachable Preview or in GitHub.
