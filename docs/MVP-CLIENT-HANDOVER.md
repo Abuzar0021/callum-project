@@ -338,3 +338,36 @@ This live API reconciliation supersedes older PR-head/deployment pointers above 
 Do not create another documentation-only progress stamp in place of evidence. On the current READY preview, return fresh raw HTTP status/headers/body for the four public/SEO endpoints and current browser screenshots (390/768/1440/1920) with exact artifact paths. Run a strictly read-only Neon audit of migrations/schema, bootstrap invariants, unauthenticated admin 401 and aggregate catalog/draft counts; do not seed, mutate rights, publish, or expose secrets. If the browser or Neon connection is unavailable, state the precise blocker. The real publish/unpublish journey must remain blocked until the owner supplies a non-explicit authorized HTTPS test clip + thumbnail, verifiable rights/license provenance, performer consent and appropriate age evidence, and explicit permission for one reversible Preview publish/unpublish test.
 
 External approvals still required before release: written adult-compatible hosting/media-delivery approval (and Vercel AUP review; do not assume Vercel permits explicit media), VELAFOUR brand/trademark/domain clearance, partner advertising/creative permission, and separate owner/reviewer approval for production merge/indexing. Preview stays noindex. No publishing, paid purchase, production merge or domain change occurred.
+
+
+---
+
+## SEO release-blocker correction — 2026-12-06 10:48 PKT
+
+The previous section above described the old Preview robots conflict. The following source changes now supersede that description; they are committed on the PR branch but are **not yet fully test- or HTTP-accepted**.
+
+### Application commits
+
+- `87c49b9345ed9483c20669a12c8953c4e2e95324` — `src/app/robots.ts`: Preview now allows crawling so bots can fetch page-level noindex; it retains `/admin`, `/admin/` and `/api/` disallows as crawl hints only.
+- `e658feabd12c490624d7233f812fac02cfa77e03` — `next.config.ts`: Preview-only global `X-Robots-Tag: noindex, nofollow` response header on the catch-all path; production returns no extra header.
+- `2012c83ac4e4b568b440d65f58d44bf94ef748c5` — successful `/video-sitemap.xml` responses now explicitly carry `X-Robots-Tag: noindex, nofollow` (503 already did).
+- `42d566794bc3188676837a005bc6187b5a461e9e` — adds `src/app/robots.test.ts` covering Preview allow + sensitive crawl hints, production robots sitemap behavior, and Preview-only response headers.
+
+### Deployment and verification state at this handover update
+
+- Vercel build for `87c49b9` (robots change only): **READY**, `dpl_8Ui2J178P3cbPNm2gVzrYtYzs5eJ`, https://callum-project-6jcr8sjf7-personalstock12-gmailcoms-projects.vercel.app .
+- Deployment for `2012c83` (global headers + video sitemap header): **BUILDING**, `dpl_AiyRjdYQ86sEdFc7mCEcZUnKEooA`, https://callum-project-knkmn3frx-personalstock12-gmailcoms-projects.vercel.app .
+- Deployment for `42d5667` (regression test): **QUEUED**, `dpl_4iKZEjtUJotzgNPTv7jWR82AGMZb`.
+- The regression test file is committed but **has not been executed in this session**. Vercel deployment READY is not a Vitest/typecheck/lint acceptance.
+- Direct `curl` from the available runtime failed DNS resolution for the Preview hostname; the web retrieval service also reports the deployment endpoints inaccessible. Browser extension context is unavailable; Desktop Commander `DESKTOP-1VQGLIP` remains offline. Therefore no new raw HTTP or screenshot acceptance is claimed.
+- The latest Cursor response remains the earlier `dac7d0a` acceptance; no completion report for these new commits was present at the time of this update. A precise test/HTTP/browser/Neon request is recorded in PR comment [7452556508](https://github.com/Abuzar0021/callum-project/pull/9#issuecomment-7452556508), with the regression-test follow-up [7452567231](https://github.com/Abuzar0021/callum-project/pull/9#issuecomment-7452567231).
+
+### Acceptance still required
+
+1. Run `npx vitest run src/app/robots.test.ts`, full `npm test`, `npx tsc --noEmit`, `npm run lint`, and `npm run build` on exact latest source head.
+2. On the exact READY deployment for that head, capture raw status/headers/body for `/`, `/robots.txt`, `/sitemap.xml`, `/video-sitemap.xml`, and a representative public static asset. Assert every Preview response includes `X-Robots-Tag: noindex, nofollow`, HTML contains noindex meta, robots allows crawl of public URLs, and sitemap canonicals use the Preview host.
+3. Verify production robots and headers remain unchanged.
+4. Capture current screenshots at 390/768/1440/1920 and run the strictly read-only Neon audit; do not seed, mutate rights or publish.
+5. Only then update the issue #13 acceptance boxes that are individually proven.
+
+Issue #13 remains OPEN/unchecked; PR #9 remains OPEN/unmerged. Neon publishing remains STOPPED_BEFORE_PUBLISH pending owner-authorized non-explicit test media, verifiable rights/license, performer consent and age evidence, and explicit permission for one reversible Preview publish/unpublish test. Adult-compatible hosting, VELAFOUR brand/domain, partner permissions and owner/reviewer production approval remain external blockers. Preview remains noindex. No production merge, domain change, paid purchase, database write or content publication occurred.
