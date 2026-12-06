@@ -316,3 +316,25 @@ Cursor: on exact current head `1e3015ea0ab9d5d0e898df622426bdc54010cf76` and exa
 ### Release protection and external approvals
 
 Keep Preview noindex and synthetic/non-explicit only. No issue checkbox changes, publish, production merge, domain change, paid purchase or indexing enablement. The real reversible publish journey still requires an owner-authorized non-explicit HTTPS test video/thumbnail, securely verifiable licensing/rights, performer consent/release and appropriate age evidence, plus explicit permission for one reversible Preview publish/unpublish test. Separately obtain written adult-compatible hosting approval (review Vercel AUP before any explicit media hosting), VELAFOUR brand/trademark/domain clearance and partner-advertising permission if applicable. Do not place credentials, identity documents or rights evidence on the publicly reachable Preview or in GitHub.
+
+
+---
+
+## Automation reconciliation — 2026-12-06 07:34 PKT
+
+This live API reconciliation supersedes older PR-head/deployment pointers above where they conflict.
+
+- PR #9 is **OPEN, unmerged, mergeable**; current head SHA: `5220196262212b8f014606b2d816e6f1c7311379` on `cursor/velafour-design-implementation-8094`.
+- Current exact-head Vercel Preview is **READY**: deployment `dpl_7ushNekQnUPiWLx15mNp413c1K6M`, URL https://callum-project-mvcy0rpek-personalstock12-gmailcoms-projects.vercel.app . Vercel project metadata: `live=false`; Preview password and SSO protection are disabled. Treat the preview as publicly reachable; synthetic, non-explicit fixtures only; no credentials, rights evidence or identity documents.
+- GitHub compare from last tested application SHA `dac7d0a13b2e9e77122e539a87796cb995a9d2dc` to current PR head reports **10 commits ahead, 0 behind; only `docs/MVP-CLIENT-HANDOVER.md` changed**. Application source therefore remains the same as the tested application SHA; this does not prove current deployment browser/HTTP behavior.
+- Latest Cursor completion report remains comment `7442100561` on the exact `dac7d0a` application SHA: focused tests 15/15, full Vitest 92/92, typecheck/lint/build pass; hardened browser audit exit 0 with 28 screenshots, seven routes across four viewports, zero console/image/overflow findings, 4s / 0:04 / PT0M4S duration match, blocked-media negative path exit 1; four Preview endpoints reported 200/noindex. No later Cursor completion report appears in the PR conversation. These are Cursor-reported historical results, not a fresh independent run here.
+- Review submissions: four `COMMENTED`, zero `APPROVED`; three inline review threads resolved (two outdated, one current).
+- Issue #13 remains **OPEN; all acceptance boxes unchecked**.
+- Current direct retrieval of homepage, `/robots.txt`, `/sitemap.xml`, and `/video-sitemap.xml` through the available web/browser retrieval failed; no new independent HTTP or visual acceptance is claimed. Desktop Commander `DESKTOP-1VQGLIP` is **OFFLINE** (last seen 98 hours ago).
+- Neon publishing remains **STOPPED_BEFORE_PUBLISH**. Prior read-only/QA evidence covers connectivity, repeat-seed password/role preservation, unauthenticated admin 401, CSV validation/persistence and unpublished draft editing. No rights-reviewed publish/search/sitemap/unpublish run is proven.
+
+### Required next action
+
+Do not create another documentation-only progress stamp in place of evidence. On the current READY preview, return fresh raw HTTP status/headers/body for the four public/SEO endpoints and current browser screenshots (390/768/1440/1920) with exact artifact paths. Run a strictly read-only Neon audit of migrations/schema, bootstrap invariants, unauthenticated admin 401 and aggregate catalog/draft counts; do not seed, mutate rights, publish, or expose secrets. If the browser or Neon connection is unavailable, state the precise blocker. The real publish/unpublish journey must remain blocked until the owner supplies a non-explicit authorized HTTPS test clip + thumbnail, verifiable rights/license provenance, performer consent and appropriate age evidence, and explicit permission for one reversible Preview publish/unpublish test.
+
+External approvals still required before release: written adult-compatible hosting/media-delivery approval (and Vercel AUP review; do not assume Vercel permits explicit media), VELAFOUR brand/trademark/domain clearance, partner advertising/creative permission, and separate owner/reviewer approval for production merge/indexing. Preview stays noindex. No publishing, paid purchase, production merge or domain change occurred.
